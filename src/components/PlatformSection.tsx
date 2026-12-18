@@ -17,7 +17,7 @@ const NODES = [
   },
   {
     title: "Azure SQL and Cosmos DB",
-    body: "Relational data uses the Azure SQL free monthly allowance. The warranty vault uses Cosmos DB’s free tier — 1,000 RU/s and 25 GB — with vector search over household documents.",
+    body: "Relational data uses the Azure SQL free monthly allowance. Cosmos DB’s free tier — 1,000 RU/s and 25 GB — holds the warranty vault’s document chunks and the trivia host’s question bank.",
   },
   {
     title: "Microsoft Foundry",

@@ -18,8 +18,10 @@ export function ProjectsSection() {
         <p className="kicker">02 — Work</p>
         <h2 className="mt-3 max-w-xl font-display text-4xl font-semibold tracking-tight md:text-5xl">Project showcase</h2>
         <p className="mt-4 max-w-2xl text-muted">
-          Four apps on the same shape: a small API on Container Apps, a free-tier database, and Microsoft Foundry
-          where a model actually helps. Status and links live in <span className="font-mono text-sm">src/data/projects.ts</span>.
+          Four apps the family can actually use. Each one keeps household data in its own store, and each one has a
+          one-click Demo Mode: pre-seeded sample data, isolated from the real rows, so every feature can be tried
+          without touching personal data. Status and links live in{" "}
+          <span className="font-mono text-sm">src/data/projects.ts</span>.
         </p>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -30,6 +32,9 @@ export function ProjectsSection() {
                 <StatusBadge status={project.status} />
               </div>
               <p className="mt-3 text-muted">{project.summary}</p>
+              <p className="mt-3 rounded-xl border border-line px-3 py-2 text-sm text-muted">
+                <span className="font-semibold text-ink">Demo Mode.</span> {project.demoMode}
+              </p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {project.stack.map((item) => (
                   <li key={item} className="chip">
@@ -100,6 +105,14 @@ function ArchitectureDialog({ project, onClose }: { project: Project; onClose: (
         </button>
       </div>
       <p className="mt-4 text-muted">{project.architecture.summary}</p>
+      <p className="mt-4 rounded-xl border border-line bg-paper-2 px-4 py-3 text-sm">
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">Real app · Demo Mode</span>
+        <span className="mt-2 block text-ink">
+          This is a usable personal app for one family. Demo Mode is one click and loads pre-seeded sample data in an
+          isolated workspace. Employers can exercise every feature. The family's own data stays untouched.
+        </span>
+        <span className="mt-2 block text-muted">{project.demoMode}</span>
+      </p>
       <ul className="mt-4 flex flex-wrap gap-2">
         {project.stack.map((item) => (
           <li key={item} className="chip">

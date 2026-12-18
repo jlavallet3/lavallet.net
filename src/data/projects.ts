@@ -9,6 +9,8 @@ export interface Project {
   slug: string;
   name: string;
   summary: string;
+  /** How an employer tries the full app without the family's real rows. */
+  demoMode: string;
   status: ProjectStatus;
   stack: string[];
   liveUrl: string | null;
@@ -32,14 +34,16 @@ export const projects: Project[] = [
     slug: "meal-planner",
     name: "Family Meal & Grocery Planner",
     summary:
-      "A weekly meal plan and consolidated grocery list for one household, generated from pantry counts and dietary constraints.",
+      "A weekly meal plan and grocery list one household actually cooks from, generated from the pantry and the family's constraints.",
+    demoMode:
+      "One click opens a pre-seeded sample kitchen — preferences, pantry counts, and a saved week — in a separate household row. Planning, editing, and regenerating stay in that row. The real kitchen is never read or written.",
     status: "In Progress",
     stack: ["FastAPI", "Azure Container Apps", "Azure SQL", "Microsoft Foundry"],
     liveUrl: null,
     repoUrl: null,
     architecture: {
       summary:
-        "FastAPI on Container Apps owns the household data in Azure SQL. Microsoft Foundry drafts the week as structured JSON. The API validates that JSON before anything is stored.",
+        "A planner the household uses each week. FastAPI on Container Apps keeps the real kitchen in Azure SQL. Microsoft Foundry drafts the week as structured JSON, and the API validates that JSON before it is stored. Demo Mode is a second household, seeded once, so a guest can run the same screens.",
       flow: [
         {
           title: "Household client",
@@ -75,14 +79,16 @@ export const projects: Project[] = [
     slug: "warranty-vault",
     name: "Home Maintenance & Warranty Vault",
     summary:
-      "Manuals, receipts, and warranty terms in one place, with answers cited from the household's own documents.",
+      "A vault one house actually uses for manuals, receipts, and warranty dates, with answers cited from those documents.",
+    demoMode:
+      "One click mounts a pre-seeded sample house — a few manuals, receipts, and warranty records — in its own Cosmos partition. Questions and uploads in Demo Mode never land in the family's partition.",
     status: "Planned",
     stack: ["FastAPI", "Azure Container Apps", "Cosmos DB Vector Search", "Microsoft Foundry RAG"],
     liveUrl: null,
     repoUrl: null,
     architecture: {
       summary:
-        "A document vault for a house. Chunks and embeddings live in Cosmos DB. Foundry answers only from the chunks vector search returns.",
+        "The household's own document vault, not a sample deck. Chunks and embeddings live in Cosmos DB. Foundry answers only from the chunks vector search returns. Demo Mode points retrieval at a seeded partition instead.",
       flow: [
         {
           title: "FastAPI on Container Apps",
@@ -113,58 +119,65 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "trip-board",
-    name: "Family Trip & Weekend Board",
+    slug: "trivia-host",
+    name: "Family Game Night Trivia Host",
     summary:
-      "Dates, travelers, reservations, and a weekend plan that can be regenerated without losing the bookings already saved.",
+      "A host the family actually plays: age-tuned rounds over WebSockets, with open-ended answers graded in the room.",
+    demoMode:
+      "One click starts a pre-seeded game — sample players, a deck, and a finished round — under a demo room id. Hosting, buzzing, and grading write only to that room. The family's nights and players stay in their own SQL rows and Cosmos documents.",
     status: "Planned",
-    stack: [".NET Minimal API", "Azure Container Apps", "Azure SQL", "Microsoft Foundry"],
+    stack: ["FastAPI", "WebSockets", "Azure Container Apps", "Azure SQL", "Cosmos DB", "Microsoft Foundry"],
     liveUrl: null,
     repoUrl: null,
     architecture: {
       summary:
-        "A .NET minimal API stores the trip as rows. Foundry drafts an itinerary from those rows and the API writes the draft back as data, not as a blob of prose.",
+        "The app the family opens on game night. FastAPI on Container Apps holds the room over WebSockets. Scores and players live in Azure SQL. The question bank and open-answer traces live in Cosmos DB. Microsoft Foundry writes age-tuned rounds and grades open-ended answers against a stored rubric.",
       flow: [
         {
-          title: ".NET minimal API",
-          detail: "Container Apps hosts a small ASP.NET app: trips, travelers, places, reservations.",
+          title: "Family room",
+          detail: "Host and players join from the browser. The room is the product: buzzers, round clock, and the scoreboard the family keeps.",
         },
         {
-          title: "Azure SQL",
-          detail: "The board is relational. A reservation is a row with a time, a place, and a status.",
+          title: "FastAPI and WebSockets",
+          detail: "Container Apps serves the API and the socket. Room events fan out on the connection. The app scales to zero between nights.",
+        },
+        {
+          title: "Azure SQL and Cosmos DB",
+          detail: "SQL holds players, nights, rounds, and scores. Cosmos DB holds the question bank and the open-answer traces used for grading.",
         },
         {
           title: "Microsoft Foundry",
-          detail: "Given the date range and saved places, Foundry returns a structured day-by-day plan.",
-        },
-        {
-          title: "Write-back",
-          detail: "The API validates the plan and stores it. Booked rows are not overwritten by a regen.",
+          detail: "One call builds a round for the ages in the room. A second grades an open answer against that question's rubric and returns a score plus a short reason.",
         },
       ],
-      foundry: "Foundry proposes the shape of the weekend. The database remains the source of what is actually booked.",
-      grounding: "Grounded in the trip's travelers, dates, and saved places. Booked reservations are passed in as fixed.",
+      foundry:
+        "Foundry writes the round and grades the open answers. Both come back as JSON the scoreboard can store. It does not invent the players or the night's categories.",
+      grounding:
+        "Round generation is grounded in the ages and categories on the room. Grading is grounded in the rubric stored with the question, not a free-form opinion.",
       cost: [
-        { piece: "Container Apps", tier: "Consumption free grant, scale to zero" },
-        { piece: "Azure SQL", tier: "Free monthly allowance, shared with other small apps where quotas allow" },
-        { piece: "Foundry", tier: "A plan per trip, not a call per page view" },
+        { piece: "Container Apps", tier: "Consumption free grant, scale to zero between game nights" },
+        { piece: "Azure SQL", tier: "Free monthly allowance for players, nights, and scores" },
+        { piece: "Cosmos DB", tier: "Free tier: 1,000 RU/s and 25 GB for the question bank" },
+        { piece: "Foundry", tier: "One generation and a handful of grades per round, cached on the round" },
       ],
       costNote:
-        "The board is read from SQL on every page view. The model runs when someone asks for a new draft.",
+        "A family night is a few rounds. The socket is idle the rest of the week. Demo Mode uses the same free tiers with a seeded room, so a walkthrough does not add a second bill.",
     },
   },
   {
     slug: "sports-tracker",
     name: "Sports Meet & PR Tracker",
     summary:
-      "Meets, events, and personal records, with a short read on what changed since the last start.",
+      "A season log the family actually keeps: meets, marks, and personal records, with a short read on what changed.",
+    demoMode:
+      "One click loads a pre-seeded sample season — athletes, meets, and marks — into a separate athlete set. Browsing, entering a result, and reading the note stay in that set. The real personal records are not queried.",
     status: "Planned",
     stack: [".NET Minimal API", "Azure Container Apps", "Azure SQL", "Microsoft Foundry"],
     liveUrl: null,
     repoUrl: null,
     architecture: {
       summary:
-        "Results live in Azure SQL. After a meet is entered, Foundry writes a short summary and a next focus, both tied to the new rows.",
+        "The family's own season book. Results live in Azure SQL. After a meet is entered, Foundry writes a short summary and a next focus, both tied to the new rows. Demo Mode is a second set of athletes, seeded, so the same screens run on sample marks.",
       flow: [
         {
           title: ".NET minimal API",
