@@ -70,6 +70,35 @@ Create the Azure resource so this repo stays the owner of the workflow:
 
 `staticwebapp.config.json` sends unknown routes to `index.html` and leaves `/data/*` alone so the trends file is served as JSON.
 
+## Analytics Setup (Application Insights + Microsoft Clarity)
+
+Two optional products. **Application Insights** records page views, browser exceptions, and custom events (architecture modals, the Pattern 1 / Pattern 2 toggle, GitHub, Demo Mode, and other outbound clicks). **Microsoft Clarity** records heatmaps, scroll depth, and session playback. Both stay off unless the production build is given a value. Local `npm run dev` and `npm run build` with the variables unset do not inject either script and do not call either service.
+
+Copy `.env.example` to `.env` only when you want to try them locally, then restart `npm run dev`. Leave the values blank for normal local work. `.env.example` also documents `VITE_MCP_API_URL`.
+
+### Application Insights
+
+1. In the Azure portal, create an **Application Insights** resource (workspace-based) next to the Static Web App.
+2. Open **Usage and estimated costs** and set the **daily cap** to **0.1 GB**. That cap is the $0 guardrail: ingestion stops for the rest of the day before a chatty client can spend past the free grant. The monthly free allowance is 5 GB; the cap is what keeps a mistake from becoming a bill.
+3. On the resource **Overview** blade, copy the **Connection string**.
+4. In GitHub: **Settings → Secrets and variables → Actions → Secrets → New repository secret**.
+   - Name: `VITE_APPINSIGHTS_CONNECTION_STRING`
+   - Value: the connection string
+
+The browser SDK (`@microsoft/applicationinsights-web`) loads only when that string is non-empty. Correlation is W3C `traceparent` (`enableCorsCorrelation`, plus request and response header tracking, with auto route tracking) so a later FastAPI gateway on Container Apps can join the same trace in Azure Monitor.
+
+### Microsoft Clarity
+
+1. At [clarity.microsoft.com](https://clarity.microsoft.com), create a project for `https://lavallet.net`. Clarity is free.
+2. Copy the **Project ID** from the project settings (the short id in the install snippet, not the whole script).
+3. In GitHub: **Settings → Secrets and variables → Actions → Variables → New repository variable**.
+   - Name: `VITE_CLARITY_PROJECT_ID`
+   - Value: the project id
+
+The project id is public — it appears in the page — so it is a variable, not a secret. The connection string stays a secret.
+
+[`.github/workflows/azure-static-web-apps.yml`](.github/workflows/azure-static-web-apps.yml) passes both into the verify build and the Static Web Apps deploy build. An unset GitHub secret or variable becomes an empty string, the build still passes, and that product stays disabled until you add the value and redeploy.
+
 ## Point lavallet.net at the app
 
 Do this in DNS **without editing MX records**. Mail is not part of the website. Do not delete or replace an existing SPF TXT. Add the validation TXT as its own record.

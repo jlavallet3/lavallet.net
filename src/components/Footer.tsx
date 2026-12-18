@@ -1,4 +1,5 @@
 import { site } from "../data/site";
+import { trackEvent } from "../lib/analytics";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -11,13 +12,28 @@ export function Footer() {
           © {year} {site.name} · {site.domain}
         </p>
         <p className="flex flex-wrap gap-4">
-          <a href={site.github} target="_blank" rel="noreferrer">
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackEvent("portfolio_cta_clicked", { label: "GitHub", target: site.github })}
+          >
             GitHub
           </a>
-          <a href={linkedin} target="_blank" rel="noreferrer">
+          <a
+            href={linkedin}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackEvent("portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })}
+          >
             LinkedIn
           </a>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a
+            href={`mailto:${site.email}`}
+            onClick={() => trackEvent("portfolio_cta_clicked", { label: "Email", target: `mailto:${site.email}` })}
+          >
+            {site.email}
+          </a>
         </p>
       </div>
     </footer>

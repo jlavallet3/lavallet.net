@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { site } from "../data/site";
+import { trackEvent } from "../lib/analytics";
 import { buildTrace, type TraceStep } from "../lib/trace";
 import { isTrendsFile, type TrendsFile } from "../types/trends";
 
@@ -58,6 +59,10 @@ export function McpPanel({
   }, [runState, trace]);
 
   async function run() {
+    trackEvent("portfolio_cta_clicked", {
+      label: site.mcpApiUrl ? "Run live endpoint" : "Run live simulation",
+      target: site.mcpApiUrl || "in-browser-simulation",
+    });
     setRunState("running");
     setActive(0);
     setMessage(site.mcpApiUrl ? "Calling the gateway…" : "Replaying the trace on the committed snapshot…");

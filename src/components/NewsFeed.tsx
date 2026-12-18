@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { trackEvent } from "../lib/analytics";
 import { formatRelative, safeHttpUrl } from "../lib/format";
 import { STORY_TAGS, type StoryTag, type TrendStory } from "../types/trends";
 
@@ -52,7 +53,13 @@ export function NewsFeed({ stories }: { stories: TrendStory[] }) {
                       <span className="mt-[0.65rem] h-1.5 w-1.5 rounded-full bg-copper" aria-hidden="true" />
                       <div className="min-w-0">
                         {href ? (
-                          <a href={href} target="_blank" rel="noreferrer" className="text-ink hover:text-signal">
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-ink hover:text-signal"
+                            onClick={() => trackEvent("portfolio_cta_clicked", { label: story.title, target: href })}
+                          >
                             {story.title}
                           </a>
                         ) : (

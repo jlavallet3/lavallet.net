@@ -1,4 +1,5 @@
 import { credentials, site } from "../data/site";
+import { trackEvent } from "../lib/analytics";
 
 export function AboutSection() {
   const linkedin = site.linkedin.includes("/in/") ? site.linkedin : "https://www.linkedin.com/";
@@ -19,13 +20,31 @@ export function AboutSection() {
             queued behind it.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
-            <a className="btn btn-solid" href={site.github} target="_blank" rel="noreferrer">
+            <a
+              className="btn btn-solid"
+              href={site.github}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() =>
+                trackEvent("portfolio_cta_clicked", { label: `GitHub · ${site.githubHandle}`, target: site.github })
+              }
+            >
               GitHub · {site.githubHandle}
             </a>
-            <a className="btn" href={linkedin} target="_blank" rel="noreferrer">
+            <a
+              className="btn"
+              href={linkedin}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackEvent("portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })}
+            >
               LinkedIn
             </a>
-            <a className="btn" href={`mailto:${site.email}`}>
+            <a
+              className="btn"
+              href={`mailto:${site.email}`}
+              onClick={() => trackEvent("portfolio_cta_clicked", { label: "Email", target: `mailto:${site.email}` })}
+            >
               {site.email}
             </a>
           </div>

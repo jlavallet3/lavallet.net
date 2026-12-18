@@ -1,4 +1,5 @@
 import { site } from "../data/site";
+import { trackEvent } from "../lib/analytics";
 import { formatTimestamp } from "../lib/format";
 
 const QUICK_LINKS = [
@@ -27,7 +28,14 @@ export function Hero({ generatedAt }: { generatedAt: string | null }) {
         <div className="mt-8 flex flex-wrap gap-2">
           {QUICK_LINKS.map((link) =>
             link.external ? (
-              <a key={link.label} className="btn btn-solid" href={link.href} target="_blank" rel="noreferrer">
+              <a
+                key={link.label}
+                className="btn btn-solid"
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackEvent("portfolio_cta_clicked", { label: link.label, target: link.href })}
+              >
                 {link.label}
               </a>
             ) : (
