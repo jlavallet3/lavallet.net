@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T16:49:33.442Z",
+  "pipeline": {
+    "id": "scheduled-static-json",
+    "cadence": "12h",
+    "script": "scripts/fetch-trends.mjs"
+  },
+  "warnings": [],
+  "sources": [
+    {
+      "id": "hackernews",
+      "label": "Hacker News",
+      "url": "https://news.ycombinator.com/",
+      "ok": true
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/explore",
+      "ok": true
+    },
+    {
+      "id": "huggingface",
+      "label": "Hugging Face",
+      "url": "https://huggingface.co/models",
+      "ok": true
+    },
+    {
+      "id": "foundry-blog",
+      "label": "Microsoft Foundry Blog",
+      "url": "https://devblogs.microsoft.com/foundry/feed/",
+      "ok": true
+    },
+    {
+      "id": "azure-blog",
+      "label": "Azure Blog",
+      "url": "https://azure.microsoft.com/en-us/blog/feed/",
+      "ok": true
+    },
+    {
+      "id": "dotnet-blog",
+      "label": ".NET Blog",
+      "url": "https://devblogs.microsoft.com/dotnet/feed/",
+      "ok": true
+    }
+  ],
+  "momentum": [
+    {
+      "id": "open-models",
+      "name": "Open models",
+      "score": 61,
+      "metric": 1274,
+      "unit": "mean trend score",
+      "detail": "Mean Hugging Face trending score 1274 · lead deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "delta": 0,
+      "deltaBasis": "none"
+    },
+    {
+      "id": "llm-agents",
+      "name": "LLM & agent repos",
+      "score": 76,
+      "metric": 218770,
+      "unit": "median stars",
+      "detail": "Median stars 218,770 · affaan-m/ECC",
+      "delta": 0,
+      "deltaBasis": "none"
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET ecosystem",
+      "score": 63,
+      "metric": 21444,
+      "unit": "median stars",
+      "detail": "Median stars 21,444 · dotnet/aspnetcore",
+      "delta": 0,
+      "deltaBasis": "none"
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI & Python APIs",
+      "score": 80,
+      "metric": 105531,
+      "unit": "median stars",
+      "detail": "Stars 105,531 · fastapi/fastapi",
+      "delta": 0,
+      "deltaBasis": "none"
+    },
+    {
+      "id": "azure",
+      "name": "Azure libraries",
+      "score": 53,
+      "metric": 5855,
+      "unit": "median stars",
+      "detail": "Median stars 5,855 · Azure/azure-quickstart-templates",
+      "delta": 0,
+      "deltaBasis": "none"
+    },
+    {
+      "id": "hn-ai",
+      "name": "HN AI front page",
+      "score": 75,
+      "metric": 3316,
+      "unit": "front-page points",
+      "detail": "10 matching stories · 3,316 points",
+      "delta": 0,
+      "deltaBasis": "none"
+    }
+  ],
+  "adoption": {
+    "note": "Index 0–100 from public GitHub stars, Hugging Face trending scores, Hacker News points, and Microsoft blog volume. Points with live:false are a one-time baseline so the chart is readable before the scheduled job has history. Each run adds or replaces the UTC day's live point and does not rewrite the baseline.",
+    "series": [
+      {
+        "key": "dotnet",
+        "name": ".NET"
+      },
+      {
+        "key": "fastapi",
+        "name": "FastAPI"
+      },
+      {
+        "key": "foundry",
+        "name": "Microsoft Foundry"
+      },
+      {
+        "key": "openModels",
+        "name": "Open models"
+      }
+    ],
+    "points": [
+      {
+        "label": "Oct 30",
+        "date": "2026-10-30",
+        "live": false,
+        "values": {
+          "dotnet": 49,
+          "fastapi": 49,
+          "foundry": 54,
+          "openModels": 50
+        }
+      },
+      {
+        "label": "Nov 6",
+        "date": "2026-11-06",
+        "live": false,
+        "values": {
+          "dotnet": 52,
+          "fastapi": 54,
+          "foundry": 56,
+          "openModels": 52
+        }
+      },
+      {
+        "label": "Nov 13",
+        "date": "2026-11-13",
+        "live": false,
+        "values": {
+          "dotnet": 51,
+          "fastapi": 59,
+          "foundry": 62,
+          "openModels": 51
+        }
+      },
+      {
+        "label": "Nov 20",
+        "date": "2026-11-20",
+        "live": false,
+        "values": {
+          "dotnet": 54,
+          "fastapi": 65,
+          "foundry": 64,
+          "openModels": 54
+        }
+      },
+      {
+        "label": "Nov 27",
+        "date": "2026-11-27",
+        "live": false,
+        "values": {
+          "dotnet": 53,
+          "fastapi": 70,
+          "foundry": 61,
+          "openModels": 53
+        }
+      },
+      {
+        "label": "Dec 4",
+        "date": "2026-12-04",
+        "live": false,
+        "values": {
+          "dotnet": 56,
+          "fastapi": 75,
+          "foundry": 72,
+          "openModels": 56
+        }
+      },
+      {
+        "label": "Dec 11",
+        "date": "2026-12-11",
+        "live": false,
+        "values": {
+          "dotnet": 64,
+          "fastapi": 80,
+          "foundry": 69,
+          "openModels": 55
+        }
+      },
+      {
+        "label": "Dec 18",
+        "date": "2026-12-18",
+        "live": true,
+        "values": {
+          "dotnet": 63,
+          "fastapi": 80,
+          "foundry": 74,
+          "openModels": 61
+        }
+      }
+    ]
+  },
+  "stories": [
+    {
+      "id": "hn-50953345",
+      "title": "Anthropic's Rattle Language",
+      "url": "https://github.com/anthropics/rattle",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-18T16:15:01.000Z",
+      "score": 84,
+      "detail": "84 points"
+    },
+    {
+      "id": "hn-50953208",
+      "title": "GPT‑Live‑1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-18T16:04:39.000Z",
+      "score": 112,
+      "detail": "112 points"
+    },
+    {
+      "id": "hn-50948647",
+      "title": "Lies, Damned Lies, and AI Benchmarks",
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-18T08:44:07.000Z",
+      "score": 319,
+      "detail": "319 points"
+    },
+    {
+      "id": "hn-50947359",
+      "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
+      "url": "https://github.com/web-casa/divemakeup",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-18T05:30:04.000Z",
+      "score": 217,
+      "detail": "217 points"
+    },
+    {
+      "id": "hn-50943885",
+      "title": "Show HN: My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows",
+      "url": "https://lukstei.com/dsh-plugins/",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-17T22:30:17.000Z",
+      "score": 77,
+      "detail": "77 points"
+    },
+    {
+      "id": "hn-50940325",
+      "title": "Mistral 5 Nano and Flash",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-17T18:33:57.000Z",
+      "score": 1566,
+      "detail": "1566 points"
+    },
+    {
+      "id": "hn-50938868",
+      "title": "Claude Conjectures",
+      "url": "https://www.anthropic.com/conjectures",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-17T17:05:34.000Z",
+      "score": 651,
+      "detail": "651 points"
+    },
+    {
+      "id": "rss-79f68ed2",
+      "title": "Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale",
+      "url": "https://azure.microsoft.com/en-us/blog/inside-the-ai-datacenter-how-microsoft-and-nvidia-engineer-for-scale/",
+      "source": "Azure Blog",
+      "tag": "Microsoft / Azure AI",
+      "publishedAt": "2026-12-17T17:00:00.000Z",
+      "score": null,
+      "detail": null
+    },
+    {
+      "id": "hn-50935626",
+      "title": "If AI takes all the jobs, what will people do all day?",
+      "url": "https://www.economist.com/interactive/christmas-specials/2026/12/17/if-ai-takes-all-the-jobs-what-will-people-do-all-day",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-17T13:40:46.000Z",
+      "score": 160,
+      "detail": "160 points"
+    },
+    {
+      "id": "rss-c47eac9e",
+      "title": "Sovereignty you can verify: How Microsoft and Intel® build trust into every layer",
+      "url": "https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/",
+      "source": "Azure Blog",
+      "tag": "Microsoft / Azure AI",
+      "publishedAt": "2026-12-16T21:00:00.000Z",
+      "score": null,
+      "detail": null
+    },
+    {
+      "id": "hf-948ada84",
+      "title": "Trending model: mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "source": "Hugging Face",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-16T13:29:19.000Z",
+      "score": 1309,
+      "detail": "image-text-to-text · 1,309 likes · trend 1224"
+    },
+    {
+      "id": "rss-f4ca8c0b",
+      "title": "Introducing IDecisionClient (experimental): Ask AI models for decisions in .NET",
+      "url": "https://devblogs.microsoft.com/dotnet/decisions-dotnet-preview/",
+      "source": ".NET Blog",
+      "tag": "Microsoft / Azure AI",
+      "publishedAt": "2026-12-15T18:05:00.000Z",
+      "score": null,
+      "detail": null
+    },
+    {
+      "id": "rss-71a65771",
+      "title": "CI/CD for prompt agents in Microsoft Foundry",
+      "url": "https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/",
+      "source": "Microsoft Foundry Blog",
+      "tag": "Microsoft / Azure AI",
+      "publishedAt": "2026-12-15T17:00:08.000Z",
+      "score": null,
+      "detail": null
+    },
+    {
+      "id": "rss-e98dd2ff",
+      "title": "Foundry Local and ONNX Runtime repository update",
+      "url": "https://devblogs.microsoft.com/foundry/foundry-local-repository-update/",
+      "source": "Microsoft Foundry Blog",
+      "tag": "Microsoft / Azure AI",
+      "publishedAt": "2026-12-15T02:05:21.000Z",
+      "score": null,
+      "detail": null
+    },
+    {
+      "id": "rss-113391e6",
+      "title": "The path from AI spend to AI value runs through your infrastructure",
+      "url": "https://azure.microsoft.com/en-us/blog/the-path-from-ai-spend-to-ai-value-runs-through-your-infrastructure/",
+      "source": "Azure Blog",
+      "tag": "Microsoft / Azure AI",
+      "publishedAt": "2026-12-14T17:00:00.000Z",
+      "score": null,
+      "detail": null
+    },
+    {
+      "id": "rss-17e26996",
+      "title": "Plugin for Microsoft Foundry is now generally available in the GitHub Copilot app",
+      "url": "https://devblogs.microsoft.com/foundry/plugin-for-microsoft-foundry-is-now-generally-available-in-the-github-copilot-app/",
+      "source": "Microsoft Foundry Blog",
+      "tag": "Microsoft / Azure AI",
+      "publishedAt": "2026-12-14T16:00:18.000Z",
+      "score": null,
+      "detail": null
+    },
+    {
+      "id": "hf-7f1c8443",
+      "title": "Trending model: deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source": "Hugging Face",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-12T15:40:56.000Z",
+      "score": 3730,
+      "detail": "image-text-to-text · 3,730 likes · trend 3096"
+    },
+    {
+      "id": "rss-da53118e",
+      "title": "Trusted agents need trusted content: what’s new in Azure Document Intelligence and Content Understanding",
+      "url": "https://devblogs.microsoft.com/foundry/trusted-agents-need-trusted-content-whats-new-in-azure-document-intelligence-and-content-understanding/",
+      "source": "Microsoft Foundry Blog",
+      "tag": "Microsoft / Azure AI",
+      "publishedAt": "2026-12-11T17:05:24.000Z",
+      "score": null,
+      "detail": null
+    }
+  ],
+  "spotlight": {
+    "repos": [
+      {
+        "name": "affaan-m/ECC",
+        "url": "https://github.com/affaan-m/ECC",
+        "stars": 324637,
+        "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor…",
+        "language": "JavaScript",
+        "bucket": "llm"
+      },
+      {
+        "name": "NousResearch/hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "stars": 274173,
+        "description": "The agent that grows with you",
+        "language": "Python",
+        "bucket": "llm"
+      },
+      {
+        "name": "fastapi/fastapi",
+        "url": "https://github.com/fastapi/fastapi",
+        "stars": 105531,
+        "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+        "language": "Python",
+        "bucket": "fastapi"
+      },
+      {
+        "name": "dotnet/aspnetcore",
+        "url": "https://github.com/dotnet/aspnetcore",
+        "stars": 38585,
+        "description": "ASP.NET Core is a cross-platform .NET framework for building modern cloud-based web applications on Windows, Mac, or Linux.",
+        "language": "C#",
+        "bucket": "dotnet"
+      },
+      {
+        "name": "dotnet/maui",
+        "url": "https://github.com/dotnet/maui",
+        "stars": 23328,
+        "description": ".NET MAUI is the .NET Multi-platform App UI, a framework for building native device applications spanning mobile, tablet, and desktop.",
+        "language": "C#",
+        "bucket": "dotnet"
+      },
+      {
+        "name": "Azure/azure-quickstart-templates",
+        "url": "https://github.com/Azure/azure-quickstart-templates",
+        "stars": 14932,
+        "description": "Azure Quickstart Templates",
+        "language": "Bicep",
+        "bucket": "azure"
+      },
+      {
+        "name": "Azure/Azure-Sentinel",
+        "url": "https://github.com/Azure/Azure-Sentinel",
+        "stars": 6301,
+        "description": "Cloud-native SIEM for intelligent security analytics for your entire enterprise.",
+        "language": "HTML",
+        "bucket": "azure"
+      }
+    ],
+    "models": [
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "pipeline": "image-text-to-text",
+        "likes": 3730,
+        "downloads": 90338,
+        "trendingScore": 3096
+      },
+      {
+        "id": "Qwen/Qwen4-35B-A3B",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "pipeline": "image-text-to-text",
+        "likes": 10492,
+        "downloads": 403520,
+        "trendingScore": 1327
+      },
+      {
+        "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "pipeline": "image-text-to-text",
+        "likes": 1309,
+        "downloads": 6081,
+        "trendingScore": 1224
+      },
+      {
+        "id": "ACE-Music/ACE-Music-V1-Flash",
+        "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+        "pipeline": "text-to-audio",
+        "likes": 1103,
+        "downloads": 9944,
+        "trendingScore": 843
+      },
+      {
+        "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "pipeline": "image-text-to-text",
+        "likes": 4205,
+        "downloads": 14535156,
+        "trendingScore": 583
+      },
+      {
+        "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+        "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+        "pipeline": "image-text-to-text",
+        "likes": 2454,
+        "downloads": 5775642,
+        "trendingScore": 570
+      }
+    ]
+  },
+  "synthesis": {
+    "note": "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
+    "bullets": [
+      "FastAPI & Python APIs leads this snapshot at index 80. Stars 105,531 · fastapi/fastapi.",
+      "Highest Hugging Face trend in the pull: deepseek-ai/DeepSeek-V4.1-Flash-1214 (3,730 likes, trend 3096).",
+      "Heaviest public repo in the sample: affaan-m/ECC (324,637 stars).",
+      "Latest story in the mix: “Anthropic's Rattle Language” (Hacker News)."
+    ]
+  }
+}
