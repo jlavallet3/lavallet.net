@@ -1,2 +1,111 @@
 # lavallet.net
-Portfolio hub for Jack Lavallet — Microsoft AI Developer &amp; .NET / Azure Cloud Architect (lavallet.net)
+
+Portfolio hub for Jack Lavallet — Microsoft Certified AI Developer and .NET / Azure cloud architect.
+
+The site is a static React app (Vite, TypeScript, Tailwind). It is meant to deploy on **Azure Static Web Apps (Free)** from GitHub Actions. Charts and the news list read `public/data/trends.json`, which a scheduled workflow refreshes from free public endpoints. No paid API keys.
+
+## Local development
+
+Requirements: Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the URL Vite prints (usually `http://localhost:5173`).
+
+Other scripts:
+
+| Script | What it does |
+| --- | --- |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run build` | Typecheck and write `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run fetch-trends` | Rebuild `public/data/trends.json` from public APIs |
+
+Theme defaults to dark. The navbar toggle stores the choice in `localStorage` under `lavallet-theme`.
+
+### Edit copy without a redesign
+
+- Contact links: `src/data/site.ts` (`linkedin`, `email`). LinkedIn is a placeholder until `linkedin` contains `/in/`.
+- Project cards: `src/data/projects.ts`. Set `status` to `"Live"`, `"In Progress"`, or `"Planned"`, and set `liveUrl` / `repoUrl`. Empty URLs show **Coming soon**.
+
+## Trends pipeline
+
+`scripts/fetch-trends.mjs` pulls, with no API keys:
+
+- Hacker News top stories (Firebase API), filtered to AI / cloud / developer titles
+- GitHub repository search (LLM topic, FastAPI, `org:dotnet`, `org:Azure`)
+- Hugging Face models sorted by `trendingScore`
+- RSS from the Microsoft Foundry blog, the Azure blog, and the .NET blog
+
+It writes a validated `public/data/trends.json`.
+
+The adoption chart needs more than one day of history. The first successful run stores a **one-time baseline** (`live: false`) so the line is readable immediately. Later runs keep that baseline and add or replace a single **measured** point for the current UTC day (`live: true`). The page labels baseline points as baseline.
+
+[`.github/workflows/update-trends.yml`](.github/workflows/update-trends.yml) runs that script on a 12-hour cron (`0 */12 * * *`) and on `workflow_dispatch`. If the JSON changed, the workflow commits it as `github-actions[bot]` and pushes to `main`. That push is what publishes the new file through the Static Web Apps workflow. The trends workflow does not run on every push, so the bot commit does not retrigger itself.
+
+Scheduled workflows run from the default branch only, and only after the workflow file is on that branch. You can run it immediately from the Actions tab with **Run workflow**.
+
+The job needs permission to push. This file sets `contents: write`. If `main` is protected and the bot cannot push, the commit step fails — allow the Actions token to update `main`, or change the job to open a pull request instead.
+
+## Azure Static Web Apps (Free)
+
+[`.github/workflows/azure-static-web-apps.yml`](.github/workflows/azure-static-web-apps.yml) does two things:
+
+1. **verify** — on push to `main` and on pull requests, `npm ci`, `npm run typecheck`, and `npm run build`.
+2. **deploy** — uploads the app with `Azure/static-web-apps-deploy` when the repository secret `AZURE_STATIC_WEB_APPS_API_TOKEN` is set. Pull requests get preview environments. Closing a pull request closes the preview. Until the secret exists, deploy is skipped and verify still runs.
+
+Create the Azure resource so this repo stays the owner of the workflow:
+
+1. In the Azure portal, create a **Static Web App**.
+2. Plan: **Free**.
+3. Deployment source: **Other**. (If you connect GitHub in the portal wizard, Azure adds its own workflow and you will have two.)
+4. After the resource exists, open **Manage deployment token** and copy the token.
+5. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**.
+   - Name: `AZURE_STATIC_WEB_APPS_API_TOKEN`
+   - Value: the deployment token
+6. Merge to `main`. The deploy job builds `dist/` (`app_location: /`, `output_location: dist`) and uploads it.
+
+`staticwebapp.config.json` sends unknown routes to `index.html` and leaves `/data/*` alone so the trends file is served as JSON.
+
+## Point lavallet.net at the app
+
+Do this in DNS **without editing MX records**. Mail is not part of the website. Do not delete or replace an existing SPF TXT. Add the validation TXT as its own record.
+
+1. In the Static Web App, open **Custom domains → Add**.
+2. Add the apex `lavallet.net` and, if you want it, `www.lavallet.net`.
+3. Create the validation **TXT** record exactly as the portal shows it.
+4. For `www`, create the **CNAME** the portal shows, to `<your-app>.azurestaticapps.net`.
+5. For the apex, prefer an **ALIAS / ANAME** (CNAME flattening) to that same hostname if your DNS host has it. Otherwise use the **A** record the portal shows. Addresses can change; copy them from Azure rather than from this README.
+6. Wait until the portal marks the domain ready. The Free plan requests the certificate.
+7. Send yourself a message and confirm MX records are unchanged.
+
+## Pattern 2: `VITE_MCP_API_URL`
+
+Version 1 of the MCP + Foundry toggle is an in-browser trace. It uses the committed snapshot as stand-in tool output and does not call a model.
+
+When the FastAPI gateway is deployed on Container Apps, set the build-time variable `VITE_MCP_API_URL` to that origin plus path, for example `https://trends.example.azurecontainerapps.io/v1/trends/synthesize`.
+
+- Locally: copy `.env.example` to `.env` and set the variable, then restart `npm run dev`.
+- In GitHub: **Settings → Secrets and variables → Actions → Variables** → `VITE_MCP_API_URL`. The Static Web Apps workflow passes it into both the verify build and the deploy build.
+
+The value is public in the JavaScript bundle. Point it at a read-only route. Keep Foundry keys on the server, and allow CORS from `https://lavallet.net`.
+
+The button **POSTs**:
+
+```json
+{ "task": "developer-trends" }
+```
+
+Return either a trends document (`schemaVersion: 1`, same shape as `public/data/trends.json`) or:
+
+```json
+{
+  "trends": { "schemaVersion": 1 },
+  "trace": [{ "step": 1, "name": "Client → FastAPI Gateway", "payload": {} }]
+}
+```
+
+`scripts/fetch-trends.mjs` is the reference for the document shape: momentum, adoption points, stories, spotlight repos and models, and synthesis bullets.

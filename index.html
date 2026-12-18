@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jack Lavallet · Microsoft Certified AI Developer</title>
+    <meta
+      name="description"
+      content="Jack Lavallet — Microsoft Certified AI Developer and .NET / Azure cloud architect. Portfolio, live AI and developer trends, and the architecture behind lavallet.net."
+    />
+    <link rel="canonical" href="https://lavallet.net" />
+    <meta property="og:title" content="Jack Lavallet · lavallet.net" />
+    <meta
+      property="og:description"
+      content="Microsoft Certified AI Developer · .NET & Azure Cloud. Trends, project architecture, and a free-tier Azure portfolio."
+    />
+    <meta property="og:url" content="https://lavallet.net" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#090b10" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("lavallet-theme");
+          var theme = stored === "light" || stored === "dark" ? stored : "dark";
+          document.documentElement.classList.add(theme);
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "light" ? "#f4f1ea" : "#090b10");
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jack Lavallet",
+        "url": "https://lavallet.net",
+        "jobTitle": "Microsoft Certified AI Developer",
+        "sameAs": ["https://github.com/jlavallet3"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

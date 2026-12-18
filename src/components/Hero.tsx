@@ -1,0 +1,64 @@
+import { site } from "../data/site";
+import { formatTimestamp } from "../lib/format";
+
+const QUICK_LINKS = [
+  { href: site.github, label: "GitHub", external: true },
+  { href: "#work", label: "Projects", external: false },
+  { href: "#trends", label: "Live Trends", external: false },
+  { href: "#platform", label: "Architecture", external: false },
+];
+
+export function Hero({ generatedAt }: { generatedAt: string | null }) {
+  return (
+    <section id="top" className="mx-auto grid max-w-6xl items-end gap-10 px-5 pb-8 pt-14 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)] md:pt-20">
+      <div>
+        <p className="kicker">lavallet.net</p>
+        <h1 className="mt-4 font-display text-[clamp(3.1rem,8vw,6.2rem)] font-semibold leading-[0.92] tracking-tight">
+          Jack Lavallet
+        </h1>
+        <p className="mt-5 max-w-xl font-display text-xl font-medium tracking-tight text-copper md:text-2xl">
+          {site.positioning}
+        </p>
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+          Enterprise .NET is the foundation. The current build work is Python and FastAPI services that call
+          Microsoft Foundry, with data in Azure SQL and Cosmos DB. Delivery runs through GitHub, Azure DevOps, and
+          Atlassian — backlog, pipeline, and production in one loop.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-2">
+          {QUICK_LINKS.map((link) =>
+            link.external ? (
+              <a key={link.label} className="btn btn-solid" href={link.href} target="_blank" rel="noreferrer">
+                {link.label}
+              </a>
+            ) : (
+              <a key={link.label} className="btn" href={link.href}>
+                {link.label}
+              </a>
+            ),
+          )}
+        </div>
+      </div>
+
+      <aside className="panel p-5 md:p-6" aria-label="Platform snapshot">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">Runtime</p>
+        <dl className="mt-4 space-y-3 text-sm">
+          <Row label="Host" value="Azure Static Web Apps Free" />
+          <Row label="Pipeline" value="trends.json · every 12h" />
+          <Row label="Patterns" value="Static JSON · MCP + Foundry" />
+          <Row label="Apps" value="Container Apps · SQL · Cosmos" />
+          <Row label="Models" value="Microsoft Foundry" />
+          <Row label="Snapshot" value={generatedAt ? formatTimestamp(generatedAt) : "Loading…"} />
+        </dl>
+      </aside>
+    </section>
+  );
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="grid grid-cols-[5.5rem_1fr] gap-3 border-t border-line pt-3 first:border-t-0 first:pt-0">
+      <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">{label}</dt>
+      <dd className="m-0 text-ink">{value}</dd>
+    </div>
+  );
+}

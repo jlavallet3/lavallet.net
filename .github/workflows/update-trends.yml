@@ -1,0 +1,41 @@
+name: Update AI trends
+
+on:
+  schedule:
+    # Every 12 hours. GitHub may delay scheduled runs slightly.
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-trends
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch public trends
+        run: node scripts/fetch-trends.mjs
+
+      - name: Commit trends.json when it changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/trends.json
+          if git diff --staged --quiet; then
+            echo "No changes in public/data/trends.json"
+          else
+            git commit -m "chore: refresh public/data/trends.json"
+            git push
+          fi
