@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project, type ProjectStatus } from "../data/projects";
+import { trackEvent } from "../lib/analytics";
 
 export function ProjectsSection() {
   const [active, setActive] = useState<Project | null>(null);
@@ -43,11 +44,29 @@ export function ProjectsSection() {
                 ))}
               </ul>
               <div className="mt-5 flex flex-wrap gap-2">
-                <button type="button" className="btn btn-solid" onClick={() => setActive(project)}>
+                <button
+                  type="button"
+                  className="btn btn-solid"
+                  onClick={() => {
+                    trackEvent("project_architecture_opened", {
+                      projectId: project.slug,
+                      projectTitle: project.name,
+                    });
+                    setActive(project);
+                  }}
+                >
                   Architecture
                 </button>
                 {project.liveUrl ? (
-                  <a className="btn" href={project.liveUrl} target="_blank" rel="noreferrer">
+                  <a
+                    className="btn"
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() =>
+                      trackEvent("portfolio_cta_clicked", { label: "Live Demo", target: project.liveUrl ?? "" })
+                    }
+                  >
                     Live Demo
                   </a>
                 ) : (
@@ -56,7 +75,15 @@ export function ProjectsSection() {
                   </button>
                 )}
                 {project.repoUrl ? (
-                  <a className="btn" href={project.repoUrl} target="_blank" rel="noreferrer">
+                  <a
+                    className="btn"
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() =>
+                      trackEvent("portfolio_cta_clicked", { label: "GitHub Repo", target: project.repoUrl ?? "" })
+                    }
+                  >
                     GitHub Repo
                   </a>
                 ) : (

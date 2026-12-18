@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { site } from "../data/site";
+import { trackEvent } from "../lib/analytics";
 import { useTheme } from "../theme/ThemeProvider";
 
 const LINKS = [
@@ -36,7 +37,13 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a className="btn hidden sm:inline-flex" href={site.github} target="_blank" rel="noreferrer">
+          <a
+            className="btn hidden sm:inline-flex"
+            href={site.github}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackEvent("portfolio_cta_clicked", { label: "GitHub", target: site.github })}
+          >
             GitHub
           </a>
           <button type="button" className="btn" onClick={toggle} aria-pressed={theme === "dark"} aria-label={`Switch to ${next} theme`}>
@@ -72,7 +79,10 @@ export function Navbar() {
               className="rounded-lg px-2 py-2 text-ink no-underline hover:bg-paper-2 sm:hidden"
               target="_blank"
               rel="noreferrer"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                trackEvent("portfolio_cta_clicked", { label: "GitHub", target: site.github });
+                setOpen(false);
+              }}
             >
               GitHub
             </a>

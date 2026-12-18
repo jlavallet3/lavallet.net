@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { trackEvent } from "../lib/analytics";
 import { formatCount, formatTimestamp, safeHttpUrl } from "../lib/format";
 import { useTheme } from "../theme/ThemeProvider";
 import type { TrendsFile } from "../types/trends";
@@ -27,6 +28,12 @@ export function TrendsSection({
 }) {
   const [mode, setMode] = useState<Mode>(readMode);
   const { theme } = useTheme();
+
+  function chooseMode(next: Mode) {
+    if (next === mode) return;
+    trackEvent("trends_mode_toggled", { mode: next });
+    setMode(next);
+  }
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -58,7 +65,7 @@ export function TrendsSection({
           aria-selected={mode === "scheduled"}
           aria-controls="trends-panel"
           className={mode === "scheduled" ? "is-active" : ""}
-          onClick={() => setMode("scheduled")}
+          onClick={() => chooseMode("scheduled")}
         >
           <span className="seg-title">Scheduled Pipeline</span>
           <span className="seg-note">Default · $0 static JSON</span>
@@ -70,7 +77,7 @@ export function TrendsSection({
           aria-selected={mode === "mcp"}
           aria-controls="trends-panel"
           className={mode === "mcp" ? "is-active" : ""}
-          onClick={() => setMode("mcp")}
+          onClick={() => chooseMode("mcp")}
         >
           <span className="seg-title">On-Demand MCP + Foundry</span>
           <span className="seg-note">Interactive under-the-hood trace</span>
@@ -91,7 +98,14 @@ export function TrendsSection({
                 const href = safeHttpUrl(source.url);
                 const className = source.ok ? "chip" : "chip opacity-50";
                 return href ? (
-                  <a key={source.id} className={className} href={href} target="_blank" rel="noreferrer">
+                  <a
+                    key={source.id}
+                    className={className}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => trackEvent("portfolio_cta_clicked", { label: source.label, target: href })}
+                  >
                     {source.label}
                     {source.ok ? "" : " · unavailable"}
                   </a>
@@ -140,12 +154,26 @@ export function TrendsSection({
             {trends.spotlight?.repos?.length || trends.spotlight?.models?.length ? (
               <div className="mt-4 flex flex-wrap gap-2">
                 {trends.spotlight.repos.slice(0, 6).map((repo) => (
-                  <a key={repo.name} className="chip" href={repo.url} target="_blank" rel="noreferrer">
+                  <a
+                    key={repo.name}
+                    className="chip"
+                    href={repo.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => trackEvent("portfolio_cta_clicked", { label: repo.name, target: repo.url })}
+                  >
                     {repo.name} · {formatCount(repo.stars)}
                   </a>
                 ))}
                 {trends.spotlight.models.slice(0, 3).map((model) => (
-                  <a key={model.id} className="chip" href={model.url} target="_blank" rel="noreferrer">
+                  <a
+                    key={model.id}
+                    className="chip"
+                    href={model.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => trackEvent("portfolio_cta_clicked", { label: model.id, target: model.url })}
+                  >
                     {model.id}
                   </a>
                 ))}
