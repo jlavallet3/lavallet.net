@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T16:49:33.442Z",
+  "generatedAt": "2026-12-19T00:13:18.948Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "12h",
@@ -50,21 +50,21 @@
       "id": "open-models",
       "name": "Open models",
       "score": 61,
-      "metric": 1274,
+      "metric": 1258,
       "unit": "mean trend score",
-      "detail": "Mean Hugging Face trending score 1274 · lead deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "detail": "Mean Hugging Face trending score 1258 · lead deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "delta": 0,
-      "deltaBasis": "none"
+      "deltaBasis": "previous-run"
     },
     {
       "id": "llm-agents",
       "name": "LLM & agent repos",
       "score": 76,
-      "metric": 218770,
+      "metric": 218873,
       "unit": "median stars",
-      "detail": "Median stars 218,770 · affaan-m/ECC",
+      "detail": "Median stars 218,873 · affaan-m/ECC",
       "delta": 0,
-      "deltaBasis": "none"
+      "deltaBasis": "previous-run"
     },
     {
       "id": "dotnet",
@@ -74,17 +74,17 @@
       "unit": "median stars",
       "detail": "Median stars 21,444 · dotnet/aspnetcore",
       "delta": 0,
-      "deltaBasis": "none"
+      "deltaBasis": "previous-run"
     },
     {
       "id": "fastapi",
       "name": "FastAPI & Python APIs",
       "score": 80,
-      "metric": 105531,
+      "metric": 105551,
       "unit": "median stars",
-      "detail": "Stars 105,531 · fastapi/fastapi",
+      "detail": "Stars 105,551 · fastapi/fastapi",
       "delta": 0,
-      "deltaBasis": "none"
+      "deltaBasis": "previous-run"
     },
     {
       "id": "azure",
@@ -94,17 +94,17 @@
       "unit": "median stars",
       "detail": "Median stars 5,855 · Azure/azure-quickstart-templates",
       "delta": 0,
-      "deltaBasis": "none"
+      "deltaBasis": "previous-run"
     },
     {
       "id": "hn-ai",
       "name": "HN AI front page",
-      "score": 75,
-      "metric": 3316,
+      "score": 81,
+      "metric": 4375,
       "unit": "front-page points",
-      "detail": "10 matching stories · 3,316 points",
-      "delta": 0,
-      "deltaBasis": "none"
+      "detail": "10 matching stories · 4,375 points",
+      "delta": 6,
+      "deltaBasis": "previous-run"
     }
   ],
   "adoption": {
@@ -215,10 +215,51 @@
           "foundry": 74,
           "openModels": 61
         }
+      },
+      {
+        "label": "Dec 19",
+        "date": "2026-12-19",
+        "live": true,
+        "values": {
+          "dotnet": 63,
+          "fastapi": 80,
+          "foundry": 74,
+          "openModels": 61
+        }
       }
     ]
   },
   "stories": [
+    {
+      "id": "hn-50956530",
+      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-18T19:57:18.000Z",
+      "score": 175,
+      "detail": "175 points"
+    },
+    {
+      "id": "hn-50954030",
+      "title": "Ask HN: What is the point of LICENCE in the AI age?",
+      "url": "https://news.ycombinator.com/item?id=50954030",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-18T16:59:32.000Z",
+      "score": 126,
+      "detail": "126 points"
+    },
+    {
+      "id": "hn-50953587",
+      "title": "Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-18T16:33:12.000Z",
+      "score": 585,
+      "detail": "585 points"
+    },
     {
       "id": "hn-50953345",
       "title": "Anthropic's Rattle Language",
@@ -226,8 +267,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T16:15:01.000Z",
-      "score": 84,
-      "detail": "84 points"
+      "score": 547,
+      "detail": "547 points"
     },
     {
       "id": "hn-50953208",
@@ -236,8 +277,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T16:04:39.000Z",
-      "score": 112,
-      "detail": "112 points"
+      "score": 379,
+      "detail": "379 points"
     },
     {
       "id": "hn-50948647",
@@ -246,8 +287,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-18T08:44:07.000Z",
-      "score": 319,
-      "detail": "319 points"
+      "score": 462,
+      "detail": "462 points"
     },
     {
       "id": "hn-50947359",
@@ -256,18 +297,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T05:30:04.000Z",
-      "score": 217,
-      "detail": "217 points"
-    },
-    {
-      "id": "hn-50943885",
-      "title": "Show HN: My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows",
-      "url": "https://lukstei.com/dsh-plugins/",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-17T22:30:17.000Z",
-      "score": 77,
-      "detail": "77 points"
+      "score": 271,
+      "detail": "271 points"
     },
     {
       "id": "hn-50940325",
@@ -276,18 +307,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-17T18:33:57.000Z",
-      "score": 1566,
-      "detail": "1566 points"
-    },
-    {
-      "id": "hn-50938868",
-      "title": "Claude Conjectures",
-      "url": "https://www.anthropic.com/conjectures",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-17T17:05:34.000Z",
-      "score": 651,
-      "detail": "651 points"
+      "score": 1643,
+      "detail": "1643 points"
     },
     {
       "id": "rss-79f68ed2",
@@ -298,16 +319,6 @@
       "publishedAt": "2026-12-17T17:00:00.000Z",
       "score": null,
       "detail": null
-    },
-    {
-      "id": "hn-50935626",
-      "title": "If AI takes all the jobs, what will people do all day?",
-      "url": "https://www.economist.com/interactive/christmas-specials/2026/12/17/if-ai-takes-all-the-jobs-what-will-people-do-all-day",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2026-12-17T13:40:46.000Z",
-      "score": 160,
-      "detail": "160 points"
     },
     {
       "id": "rss-c47eac9e",
@@ -326,8 +337,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-16T13:29:19.000Z",
-      "score": 1309,
-      "detail": "image-text-to-text · 1,309 likes · trend 1224"
+      "score": 1463,
+      "detail": "image-text-to-text · 1,463 likes · trend 1341"
     },
     {
       "id": "rss-f4ca8c0b",
@@ -386,8 +397,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-12T15:40:56.000Z",
-      "score": 3730,
-      "detail": "image-text-to-text · 3,730 likes · trend 3096"
+      "score": 3815,
+      "detail": "image-text-to-text · 3,815 likes · trend 3132"
     },
     {
       "id": "rss-da53118e",
@@ -405,7 +416,7 @@
       {
         "name": "affaan-m/ECC",
         "url": "https://github.com/affaan-m/ECC",
-        "stars": 324637,
+        "stars": 324715,
         "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor…",
         "language": "JavaScript",
         "bucket": "llm"
@@ -413,7 +424,7 @@
       {
         "name": "NousResearch/hermes-agent",
         "url": "https://github.com/NousResearch/hermes-agent",
-        "stars": 274173,
+        "stars": 274267,
         "description": "The agent that grows with you",
         "language": "Python",
         "bucket": "llm"
@@ -421,7 +432,7 @@
       {
         "name": "fastapi/fastapi",
         "url": "https://github.com/fastapi/fastapi",
-        "stars": 105531,
+        "stars": 105551,
         "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
         "language": "Python",
         "bucket": "fastapi"
@@ -445,7 +456,7 @@
       {
         "name": "Azure/azure-quickstart-templates",
         "url": "https://github.com/Azure/azure-quickstart-templates",
-        "stars": 14932,
+        "stars": 14933,
         "description": "Azure Quickstart Templates",
         "language": "Bicep",
         "bucket": "azure"
@@ -453,7 +464,7 @@
       {
         "name": "Azure/Azure-Sentinel",
         "url": "https://github.com/Azure/Azure-Sentinel",
-        "stars": 6301,
+        "stars": 6302,
         "description": "Cloud-native SIEM for intelligent security analytics for your entire enterprise.",
         "language": "HTML",
         "bucket": "azure"
@@ -464,59 +475,59 @@
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "pipeline": "image-text-to-text",
-        "likes": 3730,
+        "likes": 3815,
         "downloads": 90338,
-        "trendingScore": 3096
-      },
-      {
-        "id": "Qwen/Qwen4-35B-A3B",
-        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-        "pipeline": "image-text-to-text",
-        "likes": 10492,
-        "downloads": 403520,
-        "trendingScore": 1327
+        "trendingScore": 3132
       },
       {
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "pipeline": "image-text-to-text",
-        "likes": 1309,
+        "likes": 1463,
         "downloads": 6081,
-        "trendingScore": 1224
+        "trendingScore": 1341
+      },
+      {
+        "id": "Qwen/Qwen4-35B-A3B",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "pipeline": "image-text-to-text",
+        "likes": 10576,
+        "downloads": 403520,
+        "trendingScore": 1257
       },
       {
         "id": "ACE-Music/ACE-Music-V1-Flash",
         "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
         "pipeline": "text-to-audio",
-        "likes": 1103,
+        "likes": 1139,
         "downloads": 9944,
-        "trendingScore": 843
+        "trendingScore": 728
       },
       {
         "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "pipeline": "image-text-to-text",
-        "likes": 4205,
+        "likes": 4260,
         "downloads": 14535156,
-        "trendingScore": 583
+        "trendingScore": 554
       },
       {
-        "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-        "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+        "id": "unsloth/Qwen4-35B-A3B-GGUF",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
         "pipeline": "image-text-to-text",
-        "likes": 2454,
-        "downloads": 5775642,
-        "trendingScore": 570
+        "likes": 4318,
+        "downloads": 36286946,
+        "trendingScore": 534
       }
     ]
   },
   "synthesis": {
     "note": "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
     "bullets": [
-      "FastAPI & Python APIs leads this snapshot at index 80. Stars 105,531 · fastapi/fastapi.",
-      "Highest Hugging Face trend in the pull: deepseek-ai/DeepSeek-V4.1-Flash-1214 (3,730 likes, trend 3096).",
-      "Heaviest public repo in the sample: affaan-m/ECC (324,637 stars).",
-      "Latest story in the mix: “Anthropic's Rattle Language” (Hacker News)."
+      "HN AI front page leads this snapshot at index 81. 10 matching stories · 4,375 points.",
+      "Highest Hugging Face trend in the pull: deepseek-ai/DeepSeek-V4.1-Flash-1214 (3,815 likes, trend 3132).",
+      "Heaviest public repo in the sample: affaan-m/ECC (324,715 stars).",
+      "Latest story in the mix: “Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)” (Hacker News)."
     ]
   }
 }
