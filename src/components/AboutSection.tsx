@@ -1,6 +1,36 @@
 import { credentials, site } from "../data/site";
 import { trackEvent } from "../lib/analytics";
 
+const CERTIFICATIONS = [
+  {
+    id: "AI-901",
+    href: "https://learn.microsoft.com/api/credentials/share/en-us/JackLavallet-7287/AA54C61BE11A3E3B?sharingId=580C8C4A607409DA",
+  },
+  {
+    id: "AI-103",
+    href: "https://learn.microsoft.com/api/credentials/share/en-us/JackLavallet-7287/A6D2C3FE4C97B75F?sharingId=580C8C4A607409DA",
+  },
+  {
+    id: "AI-500",
+    href: "https://learn.microsoft.com/en-us/credentials/certifications/multi-agent-ai-solutions-expert/",
+  },
+] as const;
+
+function CertLink({ id, href }: { id: string; href: string }) {
+  return (
+    <a
+      className="text-link"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => trackEvent("portfolio_cta_clicked", { label: id, target: href })}
+    >
+      {id}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
 export function AboutSection() {
   const linkedin = site.linkedin.includes("/in/") ? site.linkedin : "https://www.linkedin.com/";
 
@@ -11,8 +41,10 @@ export function AboutSection() {
           <p className="kicker">04 — About</p>
           <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-5xl">About & credentials</h2>
           <p className="mt-4 text-lg text-muted">
-            Microsoft Certified AI Developer. The engineering background is enterprise .NET and Azure cloud
-            architecture, with current work in Python, FastAPI, and Microsoft Foundry.
+            Enterprise architect and Microsoft Certified AI Developer (
+            <CertLink {...CERTIFICATIONS[0]} />, <CertLink {...CERTIFICATIONS[1]} />, and{" "}
+            <CertLink {...CERTIFICATIONS[2]} /> [in process]). The engineering background is enterprise .NET with
+            current work in Azure cloud architecture, Python, FastAPI, and Microsoft Foundry.
           </p>
           <p className="mt-4 text-muted">
             Day to day that means GitHub, Azure DevOps, and Atlassian: issues, pipelines, and the systems they ship.
