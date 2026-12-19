@@ -2,7 +2,7 @@ export const site = {
   name: "Jack Lavallet",
   domain: "lavallet.net",
   url: "https://lavallet.net",
-  positioning: "Microsoft Certified AI Developer · .NET & Azure Cloud",
+  positioning: "Enterprise Architect · Microsoft Certified AI Developer · .NET & Azure Cloud",
   github: "https://github.com/jlavallet3",
   githubHandle: "jlavallet3",
   /**

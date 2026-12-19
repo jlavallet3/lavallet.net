@@ -17,13 +17,13 @@ export function Hero({ generatedAt }: { generatedAt: string | null }) {
         <h1 className="mt-4 font-display text-[clamp(3.1rem,8vw,6.2rem)] font-semibold leading-[0.92] tracking-tight">
           Jack Lavallet
         </h1>
-        <p className="mt-5 max-w-xl font-display text-xl font-medium tracking-tight text-copper md:text-2xl">
+        <p className="mt-5 max-w-2xl text-balance font-display text-xl font-medium tracking-tight text-copper md:text-2xl">
           {site.positioning}
         </p>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-          Enterprise .NET is the foundation. The current build work is Python and FastAPI services that call
-          Microsoft Foundry, with data in Azure SQL and Cosmos DB. Delivery runs through GitHub, Azure DevOps, and
-          Atlassian — backlog, pipeline, and production in one loop.
+          Enterprise .NET is the foundation. The current build work is Python and FastAPI services hosted in Microsoft
+          Azure that call Microsoft Foundry agents, with data in Azure SQL and Cosmos DB. Delivery runs through GitHub
+          — backlog, pipeline, and production in one loop.
         </p>
         <div className="mt-8 flex flex-wrap gap-2">
           {QUICK_LINKS.map((link) =>
