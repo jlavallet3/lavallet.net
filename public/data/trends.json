@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T01:41:47.766Z",
+  "generatedAt": "2026-12-19T12:07:07.004Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "12h",
@@ -55,20 +55,20 @@
     {
       "id": "open-models",
       "name": "Open models",
-      "score": 61,
-      "metric": 1257,
+      "score": 60,
+      "metric": 1254,
       "unit": "mean trend score",
-      "detail": "Mean Hugging Face trending score 1257 · lead deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "delta": 0,
+      "detail": "Mean Hugging Face trending score 1254 · lead deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "delta": -1,
       "deltaBasis": "previous-run"
     },
     {
       "id": "llm-agents",
       "name": "LLM & agent repos",
       "score": 76,
-      "metric": 218896,
+      "metric": 219077,
       "unit": "median stars",
-      "detail": "Median stars 218,896 · affaan-m/ECC",
+      "detail": "Median stars 219,077 · affaan-m/ECC",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -105,11 +105,11 @@
     {
       "id": "hn-ai",
       "name": "HN AI front page",
-      "score": 83,
-      "metric": 4658,
+      "score": 87,
+      "metric": 5630,
       "unit": "front-page points",
-      "detail": "10 matching stories · 4,658 points",
-      "delta": 0,
+      "detail": "10 matching stories · 5,630 points",
+      "delta": 4,
       "deltaBasis": "previous-run"
     }
   ],
@@ -229,13 +229,23 @@
         "values": {
           "dotnet": 63,
           "fastapi": 80,
-          "foundry": 74,
-          "openModels": 61
+          "foundry": 73,
+          "openModels": 60
         }
       }
     ]
   },
   "stories": [
+    {
+      "id": "hn-50960304",
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-19T01:45:19.000Z",
+      "score": 556,
+      "detail": "556 points"
+    },
     {
       "id": "hn-50958822",
       "title": "Three bugs in Anthropic's verified Rattle parser",
@@ -243,8 +253,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T23:17:24.000Z",
-      "score": 219,
-      "detail": "219 points"
+      "score": 486,
+      "detail": "486 points"
     },
     {
       "id": "hn-50956530",
@@ -253,8 +263,18 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-18T19:57:18.000Z",
-      "score": 204,
-      "detail": "204 points"
+      "score": 320,
+      "detail": "320 points"
+    },
+    {
+      "id": "rss-b3090079",
+      "title": "Strengthening security through modernization",
+      "url": "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/",
+      "source": "Azure Blog",
+      "tag": "Microsoft / Azure AI",
+      "publishedAt": "2026-12-18T17:00:25.000Z",
+      "score": null,
+      "detail": null
     },
     {
       "id": "hn-50953587",
@@ -263,8 +283,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T16:33:12.000Z",
-      "score": 613,
-      "detail": "613 points"
+      "score": 725,
+      "detail": "725 points"
     },
     {
       "id": "hn-50953345",
@@ -273,8 +293,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T16:15:01.000Z",
-      "score": 573,
-      "detail": "573 points"
+      "score": 690,
+      "detail": "690 points"
     },
     {
       "id": "hn-50953208",
@@ -283,28 +303,18 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T16:04:39.000Z",
-      "score": 400,
-      "detail": "400 points"
+      "score": 445,
+      "detail": "445 points"
     },
     {
       "id": "hn-50948647",
-      "title": "Lies, Damned Lies, and AI Benchmarks",
+      "title": "Lies, damned lies, and AI benchmarks",
       "url": "https://hamel.dev/blog/posts/benchmarks/",
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-18T08:44:07.000Z",
-      "score": 483,
-      "detail": "483 points"
-    },
-    {
-      "id": "hn-50947359",
-      "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
-      "url": "https://github.com/web-casa/divemakeup",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-18T05:30:04.000Z",
-      "score": 273,
-      "detail": "273 points"
+      "score": 529,
+      "detail": "529 points"
     },
     {
       "id": "hn-50940325",
@@ -313,8 +323,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-17T18:33:57.000Z",
-      "score": 1644,
-      "detail": "1644 points"
+      "score": 1655,
+      "detail": "1655 points"
     },
     {
       "id": "rss-79f68ed2",
@@ -343,8 +353,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-16T13:29:19.000Z",
-      "score": 1479,
-      "detail": "image-text-to-text · 1,479 likes · trend 1353"
+      "score": 1582,
+      "detail": "image-text-to-text · 1,582 likes · trend 1448"
     },
     {
       "id": "rss-f4ca8c0b",
@@ -403,18 +413,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-12T15:40:56.000Z",
-      "score": 3834,
-      "detail": "image-text-to-text · 3,834 likes · trend 3141"
-    },
-    {
-      "id": "rss-da53118e",
-      "title": "Trusted agents need trusted content: what’s new in Azure Document Intelligence and Content Understanding",
-      "url": "https://devblogs.microsoft.com/foundry/trusted-agents-need-trusted-content-whats-new-in-azure-document-intelligence-and-content-understanding/",
-      "source": "Microsoft Foundry Blog",
-      "tag": "Microsoft / Azure AI",
-      "publishedAt": "2026-12-11T17:05:24.000Z",
-      "score": null,
-      "detail": null
+      "score": 3936,
+      "detail": "image-text-to-text · 3,936 likes · trend 3211"
     }
   ],
   "spotlight": {
@@ -422,7 +422,7 @@
       {
         "name": "affaan-m/ECC",
         "url": "https://github.com/affaan-m/ECC",
-        "stars": 324731,
+        "stars": 324883,
         "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor…",
         "language": "JavaScript",
         "bucket": "llm"
@@ -430,7 +430,7 @@
       {
         "name": "NousResearch/hermes-agent",
         "url": "https://github.com/NousResearch/hermes-agent",
-        "stars": 274283,
+        "stars": 274404,
         "description": "The agent that grows with you",
         "language": "Python",
         "bucket": "llm"
@@ -481,113 +481,113 @@
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "pipeline": "image-text-to-text",
-        "likes": 3834,
-        "downloads": 90338,
-        "trendingScore": 3141
+        "likes": 3936,
+        "downloads": 110420,
+        "trendingScore": 3211
       },
       {
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "pipeline": "image-text-to-text",
-        "likes": 1479,
-        "downloads": 6081,
-        "trendingScore": 1353
+        "likes": 1582,
+        "downloads": 15516,
+        "trendingScore": 1448
       },
       {
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "pipeline": "image-text-to-text",
-        "likes": 10596,
-        "downloads": 403520,
-        "trendingScore": 1252
+        "likes": 10647,
+        "downloads": 423983,
+        "trendingScore": 1206
       },
       {
         "id": "ACE-Music/ACE-Music-V1-Flash",
         "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
         "pipeline": "text-to-audio",
-        "likes": 1151,
-        "downloads": 9944,
-        "trendingScore": 712
-      },
-      {
-        "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-        "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-        "pipeline": "image-text-to-text",
-        "likes": 4271,
-        "downloads": 14535156,
-        "trendingScore": 552
+        "likes": 1170,
+        "downloads": 10868,
+        "trendingScore": 620
       },
       {
         "id": "unsloth/Qwen4-35B-A3B-GGUF",
         "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
         "pipeline": "image-text-to-text",
-        "likes": 4328,
-        "downloads": 36286946,
-        "trendingScore": 530
+        "likes": 4355,
+        "downloads": 37639329,
+        "trendingScore": 521
+      },
+      {
+        "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "pipeline": "image-text-to-text",
+        "likes": 4311,
+        "downloads": 15230957,
+        "trendingScore": 518
       }
     ]
   },
   "modelPopularity": {
     "source": "openrouter",
-    "windowStart": "2026-11-18",
-    "windowEnd": "2026-12-17",
-    "sourceUrl": "https://openrouter.ai/api/v1/datasets/exports/rankings-daily/2026-12-18.csv",
+    "windowStart": "2026-11-19",
+    "windowEnd": "2026-12-18",
+    "sourceUrl": "https://openrouter.ai/api/v1/datasets/exports/rankings-daily/2026-12-19.csv",
     "models": [
       {
         "id": "deepseek/deepseek-v4.1-flash-20261017",
         "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
         "author": "deepseek",
         "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-        "tokens": 352257372248712,
-        "share": 0.29962351044579466
+        "tokens": 348371339049913,
+        "share": 0.29823397880817254
       },
       {
         "id": "tencent/hy4-flash-20261116",
         "name": "Tencent: Hy4 flash",
         "author": "tencent",
         "url": "https://openrouter.ai/tencent/hy4-flash",
-        "tokens": 140002317194670,
-        "share": 0.11908334375127062
+        "tokens": 117189215224709,
+        "share": 0.10032342507046708
       },
       {
         "id": "deepseek/deepseek-v4.1-flash-20261214",
         "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
         "author": "deepseek",
         "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-        "tokens": 63570144351900,
-        "share": 0.054071571841550946
+        "tokens": 85125885479570,
+        "share": 0.07287462738863144
       },
       {
         "id": "deepseek/deepseek-v4.1-flash-20260910",
         "name": "DeepSeek: DeepSeek V4.1 Flash",
         "author": "deepseek",
         "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
-        "tokens": 56843606516578,
-        "share": 0.048350104987643236
+        "tokens": 55958593984354,
+        "share": 0.04790507215082316
       },
       {
         "id": "z-ai/glm-5.3-flash-20260826",
         "name": "Z.ai: GLM 5.3 Flash",
         "author": "z-ai",
         "url": "https://openrouter.ai/z-ai/glm-5.3-flash",
-        "tokens": 54104127699939,
-        "share": 0.046019955714702736
+        "tokens": 53307521630281,
+        "share": 0.04563554028169813
       },
       {
         "id": "anthropic/claude-opus-5.5-20260921",
         "name": "Anthropic: Claude Opus 5.5",
         "author": "anthropic",
         "url": "https://openrouter.ai/anthropic/claude-opus-5.5",
-        "tokens": 37338362622142,
-        "share": 0.03175931056240694
+        "tokens": 37602008210560,
+        "share": 0.03219035340391812
       },
       {
         "id": "openai/gpt-6-luna-20260922",
         "name": "OpenAI: GPT-6 Luna",
         "author": "openai",
         "url": "https://openrouter.ai/openai/gpt-6-luna",
-        "tokens": 34413510520516,
-        "share": 0.029271486251933206
+        "tokens": 34108226366100,
+        "share": 0.02919939420675014
       },
       {
         "id": "meta/muse-ember-1.1-20261208:free",
@@ -595,17 +595,17 @@
         "author": "meta",
         "url": "https://openrouter.ai/meta/muse-ember-1.1:free",
         "tokens": 24033669977642,
-        "share": 0.020442588672104446
+        "share": 0.02057476095003254
       }
     ]
   },
   "synthesis": {
     "note": "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
     "bullets": [
-      "HN AI front page leads this snapshot at index 83. 10 matching stories · 4,658 points.",
-      "Highest Hugging Face trend in the pull: deepseek-ai/DeepSeek-V4.1-Flash-1214 (3,834 likes, trend 3141).",
-      "Heaviest public repo in the sample: affaan-m/ECC (324,731 stars).",
-      "Latest story in the mix: “Three bugs in Anthropic's verified Rattle parser” (Hacker News)."
+      "HN AI front page leads this snapshot at index 87. 10 matching stories · 5,630 points.",
+      "Highest Hugging Face trend in the pull: deepseek-ai/DeepSeek-V4.1-Flash-1214 (3,936 likes, trend 3211).",
+      "Heaviest public repo in the sample: affaan-m/ECC (324,883 stars).",
+      "Latest story in the mix: “Expanding our safeguards on AI research” (Hacker News)."
     ]
   }
 }
