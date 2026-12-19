@@ -17,7 +17,7 @@ export const site = {
 export const credentials = [
   "Microsoft Certified AI Developer",
   ".NET / Azure cloud architecture",
-  "C# - .NET Web API",
+  "C# · ASP.NET Core & .NET Framework",
   "Entity Framework ORM",
   "Python · FastAPI",
   "Microsoft Foundry",
