@@ -1,6 +1,6 @@
 # lavallet.net
 
-Portfolio hub for Jack Lavallet — Microsoft Certified AI Developer and .NET / Azure cloud architect.
+Portfolio hub for Jack Lavallet — Microsoft certified AI developer and .NET / Azure cloud architect.
 
 The site is a static React app (Vite, TypeScript, Tailwind). It is meant to deploy on **Azure Static Web Apps (Free)** from GitHub Actions. Charts and the news list read `public/data/trends.json`, which a scheduled workflow refreshes from free public endpoints. No paid API keys.
 
