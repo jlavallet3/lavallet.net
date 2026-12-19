@@ -66,7 +66,7 @@ export function MomentumChart({ items }: { items: MomentumItem[] }) {
                   : "No earlier run to compare";
               return (
                 <div
-                  className="max-w-[13rem] rounded-lg border border-line px-3 py-2 text-xs shadow-panel"
+                  className="chart-tip max-w-[13rem] rounded-lg border border-line px-3 py-2 text-xs shadow-panel"
                   style={{ background: theme.tooltip, color: theme.ink }}
                 >
                   <p className="font-semibold">{row.name}</p>

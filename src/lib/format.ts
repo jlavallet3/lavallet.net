@@ -32,6 +32,14 @@ export function formatCount(value: number): string {
   return String(value);
 }
 
+export function formatTokens(value: number): string {
+  if (!Number.isFinite(value)) return "";
+  if (value >= 1_000_000_000_000) return `${(value / 1_000_000_000_000).toFixed(1)}T`;
+  if (value >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(1)}B`;
+  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`;
+  return formatCount(value);
+}
+
 export function safeHttpUrl(value: string): string | null {
   try {
     const url = new URL(value);

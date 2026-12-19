@@ -38,7 +38,7 @@ export function AdoptionChart({ adoption }: { adoption: TrendsFile["adoption"] }
               const live = Boolean((payload[0]?.payload as { live?: boolean } | undefined)?.live);
               return (
                 <div
-                  className="rounded-lg border border-line px-3 py-2 text-xs shadow-panel"
+                  className="chart-tip rounded-lg border border-line px-3 py-2 text-xs shadow-panel"
                   style={{ background: theme.tooltip, color: theme.ink }}
                 >
                   <p className="font-mono text-[11px] text-faint">

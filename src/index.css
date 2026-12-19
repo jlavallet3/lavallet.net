@@ -332,6 +332,71 @@ section[id] {
   border-color: transparent;
 }
 
+.carousel:focus-visible {
+  outline-offset: 4px;
+}
+
+.carousel-pills {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+  scrollbar-width: thin;
+}
+
+.carousel-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.carousel-pill.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: transparent;
+}
+
+.carousel-pill-index {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+}
+
+.carousel-slide {
+  min-width: 0;
+  animation: carousel-in 420ms ease;
+}
+
+.chart-tip {
+  background: var(--tooltip-bg);
+  color: var(--ink);
+  opacity: 1;
+}
+
+@keyframes carousel-in {
+  from {
+    opacity: 0;
+    transform: translateX(1.1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (min-width: 768px) {
   .seg {
     grid-template-columns: 1fr 1fr;

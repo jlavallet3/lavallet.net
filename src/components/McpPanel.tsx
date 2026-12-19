@@ -191,6 +191,7 @@ function withDefaults(trends: TrendsFile): TrendsFile {
     warnings: trends.warnings ?? [],
     sources: trends.sources ?? [],
     spotlight: trends.spotlight ?? { repos: [], models: [] },
+    modelPopularity: trends.modelPopularity,
     synthesis: trends.synthesis ?? { note: "", bullets: [] },
     pipeline: trends.pipeline ?? { id: "on-demand", cadence: "request", script: "mcp" },
   };
