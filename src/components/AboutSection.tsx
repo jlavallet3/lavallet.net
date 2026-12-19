@@ -43,7 +43,9 @@ export function AboutSection() {
           <p className="mt-4 text-lg text-muted">
             Enterprise architect and Microsoft Certified AI Developer (
             <CertLink {...CERTIFICATIONS[0]} />, <CertLink {...CERTIFICATIONS[1]} />, and{" "}
-            <CertLink {...CERTIFICATIONS[2]} /> [in process]). The engineering background is enterprise .NET with
+            <span className="whitespace-nowrap">
+              <CertLink {...CERTIFICATIONS[2]} /> [in process]
+            </span>). The engineering background is enterprise .NET with
             current work in Azure cloud architecture, Python, FastAPI, and Microsoft Foundry.
           </p>
           <p className="mt-4 text-muted">
@@ -83,7 +85,7 @@ export function AboutSection() {
         </div>
         <ul className="grid content-start gap-2 sm:grid-cols-2">
           {credentials.map((item) => (
-            <li key={item} className="panel px-4 py-3 text-sm">
+            <li key={item} className="panel px-4 py-3 text-sm text-balance">
               {item}
             </li>
           ))}

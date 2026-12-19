@@ -21,6 +21,6 @@ export const credentials = [
   "Entity Framework ORM",
   "Python · FastAPI",
   "Microsoft Foundry",
-  "SQL Server - Azure SQL · Cosmos DB",
+  "SQL Server - Azure SQL · Cosmos\u00a0DB",
   "GitHub · Azure DevOps · Atlassian",
 ] as const;
