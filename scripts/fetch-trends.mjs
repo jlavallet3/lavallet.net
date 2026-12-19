@@ -5,7 +5,8 @@
  * Sources:
  * - Hacker News Firebase API
  * - GitHub repository search (unauthenticated)
- * - Hugging Face models API (trendingScore for the momentum index, downloads for the popularity chart)
+ * - Hugging Face models API (trendingScore for the momentum index)
+ * - OpenRouter public rankings CSV (LLM token usage, no API key)
  * - Microsoft Foundry, Azure Blog, and .NET Blog RSS
  *
  * Adoption history: the first successful run stores a one-time baseline
@@ -13,6 +14,7 @@
  * baseline and upsert a single live point per UTC day.
  */
 
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,6 +42,11 @@ const SOURCES = [
     id: "huggingface",
     label: "Hugging Face",
     url: "https://huggingface.co/models",
+  },
+  {
+    id: "openrouter",
+    label: "OpenRouter",
+    url: "https://openrouter.ai/rankings",
   },
   {
     id: "foundry-blog",
@@ -351,10 +358,6 @@ function mapHfModel(model) {
   };
 }
 
-function hasRichCounts(models) {
-  return models.some((model) => model.downloads > 0 || model.likes > 0);
-}
-
 async function fetchHfModels(sort, limit) {
   const models = await fetchJson(
     `https://huggingface.co/api/models?sort=${encodeURIComponent(sort)}&direction=-1&limit=${limit}`,
@@ -374,43 +377,158 @@ async function loadModels() {
   }
 }
 
-async function loadModelPopularity() {
-  const attempts = [
-    { sort: "downloads", url: "https://huggingface.co/api/models?sort=downloads&direction=-1&limit=8" },
-    { sort: "trendingScore", url: "https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=8" },
-  ];
-  for (const attempt of attempts) {
-    try {
-      const models = (await fetchHfModels(attempt.sort, 8)).slice(0, 8);
-      if (!models.length || !hasRichCounts(models)) {
-        throw new Error("model list lacked download and like counts");
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const char = text[i];
+    if (quoted) {
+      if (char === '"' && text[i + 1] === '"') {
+        field += '"';
+        i += 1;
+      } else if (char === '"') {
+        quoted = false;
+      } else {
+        field += char;
       }
-      sourceOk.add("huggingface");
-      return {
-        sort: attempt.sort,
-        sourceUrl: attempt.url,
-        models: models.map(({ createdAt: _createdAt, ...model }) => model),
-      };
-    } catch (error) {
-      warn(
-        `Hugging Face popularity (${attempt.sort}) failed: ${error instanceof Error ? error.message : "unknown error"}`,
-      );
+    } else if (char === '"') {
+      quoted = true;
+    } else if (char === ",") {
+      row.push(field);
+      field = "";
+    } else if (char === "\n") {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else if (char !== "\r") {
+      field += char;
     }
   }
-  return null;
+  if (field.length || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows.filter((item) => item.some((value) => value !== ""));
 }
 
-function fallbackPopularity(previous, trendingModels) {
-  if (previous?.modelPopularity?.models?.length) return previous.modelPopularity;
-  const models = (trendingModels.length ? trendingModels : previous?.spotlight?.models || [])
-    .slice(0, 8)
-    .map(({ createdAt: _createdAt, ...model }) => model);
-  if (!models.length) return null;
+function humanizeSlug(slug) {
+  const [author, rest = slug] = slug.split("/");
+  const variant = rest.includes(":") ? rest.slice(rest.indexOf(":") + 1) : "";
+  const base = rest.replace(/:\w+$/, "").replace(/-\d{8}$/, "");
+  const name = base
+    .split("-")
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
   return {
-    sort: "trendingScore",
-    sourceUrl: "https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=8",
-    models,
+    author,
+    name: variant ? `${name} (${variant})` : name,
   };
+}
+
+async function loadOpenRouterNames() {
+  try {
+    const payload = await fetchJson("https://openrouter.ai/api/v1/models");
+    const models = Array.isArray(payload?.data) ? payload.data : [];
+    const byCanonical = new Map();
+    for (const model of models) {
+      const canonical = model.canonical_slug;
+      if (!canonical || typeof model.id !== "string" || typeof model.name !== "string") continue;
+      const list = byCanonical.get(canonical) || [];
+      list.push(model);
+      byCanonical.set(canonical, list);
+    }
+    return byCanonical;
+  } catch (error) {
+    warn(`OpenRouter model names failed: ${error instanceof Error ? error.message : "unknown error"}`);
+    return new Map();
+  }
+}
+
+function resolveOpenRouterModel(slug, names) {
+  const variant = slug.includes(":") ? slug.slice(slug.indexOf(":") + 1) : "";
+  const base = slug.replace(/:\w+$/, "");
+  const candidates = names.get(base) || [];
+  const plain = candidates.find((model) => !String(model.id).includes(":"));
+  const tagged = variant
+    ? candidates.find((model) => String(model.id).endsWith(`:${variant}`))
+    : null;
+  const picked = tagged || plain || candidates[0] || null;
+  const fallback = humanizeSlug(slug);
+  let name = picked?.name || fallback.name;
+  if (variant && !new RegExp(variant, "i").test(name)) name = `${name} (${variant})`;
+  const id = tagged?.id || (variant && plain?.id ? `${plain.id}:${variant}` : picked?.id) || slug;
+  return {
+    id: slug,
+    name,
+    author: fallback.author,
+    url: `https://openrouter.ai/${id}`,
+  };
+}
+
+async function loadModelPopularity() {
+  const manifestUrl = "https://openrouter.ai/api/v1/datasets/exports/rankings-daily/latest.manifest.json";
+  try {
+    const manifest = await fetchJson(manifestUrl);
+    const csvUrl = manifest?.files?.csv?.url;
+    const expected = manifest?.files?.csv?.sha256;
+    if (!csvUrl || !expected) throw new Error("manifest missing csv url or checksum");
+    const csv = await fetchText(csvUrl);
+    const digest = createHash("sha256").update(csv).digest("hex");
+    if (digest !== expected) throw new Error("rankings csv checksum mismatch");
+    const rows = parseCsv(csv);
+    const header = rows[0] || [];
+    const dateIdx = header.indexOf("date");
+    const slugIdx = header.indexOf("model_permaslug");
+    const tokenIdx = header.indexOf("total_tokens");
+    if (dateIdx < 0 || slugIdx < 0 || tokenIdx < 0) throw new Error("rankings csv missing columns");
+
+    const totals = new Map();
+    const dates = new Set();
+    let windowTokens = 0;
+    for (const row of rows.slice(1)) {
+      const date = row[dateIdx];
+      const slug = row[slugIdx];
+      const tokens = Number(row[tokenIdx]);
+      if (!date || !slug || !Number.isFinite(tokens) || tokens <= 0) continue;
+      dates.add(date);
+      windowTokens += tokens;
+      if (slug === "other") continue;
+      totals.set(slug, (totals.get(slug) || 0) + tokens);
+    }
+    if (!totals.size || !windowTokens) throw new Error("rankings csv had no model tokens");
+
+    const names = await loadOpenRouterNames();
+    const ranked = [...totals.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 8)
+      .map(([slug, tokens]) => ({
+        ...resolveOpenRouterModel(slug, names),
+        tokens,
+        share: tokens / windowTokens,
+      }));
+    const orderedDates = [...dates].sort();
+    sourceOk.add("openrouter");
+    return {
+      source: "openrouter",
+      windowStart: orderedDates[0],
+      windowEnd: orderedDates.at(-1),
+      sourceUrl: csvUrl,
+      models: ranked,
+    };
+  } catch (error) {
+    warn(`OpenRouter popularity failed: ${error instanceof Error ? error.message : "unknown error"}`);
+    return null;
+  }
+}
+
+function fallbackPopularity(previous) {
+  const prior = previous?.modelPopularity;
+  if (prior?.source === "openrouter" && Array.isArray(prior.models) && prior.models.length) return prior;
+  return null;
 }
 
 function modelStories(models) {
@@ -646,8 +764,13 @@ function validate(data) {
   if (!Array.isArray(data.momentum) || data.momentum.length < 4) throw new Error("momentum");
   if (!Array.isArray(data.adoption?.points) || data.adoption.points.length < 4) throw new Error("adoption");
   if (!Array.isArray(data.stories) || data.stories.length < 5) throw new Error("stories");
-  if (!Array.isArray(data.modelPopularity?.models) || data.modelPopularity.models.length < 1) {
+  if (data.modelPopularity?.source !== "openrouter" || !Array.isArray(data.modelPopularity?.models) || data.modelPopularity.models.length < 1) {
     throw new Error("modelPopularity");
+  }
+  for (const model of data.modelPopularity.models) {
+    if (!model.id || !model.name || !Number.isFinite(model.tokens) || model.tokens <= 0) {
+      throw new Error("modelPopularity shape");
+    }
   }
   for (const story of data.stories) {
     if (!story.title || !story.url || !story.tag || !story.publishedAt) throw new Error("story shape");
@@ -710,11 +833,11 @@ async function main() {
 
   let modelPopularity = popularity;
   if (!modelPopularity) {
-    modelPopularity = fallbackPopularity(previous, models);
-    if (modelPopularity) warn("Reused a previous or trending Hugging Face model list for popularity.");
+    modelPopularity = fallbackPopularity(previous);
+    if (modelPopularity) warn("Reused the previous OpenRouter popularity snapshot.");
   }
   if (!modelPopularity?.models?.length) {
-    console.error("Refusing to write trends.json — Hugging Face popularity data is missing and no fallback exists.");
+    console.error("Refusing to write trends.json — OpenRouter popularity data is missing and no fallback exists.");
     process.exit(1);
   }
 

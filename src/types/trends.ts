@@ -56,10 +56,21 @@ export interface ModelSignal {
   trendingScore: number;
 }
 
+export interface LlmUsageSignal {
+  id: string;
+  name: string;
+  author: string;
+  url: string;
+  tokens: number;
+  share: number;
+}
+
 export interface ModelPopularity {
-  sort: "downloads" | "trendingScore";
+  source: "openrouter";
+  windowStart: string;
+  windowEnd: string;
   sourceUrl: string;
-  models: ModelSignal[];
+  models: LlmUsageSignal[];
 }
 
 export interface TrendsFile {
@@ -105,7 +116,9 @@ export function isTrendsFile(value: unknown): value is TrendsFile {
   );
 }
 
-export function popularityModels(trends: TrendsFile): ModelSignal[] {
-  if (trends.modelPopularity?.models?.length) return trends.modelPopularity.models;
-  return trends.spotlight?.models ?? [];
+export function llmUsageModels(trends: TrendsFile): LlmUsageSignal[] {
+  if (trends.modelPopularity?.source === "openrouter" && trends.modelPopularity.models?.length) {
+    return trends.modelPopularity.models;
+  }
+  return [];
 }

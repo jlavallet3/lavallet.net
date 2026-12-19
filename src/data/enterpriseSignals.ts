@@ -85,7 +85,7 @@ export const SOURCE_MCKINSEY_2026 = {
   href: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
 } as const;
 
-export const SOURCE_HUGGING_FACE = {
-  label: "Hugging Face models API",
-  href: "https://huggingface.co/models",
+export const SOURCE_OPENROUTER = {
+  label: "OpenRouter rankings (CC BY 4.0)",
+  href: "https://openrouter.ai/rankings",
 } as const;

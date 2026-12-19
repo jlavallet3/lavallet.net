@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  SOURCE_HUGGING_FACE,
   SOURCE_MCKINSEY_2026,
+  SOURCE_OPENROUTER,
   SOURCE_MS_FY26_Q1,
   SOURCE_MS_SECURITY_AGENTS,
 } from "../data/enterpriseSignals";
 import { trackEvent } from "../lib/analytics";
 import { formatCount, formatTimestamp, safeHttpUrl } from "../lib/format";
 import { useTheme } from "../theme/ThemeProvider";
-import { popularityModels, type TrendsFile } from "../types/trends";
+import { llmUsageModels, type TrendsFile } from "../types/trends";
 import { AdoptionChart } from "./AdoptionChart";
 import { AgentDivideChart } from "./AgentDivideChart";
 import { ChartCarousel, type CarouselSlide } from "./ChartCarousel";
@@ -42,11 +42,15 @@ export function TrendsSection({
   const { theme } = useTheme();
   const slides = useMemo<CarouselSlide[]>(() => {
     if (!trends) return [];
-    const models = popularityModels(trends);
+    const models = llmUsageModels(trends);
     const lead = models[0];
+    const windowLabel =
+      trends.modelPopularity?.windowStart && trends.modelPopularity?.windowEnd
+        ? `${trends.modelPopularity.windowStart} to ${trends.modelPopularity.windowEnd}`
+        : "the latest 30-day OpenRouter window";
     const popularityTakeaway = lead
-      ? `${lead.id} currently leads this Hugging Face pull with ${lead.downloads.toLocaleString("en-US")} downloads and ${lead.likes.toLocaleString("en-US")} likes.`
-      : "Live Hugging Face download and like counts show which open models developers are actually pulling right now.";
+      ? `${lead.name.replace(/^[^:]+:\s*/, "")} led OpenRouter with ${lead.tokens.toLocaleString("en-US")} tokens from ${windowLabel}, ${(lead.share * 100).toFixed(1)}% of tokens routed through that API.`
+      : "OpenRouter token counts show which open and closed models developers are routing through that API.";
     const momentumLead = [...trends.momentum].sort((a, b) => b.score - a.score)[0];
     const momentumTakeaway = momentumLead
       ? `${momentumLead.name} leads this snapshot at index ${momentumLead.score} on a 0–100 scale built from public GitHub, Hugging Face, and Hacker News signals.`
@@ -97,16 +101,17 @@ export function TrendsSection({
       },
       {
         id: "model-popularity",
-        title: "Live Model Popularity",
+        title: "Live LLM popularity on OpenRouter",
         pill: "Model popularity",
         content: (
           <SlideChrome
-            intro="Top Hugging Face models by downloads, refreshed with the scheduled snapshot every 12 hours. Names link to the public model cards."
+            intro={`Open and closed models ranked by tokens processed on OpenRouter, ${windowLabel}. This is traffic through OpenRouter, refreshed with the scheduled snapshot.`}
             takeaway={popularityTakeaway}
             sources={[
+              SOURCE_OPENROUTER,
               {
-                label: SOURCE_HUGGING_FACE.label,
-                href: trends.modelPopularity?.sourceUrl || SOURCE_HUGGING_FACE.href,
+                label: "OpenRouter daily rankings CSV",
+                href: trends.modelPopularity?.sourceUrl || "https://openrouter.ai/api/v1/datasets/exports/rankings-daily/latest.csv",
               },
             ]}
           >

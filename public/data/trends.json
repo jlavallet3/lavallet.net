@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T00:46:32.490Z",
+  "generatedAt": "2026-12-19T01:41:47.766Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "12h",
@@ -24,6 +24,12 @@
       "id": "huggingface",
       "label": "Hugging Face",
       "url": "https://huggingface.co/models",
+      "ok": true
+    },
+    {
+      "id": "openrouter",
+      "label": "OpenRouter",
+      "url": "https://openrouter.ai/rankings",
       "ok": true
     },
     {
@@ -60,9 +66,9 @@
       "id": "llm-agents",
       "name": "LLM & agent repos",
       "score": 76,
-      "metric": 218880,
+      "metric": 218896,
       "unit": "median stars",
-      "detail": "Median stars 218,880 · affaan-m/ECC",
+      "detail": "Median stars 218,896 · affaan-m/ECC",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -70,9 +76,9 @@
       "id": "dotnet",
       "name": ".NET ecosystem",
       "score": 63,
-      "metric": 21444,
+      "metric": 21443,
       "unit": "median stars",
-      "detail": "Median stars 21,444 · dotnet/aspnetcore",
+      "detail": "Median stars 21,443 · dotnet/aspnetcore",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -80,9 +86,9 @@
       "id": "fastapi",
       "name": "FastAPI & Python APIs",
       "score": 80,
-      "metric": 105552,
+      "metric": 105537,
       "unit": "median stars",
-      "detail": "Stars 105,552 · fastapi/fastapi",
+      "detail": "Stars 105,537 · fastapi/fastapi",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -99,11 +105,11 @@
     {
       "id": "hn-ai",
       "name": "HN AI front page",
-      "score": 82,
-      "metric": 4509,
+      "score": 83,
+      "metric": 4658,
       "unit": "front-page points",
-      "detail": "10 matching stories · 4,509 points",
-      "delta": 1,
+      "detail": "10 matching stories · 4,658 points",
+      "delta": 0,
       "deltaBasis": "previous-run"
     }
   ],
@@ -237,8 +243,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T23:17:24.000Z",
-      "score": 154,
-      "detail": "154 points"
+      "score": 219,
+      "detail": "219 points"
     },
     {
       "id": "hn-50956530",
@@ -247,8 +253,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-18T19:57:18.000Z",
-      "score": 188,
-      "detail": "188 points"
+      "score": 204,
+      "detail": "204 points"
     },
     {
       "id": "hn-50953587",
@@ -257,8 +263,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T16:33:12.000Z",
-      "score": 595,
-      "detail": "595 points"
+      "score": 613,
+      "detail": "613 points"
     },
     {
       "id": "hn-50953345",
@@ -267,8 +273,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T16:15:01.000Z",
-      "score": 557,
-      "detail": "557 points"
+      "score": 573,
+      "detail": "573 points"
     },
     {
       "id": "hn-50953208",
@@ -277,8 +283,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T16:04:39.000Z",
-      "score": 392,
-      "detail": "392 points"
+      "score": 400,
+      "detail": "400 points"
     },
     {
       "id": "hn-50948647",
@@ -287,8 +293,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-18T08:44:07.000Z",
-      "score": 471,
-      "detail": "471 points"
+      "score": 483,
+      "detail": "483 points"
     },
     {
       "id": "hn-50947359",
@@ -297,8 +303,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T05:30:04.000Z",
-      "score": 272,
-      "detail": "272 points"
+      "score": 273,
+      "detail": "273 points"
     },
     {
       "id": "hn-50940325",
@@ -337,8 +343,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-16T13:29:19.000Z",
-      "score": 1471,
-      "detail": "image-text-to-text · 1,471 likes · trend 1346"
+      "score": 1479,
+      "detail": "image-text-to-text · 1,479 likes · trend 1353"
     },
     {
       "id": "rss-f4ca8c0b",
@@ -397,8 +403,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-12T15:40:56.000Z",
-      "score": 3821,
-      "detail": "image-text-to-text · 3,821 likes · trend 3135"
+      "score": 3834,
+      "detail": "image-text-to-text · 3,834 likes · trend 3141"
     },
     {
       "id": "rss-da53118e",
@@ -416,7 +422,7 @@
       {
         "name": "affaan-m/ECC",
         "url": "https://github.com/affaan-m/ECC",
-        "stars": 324726,
+        "stars": 324731,
         "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor…",
         "language": "JavaScript",
         "bucket": "llm"
@@ -424,7 +430,7 @@
       {
         "name": "NousResearch/hermes-agent",
         "url": "https://github.com/NousResearch/hermes-agent",
-        "stars": 274271,
+        "stars": 274283,
         "description": "The agent that grows with you",
         "language": "Python",
         "bucket": "llm"
@@ -432,7 +438,7 @@
       {
         "name": "fastapi/fastapi",
         "url": "https://github.com/fastapi/fastapi",
-        "stars": 105552,
+        "stars": 105537,
         "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
         "language": "Python",
         "bucket": "fastapi"
@@ -440,7 +446,7 @@
       {
         "name": "dotnet/aspnetcore",
         "url": "https://github.com/dotnet/aspnetcore",
-        "stars": 38585,
+        "stars": 38582,
         "description": "ASP.NET Core is a cross-platform .NET framework for building modern cloud-based web applications on Windows, Mac, or Linux.",
         "language": "C#",
         "bucket": "dotnet"
@@ -475,128 +481,130 @@
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "pipeline": "image-text-to-text",
-        "likes": 3821,
+        "likes": 3834,
         "downloads": 90338,
-        "trendingScore": 3135
+        "trendingScore": 3141
       },
       {
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "pipeline": "image-text-to-text",
-        "likes": 1471,
+        "likes": 1479,
         "downloads": 6081,
-        "trendingScore": 1346
+        "trendingScore": 1353
       },
       {
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "pipeline": "image-text-to-text",
-        "likes": 10583,
+        "likes": 10596,
         "downloads": 403520,
-        "trendingScore": 1253
+        "trendingScore": 1252
       },
       {
         "id": "ACE-Music/ACE-Music-V1-Flash",
         "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
         "pipeline": "text-to-audio",
-        "likes": 1145,
+        "likes": 1151,
         "downloads": 9944,
-        "trendingScore": 722
+        "trendingScore": 712
       },
       {
         "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "pipeline": "image-text-to-text",
-        "likes": 4262,
+        "likes": 4271,
         "downloads": 14535156,
-        "trendingScore": 554
+        "trendingScore": 552
       },
       {
         "id": "unsloth/Qwen4-35B-A3B-GGUF",
         "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
         "pipeline": "image-text-to-text",
-        "likes": 4320,
+        "likes": 4328,
         "downloads": 36286946,
-        "trendingScore": 529
+        "trendingScore": 530
       }
     ]
   },
   "modelPopularity": {
-    "sort": "downloads",
-    "sourceUrl": "https://huggingface.co/api/models?sort=downloads&direction=-1&limit=8",
+    "source": "openrouter",
+    "windowStart": "2026-11-18",
+    "windowEnd": "2026-12-17",
+    "sourceUrl": "https://openrouter.ai/api/v1/datasets/exports/rankings-daily/2026-12-18.csv",
     "models": [
       {
-        "id": "sentence-transformers/all-MiniLM-L6-v2",
-        "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
-        "pipeline": "sentence-similarity",
-        "likes": 5941,
-        "downloads": 145032501,
-        "trendingScore": 0
+        "id": "deepseek/deepseek-v4.1-flash-20261017",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+        "author": "deepseek",
+        "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
+        "tokens": 352257372248712,
+        "share": 0.29962351044579466
       },
       {
-        "id": "autogluon/chronos-2",
-        "url": "https://huggingface.co/autogluon/chronos-2",
-        "pipeline": "time-series-forecasting",
-        "likes": 58,
-        "downloads": 131305100,
-        "trendingScore": 0
+        "id": "tencent/hy4-flash-20261116",
+        "name": "Tencent: Hy4 flash",
+        "author": "tencent",
+        "url": "https://openrouter.ai/tencent/hy4-flash",
+        "tokens": 140002317194670,
+        "share": 0.11908334375127062
       },
       {
-        "id": "argmaxinc/whisperkit-coreml",
-        "url": "https://huggingface.co/argmaxinc/whisperkit-coreml",
-        "pipeline": "automatic-speech-recognition",
-        "likes": 230,
-        "downloads": 103205316,
-        "trendingScore": 0
+        "id": "deepseek/deepseek-v4.1-flash-20261214",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "author": "deepseek",
+        "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+        "tokens": 63570144351900,
+        "share": 0.054071571841550946
       },
       {
-        "id": "cross-encoder/ms-marco-MiniLM-L6-v2",
-        "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
-        "pipeline": "text-ranking",
-        "likes": 336,
-        "downloads": 48638872,
-        "trendingScore": 0
+        "id": "deepseek/deepseek-v4.1-flash-20260910",
+        "name": "DeepSeek: DeepSeek V4.1 Flash",
+        "author": "deepseek",
+        "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+        "tokens": 56843606516578,
+        "share": 0.048350104987643236
       },
       {
-        "id": "BAAI/bge-small-en-v1.5",
-        "url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
-        "pipeline": "feature-extraction",
-        "likes": 592,
-        "downloads": 38228396,
-        "trendingScore": 0
+        "id": "z-ai/glm-5.3-flash-20260826",
+        "name": "Z.ai: GLM 5.3 Flash",
+        "author": "z-ai",
+        "url": "https://openrouter.ai/z-ai/glm-5.3-flash",
+        "tokens": 54104127699939,
+        "share": 0.046019955714702736
       },
       {
-        "id": "unsloth/Qwen4-35B-A3B-GGUF",
-        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-        "pipeline": "image-text-to-text",
-        "likes": 4320,
-        "downloads": 36286946,
-        "trendingScore": 0
+        "id": "anthropic/claude-opus-5.5-20260921",
+        "name": "Anthropic: Claude Opus 5.5",
+        "author": "anthropic",
+        "url": "https://openrouter.ai/anthropic/claude-opus-5.5",
+        "tokens": 37338362622142,
+        "share": 0.03175931056240694
       },
       {
-        "id": "Comfy-Org/MiniMax-H3",
-        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
-        "pipeline": null,
-        "likes": 2833,
-        "downloads": 35330393,
-        "trendingScore": 0
+        "id": "openai/gpt-6-luna-20260922",
+        "name": "OpenAI: GPT-6 Luna",
+        "author": "openai",
+        "url": "https://openrouter.ai/openai/gpt-6-luna",
+        "tokens": 34413510520516,
+        "share": 0.029271486251933206
       },
       {
-        "id": "BAAI/bge-m3",
-        "url": "https://huggingface.co/BAAI/bge-m3",
-        "pipeline": "sentence-similarity",
-        "likes": 3701,
-        "downloads": 32931338,
-        "trendingScore": 0
+        "id": "meta/muse-ember-1.1-20261208:free",
+        "name": "Meta: Muse Ember 1.1 (free)",
+        "author": "meta",
+        "url": "https://openrouter.ai/meta/muse-ember-1.1:free",
+        "tokens": 24033669977642,
+        "share": 0.020442588672104446
       }
     ]
   },
   "synthesis": {
     "note": "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
     "bullets": [
-      "HN AI front page leads this snapshot at index 82. 10 matching stories · 4,509 points.",
-      "Highest Hugging Face trend in the pull: deepseek-ai/DeepSeek-V4.1-Flash-1214 (3,821 likes, trend 3135).",
-      "Heaviest public repo in the sample: affaan-m/ECC (324,726 stars).",
+      "HN AI front page leads this snapshot at index 83. 10 matching stories · 4,658 points.",
+      "Highest Hugging Face trend in the pull: deepseek-ai/DeepSeek-V4.1-Flash-1214 (3,834 likes, trend 3141).",
+      "Heaviest public repo in the sample: affaan-m/ECC (324,731 stars).",
       "Latest story in the mix: “Three bugs in Anthropic's verified Rattle parser” (Hacker News)."
     ]
   }

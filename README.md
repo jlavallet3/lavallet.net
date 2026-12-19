@@ -37,7 +37,8 @@ Theme defaults to dark. The navbar toggle stores the choice in `localStorage` un
 
 - Hacker News top stories (Firebase API), filtered to AI / cloud / developer titles
 - GitHub repository search (LLM topic, FastAPI, `org:dotnet`, `org:Azure`)
-- Hugging Face models sorted by `trendingScore` for the momentum index, and by `downloads` for the live model-popularity chart
+- Hugging Face models sorted by `trendingScore` for the momentum index
+- OpenRouter’s public daily rankings CSV for live LLM token usage across open and closed models
 - RSS from the Microsoft Foundry blog, the Azure blog, and the .NET blog
 
 It writes a validated `public/data/trends.json`.
