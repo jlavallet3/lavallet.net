@@ -41,7 +41,7 @@ export function AboutSection() {
           <p className="kicker">04 — About</p>
           <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-5xl">About & credentials</h2>
           <p className="mt-4 text-lg text-muted">
-            Enterprise architect and Microsoft Certified AI Developer (
+            Enterprise architect and Microsoft certified AI developer (
             <CertLink {...CERTIFICATIONS[0]} />, <CertLink {...CERTIFICATIONS[1]} />, and{" "}
             <span className="whitespace-nowrap">
               <CertLink {...CERTIFICATIONS[2]} /> [in process]
