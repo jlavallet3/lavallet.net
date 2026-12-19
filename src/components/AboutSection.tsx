@@ -44,7 +44,7 @@ export function AboutSection() {
             Enterprise architect and Microsoft certified AI developer (
             <CertLink {...CERTIFICATIONS[0]} />, <CertLink {...CERTIFICATIONS[1]} />, and{" "}
             <span className="whitespace-nowrap">
-              <CertLink {...CERTIFICATIONS[2]} /> [in process]
+              <CertLink {...CERTIFICATIONS[2]} /> [in progress]
             </span>). The engineering background is enterprise .NET with
             current work in Azure cloud architecture, Python, FastAPI, and Microsoft Foundry.
           </p>
