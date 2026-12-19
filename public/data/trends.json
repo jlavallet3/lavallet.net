@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T00:13:18.948Z",
+  "generatedAt": "2026-12-19T00:46:32.490Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "12h",
@@ -50,9 +50,9 @@
       "id": "open-models",
       "name": "Open models",
       "score": 61,
-      "metric": 1258,
+      "metric": 1257,
       "unit": "mean trend score",
-      "detail": "Mean Hugging Face trending score 1258 · lead deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "detail": "Mean Hugging Face trending score 1257 · lead deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -60,9 +60,9 @@
       "id": "llm-agents",
       "name": "LLM & agent repos",
       "score": 76,
-      "metric": 218873,
+      "metric": 218880,
       "unit": "median stars",
-      "detail": "Median stars 218,873 · affaan-m/ECC",
+      "detail": "Median stars 218,880 · affaan-m/ECC",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -80,9 +80,9 @@
       "id": "fastapi",
       "name": "FastAPI & Python APIs",
       "score": 80,
-      "metric": 105551,
+      "metric": 105552,
       "unit": "median stars",
-      "detail": "Stars 105,551 · fastapi/fastapi",
+      "detail": "Stars 105,552 · fastapi/fastapi",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -99,11 +99,11 @@
     {
       "id": "hn-ai",
       "name": "HN AI front page",
-      "score": 81,
-      "metric": 4375,
+      "score": 82,
+      "metric": 4509,
       "unit": "front-page points",
-      "detail": "10 matching stories · 4,375 points",
-      "delta": 6,
+      "detail": "10 matching stories · 4,509 points",
+      "delta": 1,
       "deltaBasis": "previous-run"
     }
   ],
@@ -231,24 +231,24 @@
   },
   "stories": [
     {
+      "id": "hn-50958822",
+      "title": "Three bugs in Anthropic's verified Rattle parser",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-18T23:17:24.000Z",
+      "score": 154,
+      "detail": "154 points"
+    },
+    {
       "id": "hn-50956530",
       "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
       "url": "https://github.com/V3sr/chonk.cpp",
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-18T19:57:18.000Z",
-      "score": 175,
-      "detail": "175 points"
-    },
-    {
-      "id": "hn-50954030",
-      "title": "Ask HN: What is the point of LICENCE in the AI age?",
-      "url": "https://news.ycombinator.com/item?id=50954030",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2026-12-18T16:59:32.000Z",
-      "score": 126,
-      "detail": "126 points"
+      "score": 188,
+      "detail": "188 points"
     },
     {
       "id": "hn-50953587",
@@ -257,8 +257,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T16:33:12.000Z",
-      "score": 585,
-      "detail": "585 points"
+      "score": 595,
+      "detail": "595 points"
     },
     {
       "id": "hn-50953345",
@@ -267,8 +267,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T16:15:01.000Z",
-      "score": 547,
-      "detail": "547 points"
+      "score": 557,
+      "detail": "557 points"
     },
     {
       "id": "hn-50953208",
@@ -277,8 +277,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T16:04:39.000Z",
-      "score": 379,
-      "detail": "379 points"
+      "score": 392,
+      "detail": "392 points"
     },
     {
       "id": "hn-50948647",
@@ -287,8 +287,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-18T08:44:07.000Z",
-      "score": 462,
-      "detail": "462 points"
+      "score": 471,
+      "detail": "471 points"
     },
     {
       "id": "hn-50947359",
@@ -297,8 +297,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-18T05:30:04.000Z",
-      "score": 271,
-      "detail": "271 points"
+      "score": 272,
+      "detail": "272 points"
     },
     {
       "id": "hn-50940325",
@@ -307,8 +307,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-17T18:33:57.000Z",
-      "score": 1643,
-      "detail": "1643 points"
+      "score": 1644,
+      "detail": "1644 points"
     },
     {
       "id": "rss-79f68ed2",
@@ -337,8 +337,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-16T13:29:19.000Z",
-      "score": 1463,
-      "detail": "image-text-to-text · 1,463 likes · trend 1341"
+      "score": 1471,
+      "detail": "image-text-to-text · 1,471 likes · trend 1346"
     },
     {
       "id": "rss-f4ca8c0b",
@@ -397,8 +397,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-12T15:40:56.000Z",
-      "score": 3815,
-      "detail": "image-text-to-text · 3,815 likes · trend 3132"
+      "score": 3821,
+      "detail": "image-text-to-text · 3,821 likes · trend 3135"
     },
     {
       "id": "rss-da53118e",
@@ -416,7 +416,7 @@
       {
         "name": "affaan-m/ECC",
         "url": "https://github.com/affaan-m/ECC",
-        "stars": 324715,
+        "stars": 324726,
         "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor…",
         "language": "JavaScript",
         "bucket": "llm"
@@ -424,7 +424,7 @@
       {
         "name": "NousResearch/hermes-agent",
         "url": "https://github.com/NousResearch/hermes-agent",
-        "stars": 274267,
+        "stars": 274271,
         "description": "The agent that grows with you",
         "language": "Python",
         "bucket": "llm"
@@ -432,7 +432,7 @@
       {
         "name": "fastapi/fastapi",
         "url": "https://github.com/fastapi/fastapi",
-        "stars": 105551,
+        "stars": 105552,
         "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
         "language": "Python",
         "bucket": "fastapi"
@@ -475,39 +475,39 @@
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "pipeline": "image-text-to-text",
-        "likes": 3815,
+        "likes": 3821,
         "downloads": 90338,
-        "trendingScore": 3132
+        "trendingScore": 3135
       },
       {
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "pipeline": "image-text-to-text",
-        "likes": 1463,
+        "likes": 1471,
         "downloads": 6081,
-        "trendingScore": 1341
+        "trendingScore": 1346
       },
       {
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "pipeline": "image-text-to-text",
-        "likes": 10576,
+        "likes": 10583,
         "downloads": 403520,
-        "trendingScore": 1257
+        "trendingScore": 1253
       },
       {
         "id": "ACE-Music/ACE-Music-V1-Flash",
         "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
         "pipeline": "text-to-audio",
-        "likes": 1139,
+        "likes": 1145,
         "downloads": 9944,
-        "trendingScore": 728
+        "trendingScore": 722
       },
       {
         "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "pipeline": "image-text-to-text",
-        "likes": 4260,
+        "likes": 4262,
         "downloads": 14535156,
         "trendingScore": 554
       },
@@ -515,19 +515,89 @@
         "id": "unsloth/Qwen4-35B-A3B-GGUF",
         "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
         "pipeline": "image-text-to-text",
-        "likes": 4318,
+        "likes": 4320,
         "downloads": 36286946,
-        "trendingScore": 534
+        "trendingScore": 529
+      }
+    ]
+  },
+  "modelPopularity": {
+    "sort": "downloads",
+    "sourceUrl": "https://huggingface.co/api/models?sort=downloads&direction=-1&limit=8",
+    "models": [
+      {
+        "id": "sentence-transformers/all-MiniLM-L6-v2",
+        "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+        "pipeline": "sentence-similarity",
+        "likes": 5941,
+        "downloads": 145032501,
+        "trendingScore": 0
+      },
+      {
+        "id": "autogluon/chronos-2",
+        "url": "https://huggingface.co/autogluon/chronos-2",
+        "pipeline": "time-series-forecasting",
+        "likes": 58,
+        "downloads": 131305100,
+        "trendingScore": 0
+      },
+      {
+        "id": "argmaxinc/whisperkit-coreml",
+        "url": "https://huggingface.co/argmaxinc/whisperkit-coreml",
+        "pipeline": "automatic-speech-recognition",
+        "likes": 230,
+        "downloads": 103205316,
+        "trendingScore": 0
+      },
+      {
+        "id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+        "pipeline": "text-ranking",
+        "likes": 336,
+        "downloads": 48638872,
+        "trendingScore": 0
+      },
+      {
+        "id": "BAAI/bge-small-en-v1.5",
+        "url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+        "pipeline": "feature-extraction",
+        "likes": 592,
+        "downloads": 38228396,
+        "trendingScore": 0
+      },
+      {
+        "id": "unsloth/Qwen4-35B-A3B-GGUF",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+        "pipeline": "image-text-to-text",
+        "likes": 4320,
+        "downloads": 36286946,
+        "trendingScore": 0
+      },
+      {
+        "id": "Comfy-Org/MiniMax-H3",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+        "pipeline": null,
+        "likes": 2833,
+        "downloads": 35330393,
+        "trendingScore": 0
+      },
+      {
+        "id": "BAAI/bge-m3",
+        "url": "https://huggingface.co/BAAI/bge-m3",
+        "pipeline": "sentence-similarity",
+        "likes": 3701,
+        "downloads": 32931338,
+        "trendingScore": 0
       }
     ]
   },
   "synthesis": {
     "note": "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
     "bullets": [
-      "HN AI front page leads this snapshot at index 81. 10 matching stories · 4,375 points.",
-      "Highest Hugging Face trend in the pull: deepseek-ai/DeepSeek-V4.1-Flash-1214 (3,815 likes, trend 3132).",
-      "Heaviest public repo in the sample: affaan-m/ECC (324,715 stars).",
-      "Latest story in the mix: “Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)” (Hacker News)."
+      "HN AI front page leads this snapshot at index 82. 10 matching stories · 4,509 points.",
+      "Highest Hugging Face trend in the pull: deepseek-ai/DeepSeek-V4.1-Flash-1214 (3,821 likes, trend 3135).",
+      "Heaviest public repo in the sample: affaan-m/ECC (324,726 stars).",
+      "Latest story in the mix: “Three bugs in Anthropic's verified Rattle parser” (Hacker News)."
     ]
   }
 }

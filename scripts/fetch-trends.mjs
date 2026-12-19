@@ -5,7 +5,7 @@
  * Sources:
  * - Hacker News Firebase API
  * - GitHub repository search (unauthenticated)
- * - Hugging Face models API (trendingScore)
+ * - Hugging Face models API (trendingScore for the momentum index, downloads for the popularity chart)
  * - Microsoft Foundry, Azure Blog, and .NET Blog RSS
  *
  * Adoption history: the first successful run stores a one-time baseline
@@ -337,29 +337,80 @@ async function loadGitHub() {
   });
 }
 
+function mapHfModel(model) {
+  const id = model.modelId || model.id;
+  if (!id || typeof id !== "string") return null;
+  return {
+    id,
+    url: `https://huggingface.co/${id}`,
+    pipeline: model.pipeline_tag || null,
+    likes: Number(model.likes) || 0,
+    downloads: Number(model.downloads) || 0,
+    trendingScore: Math.round(model.trendingScore || 0),
+    createdAt: typeof model.createdAt === "string" ? model.createdAt : null,
+  };
+}
+
+function hasRichCounts(models) {
+  return models.some((model) => model.downloads > 0 || model.likes > 0);
+}
+
+async function fetchHfModels(sort, limit) {
+  const models = await fetchJson(
+    `https://huggingface.co/api/models?sort=${encodeURIComponent(sort)}&direction=-1&limit=${limit}`,
+  );
+  if (!Array.isArray(models) || !models.length) throw new Error("empty model list");
+  return models.map(mapHfModel).filter(Boolean);
+}
+
 async function loadModels() {
   try {
-    const models = await fetchJson(
-      "https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=8",
-    );
-    if (!Array.isArray(models) || !models.length) throw new Error("empty model list");
+    const models = await fetchHfModels("trendingScore", 8);
     sourceOk.add("huggingface");
-    return models.slice(0, 6).map((model) => {
-      const id = model.modelId || model.id;
-      return {
-        id,
-        url: `https://huggingface.co/${id}`,
-        pipeline: model.pipeline_tag || null,
-        likes: model.likes || 0,
-        downloads: model.downloads || 0,
-        trendingScore: Math.round(model.trendingScore || 0),
-        createdAt: typeof model.createdAt === "string" ? model.createdAt : null,
-      };
-    });
+    return models.slice(0, 6);
   } catch (error) {
     warn(`Hugging Face failed: ${error instanceof Error ? error.message : "unknown error"}`);
     return [];
   }
+}
+
+async function loadModelPopularity() {
+  const attempts = [
+    { sort: "downloads", url: "https://huggingface.co/api/models?sort=downloads&direction=-1&limit=8" },
+    { sort: "trendingScore", url: "https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=8" },
+  ];
+  for (const attempt of attempts) {
+    try {
+      const models = (await fetchHfModels(attempt.sort, 8)).slice(0, 8);
+      if (!models.length || !hasRichCounts(models)) {
+        throw new Error("model list lacked download and like counts");
+      }
+      sourceOk.add("huggingface");
+      return {
+        sort: attempt.sort,
+        sourceUrl: attempt.url,
+        models: models.map(({ createdAt: _createdAt, ...model }) => model),
+      };
+    } catch (error) {
+      warn(
+        `Hugging Face popularity (${attempt.sort}) failed: ${error instanceof Error ? error.message : "unknown error"}`,
+      );
+    }
+  }
+  return null;
+}
+
+function fallbackPopularity(previous, trendingModels) {
+  if (previous?.modelPopularity?.models?.length) return previous.modelPopularity;
+  const models = (trendingModels.length ? trendingModels : previous?.spotlight?.models || [])
+    .slice(0, 8)
+    .map(({ createdAt: _createdAt, ...model }) => model);
+  if (!models.length) return null;
+  return {
+    sort: "trendingScore",
+    sourceUrl: "https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=8",
+    models,
+  };
 }
 
 function modelStories(models) {
@@ -595,6 +646,9 @@ function validate(data) {
   if (!Array.isArray(data.momentum) || data.momentum.length < 4) throw new Error("momentum");
   if (!Array.isArray(data.adoption?.points) || data.adoption.points.length < 4) throw new Error("adoption");
   if (!Array.isArray(data.stories) || data.stories.length < 5) throw new Error("stories");
+  if (!Array.isArray(data.modelPopularity?.models) || data.modelPopularity.models.length < 1) {
+    throw new Error("modelPopularity");
+  }
   for (const story of data.stories) {
     if (!story.title || !story.url || !story.tag || !story.publishedAt) throw new Error("story shape");
   }
@@ -604,10 +658,11 @@ function validate(data) {
 
 async function main() {
   const previous = await readPrevious();
-  const [hnStories, repos, models, foundryStories, azureStories, dotnetStories] = await Promise.all([
+  const [hnStories, repos, models, popularity, foundryStories, azureStories, dotnetStories] = await Promise.all([
     loadHackerNews(),
     loadGitHub(),
     loadModels(),
+    loadModelPopularity(),
     loadRss(SOURCES.find((source) => source.id === "foundry-blog")),
     loadRss(SOURCES.find((source) => source.id === "azure-blog")),
     loadRss(SOURCES.find((source) => source.id === "dotnet-blog")),
@@ -653,6 +708,16 @@ async function main() {
     .slice(0, 6)
     .map(({ createdAt: _createdAt, ...model }) => model);
 
+  let modelPopularity = popularity;
+  if (!modelPopularity) {
+    modelPopularity = fallbackPopularity(previous, models);
+    if (modelPopularity) warn("Reused a previous or trending Hugging Face model list for popularity.");
+  }
+  if (!modelPopularity?.models?.length) {
+    console.error("Refusing to write trends.json — Hugging Face popularity data is missing and no fallback exists.");
+    process.exit(1);
+  }
+
   const data = {
     schemaVersion: 1,
     generatedAt: today.toISOString(),
@@ -679,6 +744,7 @@ async function main() {
       repos: spotlightRepos,
       models: spotlightModels,
     },
+    modelPopularity,
     synthesis: {
       note: "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
       bullets: buildBullets(momentum, stories, spotlightModels, spotlightRepos),
@@ -689,7 +755,7 @@ async function main() {
   await mkdir(path.dirname(OUT), { recursive: true });
   await writeFile(OUT, `${JSON.stringify(data, null, 2)}\n`, "utf8");
   console.log(
-    `Wrote ${path.relative(ROOT, OUT)} stories=${data.stories.length} momentum=${data.momentum.length} warnings=${warnings.length}`,
+    `Wrote ${path.relative(ROOT, OUT)} stories=${data.stories.length} momentum=${data.momentum.length} models=${data.modelPopularity.models.length} warnings=${warnings.length}`,
   );
 }
 

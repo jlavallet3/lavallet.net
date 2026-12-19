@@ -1,12 +1,24 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  SOURCE_HUGGING_FACE,
+  SOURCE_MCKINSEY_2026,
+  SOURCE_MS_FY26_Q1,
+  SOURCE_MS_SECURITY_AGENTS,
+} from "../data/enterpriseSignals";
 import { trackEvent } from "../lib/analytics";
 import { formatCount, formatTimestamp, safeHttpUrl } from "../lib/format";
 import { useTheme } from "../theme/ThemeProvider";
-import type { TrendsFile } from "../types/trends";
+import { popularityModels, type TrendsFile } from "../types/trends";
 import { AdoptionChart } from "./AdoptionChart";
+import { AgentDivideChart } from "./AgentDivideChart";
+import { ChartCarousel, type CarouselSlide } from "./ChartCarousel";
+import { FortuneAdoptionChart } from "./FortuneAdoptionChart";
 import { McpPanel } from "./McpPanel";
+import { ModelPopularityChart } from "./ModelPopularityChart";
 import { MomentumChart } from "./MomentumChart";
 import { NewsFeed } from "./NewsFeed";
+import { SlideChrome } from "./SlideChrome";
+import { UrgencyGapChart } from "./UrgencyGapChart";
 
 type Mode = "scheduled" | "mcp";
 
@@ -28,6 +40,110 @@ export function TrendsSection({
 }) {
   const [mode, setMode] = useState<Mode>(readMode);
   const { theme } = useTheme();
+  const slides = useMemo<CarouselSlide[]>(() => {
+    if (!trends) return [];
+    const models = popularityModels(trends);
+    const lead = models[0];
+    const popularityTakeaway = lead
+      ? `${lead.id} currently leads this Hugging Face pull with ${lead.downloads.toLocaleString("en-US")} downloads and ${lead.likes.toLocaleString("en-US")} likes.`
+      : "Live Hugging Face download and like counts show which open models developers are actually pulling right now.";
+    const momentumLead = [...trends.momentum].sort((a, b) => b.score - a.score)[0];
+    const momentumTakeaway = momentumLead
+      ? `${momentumLead.name} leads this snapshot at index ${momentumLead.score} on a 0–100 scale built from public GitHub, Hugging Face, and Hacker News signals.`
+      : "The momentum index is rebuilt from public GitHub stars, Hugging Face trending scores, and Hacker News points.";
+
+    return [
+      {
+        id: "fortune-adoption",
+        title: "Fortune 500 Microsoft AI & Agent Adoption",
+        pill: "Fortune 500",
+        content: (
+          <SlideChrome
+            intro="Verified Microsoft enterprise adoption rates for Copilot, Foundry, and production agents."
+            takeaway="Enterprise AI is no longer experimental—4 in 5 Fortune 500 companies are already building on Microsoft Foundry and running active agents in production."
+            sources={[SOURCE_MS_FY26_Q1, SOURCE_MS_SECURITY_AGENTS]}
+          >
+            <FortuneAdoptionChart key={theme} />
+          </SlideChrome>
+        ),
+      },
+      {
+        id: "urgency-gap",
+        title: "The Enterprise AI Urgency Gap: Adoption vs. Production Scaling",
+        pill: "Urgency gap",
+        content: (
+          <SlideChrome
+            intro="McKinsey Global Survey: organizations using AI in at least one function, 2017–2026, with the 2026 production-scaling split."
+            takeaway="Nearly 9 in 10 organizations use AI, but more than half are still stuck in pilots—bridging from prototype to governed Azure production is where enterprise architects create immediate ROI."
+            sources={[SOURCE_MCKINSEY_2026]}
+          >
+            <UrgencyGapChart key={theme} />
+          </SlideChrome>
+        ),
+      },
+      {
+        id: "agent-divide",
+        title: "The Agentic AI Divide: $1B+ Enterprises Pulling Ahead",
+        pill: "Agent divide",
+        content: (
+          <SlideChrome
+            intro="McKinsey State of AI 2026 Exhibit 2: AI agent maturity for $1B+ enterprises versus smaller organizations, with 2025–2026 scaling rates."
+            takeaway="Large enterprises accelerated agent scaling from 27% to 40% in a single year while smaller teams stalled at 22%—waiting on multi-agent architecture means falling behind fast."
+            sources={[SOURCE_MCKINSEY_2026]}
+          >
+            <AgentDivideChart key={theme} />
+          </SlideChrome>
+        ),
+      },
+      {
+        id: "model-popularity",
+        title: "Live Model Popularity",
+        pill: "Model popularity",
+        content: (
+          <SlideChrome
+            intro="Top Hugging Face models by downloads, refreshed with the scheduled snapshot every 12 hours. Names link to the public model cards."
+            takeaway={popularityTakeaway}
+            sources={[
+              {
+                label: SOURCE_HUGGING_FACE.label,
+                href: trends.modelPopularity?.sourceUrl || SOURCE_HUGGING_FACE.href,
+              },
+            ]}
+          >
+            <ModelPopularityChart key={theme} models={models} />
+          </SlideChrome>
+        ),
+      },
+      {
+        id: "ecosystem-momentum",
+        title: "AI & developer ecosystem momentum",
+        pill: "Momentum",
+        content: (
+          <SlideChrome
+            intro="Index 0–100 for this run. Select a bar for the public number behind it."
+            takeaway={momentumTakeaway}
+            sources={trends.sources.map((source) => ({ label: source.label, href: source.url }))}
+          >
+            <MomentumChart key={theme} items={trends.momentum} />
+          </SlideChrome>
+        ),
+      },
+      {
+        id: "stack-adoption",
+        title: "Stack & model adoption",
+        pill: "Stack adoption",
+        content: (
+          <SlideChrome
+            intro="Weekly marks until the pipeline has history, then one measured point per UTC day. Baseline points are not live observations."
+            takeaway="This index tracks .NET, FastAPI, Microsoft Foundry, and open-model signals over time so the live stack picture stays visible between scheduled refreshes."
+            sources={trends.sources.map((source) => ({ label: source.label, href: source.url }))}
+          >
+            <AdoptionChart key={theme} adoption={trends.adoption} />
+          </SlideChrome>
+        ),
+      },
+    ];
+  }, [theme, trends]);
 
   function chooseMode(next: Mode) {
     if (next === mode) return;
@@ -129,27 +245,7 @@ export function TrendsSection({
               </p>
             )}
 
-            <div className="mt-8 grid gap-4 lg:grid-cols-2">
-              <article className="panel min-w-0 p-4 md:p-5">
-                <h3 className="font-display text-xl font-semibold tracking-tight">AI & developer ecosystem momentum</h3>
-                <p className="mt-1 text-sm text-muted">
-                  Index 0–100 for this run. Select a bar for the public number behind it.
-                </p>
-                <div className="mt-3">
-                  <MomentumChart key={theme} items={trends.momentum} />
-                </div>
-              </article>
-              <article className="panel min-w-0 p-4 md:p-5">
-                <h3 className="font-display text-xl font-semibold tracking-tight">Stack & model adoption</h3>
-                <p className="mt-1 text-sm text-muted">
-                  Weekly marks until the pipeline has history, then one measured point per UTC day. Baseline points are
-                  not live observations.
-                </p>
-                <div className="mt-3">
-                  <AdoptionChart key={theme} adoption={trends.adoption} />
-                </div>
-              </article>
-            </div>
+            <ChartCarousel slides={slides} />
 
             {trends.spotlight?.repos?.length || trends.spotlight?.models?.length ? (
               <div className="mt-4 flex flex-wrap gap-2">

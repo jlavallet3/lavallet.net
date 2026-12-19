@@ -37,7 +37,7 @@ Theme defaults to dark. The navbar toggle stores the choice in `localStorage` un
 
 - Hacker News top stories (Firebase API), filtered to AI / cloud / developer titles
 - GitHub repository search (LLM topic, FastAPI, `org:dotnet`, `org:Azure`)
-- Hugging Face models sorted by `trendingScore`
+- Hugging Face models sorted by `trendingScore` for the momentum index, and by `downloads` for the live model-popularity chart
 - RSS from the Microsoft Foundry blog, the Azure blog, and the .NET blog
 
 It writes a validated `public/data/trends.json`.
@@ -137,4 +137,4 @@ Return either a trends document (`schemaVersion: 1`, same shape as `public/data/
 }
 ```
 
-`scripts/fetch-trends.mjs` is the reference for the document shape: momentum, adoption points, stories, spotlight repos and models, and synthesis bullets.
+`scripts/fetch-trends.mjs` is the reference for the document shape: momentum, adoption points, stories, spotlight repos and models, model popularity, and synthesis bullets. The trends section presents those series, plus cited enterprise benchmarks, in an accessible chart carousel.

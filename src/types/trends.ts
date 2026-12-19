@@ -56,6 +56,12 @@ export interface ModelSignal {
   trendingScore: number;
 }
 
+export interface ModelPopularity {
+  sort: "downloads" | "trendingScore";
+  sourceUrl: string;
+  models: ModelSignal[];
+}
+
 export interface TrendsFile {
   schemaVersion: 1;
   generatedAt: string;
@@ -77,6 +83,7 @@ export interface TrendsFile {
     repos: RepoSignal[];
     models: ModelSignal[];
   };
+  modelPopularity?: ModelPopularity;
   synthesis: {
     note: string;
     bullets: string[];
@@ -96,4 +103,9 @@ export function isTrendsFile(value: unknown): value is TrendsFile {
     record.adoption.points.length > 0 &&
     Array.isArray(record.adoption.series)
   );
+}
+
+export function popularityModels(trends: TrendsFile): ModelSignal[] {
+  if (trends.modelPopularity?.models?.length) return trends.modelPopularity.models;
+  return trends.spotlight?.models ?? [];
 }
