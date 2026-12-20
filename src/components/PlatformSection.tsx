@@ -1,3 +1,5 @@
+import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
+
 const NODES = [
   {
     title: "Custom domain",
@@ -26,28 +28,37 @@ const NODES = [
 ];
 
 export function PlatformSection() {
+  const { expanded } = useSectionCollapse("platform");
+
   return (
-    <section id="platform" className="border-t border-line">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.1fr)] md:py-24">
-        <div>
-          <p className="kicker">03 — Platform</p>
-          <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-5xl">
-            How lavallet.net is put together
-          </h2>
-          <p className="mt-4 text-muted">
-            A free static host for the portfolio, a scheduled job for the trends file, and a Container Apps tier ready
-            for the apps that need a runtime. Foundry is behind the APIs.
-          </p>
-        </div>
-        <ol className="rail">
-          {NODES.map((node, index) => (
-            <li key={node.title}>
-              <span className="rail-index">{index + 1}</span>
-              <h3 className="font-display text-xl font-semibold">{node.title}</h3>
-              <p className="text-sm text-muted">{node.body}</p>
-            </li>
-          ))}
-        </ol>
+    <section
+      id="platform"
+      className="border-t border-line"
+      aria-labelledby="platform-heading"
+    >
+      <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>
+        <SectionHeadingBar
+          sectionId="platform"
+          kicker="03 — Platform"
+          title="How lavallet.net is put together"
+        />
+        <SectionPanel sectionId="platform">
+          <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.1fr)]">
+            <p className="text-muted">
+              A free static host for the portfolio, a scheduled job for the trends file, and a Container Apps tier ready
+              for the apps that need a runtime. Foundry is behind the APIs.
+            </p>
+            <ol className="rail rail-flush">
+              {NODES.map((node, index) => (
+                <li key={node.title}>
+                  <span className="rail-index">{index + 1}</span>
+                  <h3 className="font-display text-xl font-semibold">{node.title}</h3>
+                  <p className="text-sm text-muted">{node.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </SectionPanel>
       </div>
     </section>
   );

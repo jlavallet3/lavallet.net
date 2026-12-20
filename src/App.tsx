@@ -5,6 +5,7 @@ import { Hero } from "./components/Hero";
 import { Navbar } from "./components/Navbar";
 import { PlatformSection } from "./components/PlatformSection";
 import { ProjectsSection } from "./components/ProjectsSection";
+import { SectionCollapseProvider } from "./components/SectionCollapse";
 import { TrendsSection } from "./components/TrendsSection";
 import { ThemeProvider } from "./theme/ThemeProvider";
 import { isTrendsFile, type TrendsFile } from "./types/trends";
@@ -50,15 +51,17 @@ function Shell() {
       <a className="skip" href="#content">
         Skip to content
       </a>
-      <Navbar />
-      <main id="content">
-        <Hero generatedAt={trends?.generatedAt ?? null} />
-        <TrendsSection trends={trends} loading={loading} error={error} onTrends={setTrends} />
-        <ProjectsSection />
-        <PlatformSection />
-        <AboutSection />
-      </main>
-      <Footer />
+      <SectionCollapseProvider>
+        <Navbar />
+        <main id="content">
+          <Hero generatedAt={trends?.generatedAt ?? null} />
+          <TrendsSection trends={trends} loading={loading} error={error} onTrends={setTrends} />
+          <ProjectsSection />
+          <PlatformSection />
+          <AboutSection />
+        </main>
+        <Footer />
+      </SectionCollapseProvider>
     </>
   );
 }

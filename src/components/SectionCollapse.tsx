@@ -1,0 +1,237 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+
+export const COLLAPSIBLE_SECTION_IDS = ["trends", "work", "platform", "about"] as const;
+
+export type CollapsibleSectionId = (typeof COLLAPSIBLE_SECTION_IDS)[number];
+
+type ExpandedMap = Record<CollapsibleSectionId, boolean>;
+
+interface SectionCollapseContextValue {
+  expanded: ExpandedMap;
+  isExpanded: (id: CollapsibleSectionId) => boolean;
+  toggle: (id: CollapsibleSectionId) => void;
+  expand: (id: CollapsibleSectionId) => void;
+}
+
+const SectionCollapseContext = createContext<SectionCollapseContextValue | null>(null);
+
+function allExpanded(): ExpandedMap {
+  return {
+    trends: true,
+    work: true,
+    platform: true,
+    about: true,
+  };
+}
+
+function isCollapsibleSectionId(value: string): value is CollapsibleSectionId {
+  return (COLLAPSIBLE_SECTION_IDS as readonly string[]).includes(value);
+}
+
+function hashSectionId(hash: string): CollapsibleSectionId | null {
+  try {
+    const id = decodeURIComponent(hash.replace(/^#/, "")).trim();
+    return isCollapsibleSectionId(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function scrollToSection(id: string): void {
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.scrollIntoView({
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
+    block: "start",
+  });
+}
+
+export function SectionCollapseProvider({ children }: { children: ReactNode }) {
+  const [expanded, setExpanded] = useState<ExpandedMap>(allExpanded);
+  const expandedRef = useRef(expanded);
+  const pendingScrollId = useRef<CollapsibleSectionId | null>(null);
+  expandedRef.current = expanded;
+
+  const expand = useCallback((id: CollapsibleSectionId) => {
+    setExpanded((current) => (current[id] ? current : { ...current, [id]: true }));
+  }, []);
+
+  const revealSection = useCallback(
+    (id: CollapsibleSectionId, scrollIfCollapsed: boolean) => {
+      const wasCollapsed = !expandedRef.current[id];
+      expand(id);
+      if (scrollIfCollapsed && wasCollapsed) pendingScrollId.current = id;
+    },
+    [expand],
+  );
+
+  const toggle = useCallback((id: CollapsibleSectionId) => {
+    setExpanded((current) => ({ ...current, [id]: !current[id] }));
+  }, []);
+
+  useEffect(() => {
+    const initialId = hashSectionId(window.location.hash);
+    if (initialId) revealSection(initialId, false);
+
+    const onHashChange = () => {
+      const id = hashSectionId(window.location.hash);
+      if (id) revealSection(id, true);
+    };
+
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest("a[href]");
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const href = link.getAttribute("href");
+      if (!href || !href.startsWith("#") || href === "#") return;
+      const id = hashSectionId(href);
+      if (!id) return;
+      revealSection(id, true);
+    };
+
+    window.addEventListener("hashchange", onHashChange);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", onHashChange);
+      document.removeEventListener("click", onClick);
+    };
+  }, [revealSection]);
+
+  useEffect(() => {
+    const id = pendingScrollId.current;
+    if (!id || !expanded[id]) return;
+    const frame = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        pendingScrollId.current = null;
+        scrollToSection(id);
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [expanded]);
+
+  const value = useMemo<SectionCollapseContextValue>(
+    () => ({
+      expanded,
+      isExpanded: (id) => expanded[id],
+      toggle,
+      expand,
+    }),
+    [expand, expanded, toggle],
+  );
+
+  return <SectionCollapseContext.Provider value={value}>{children}</SectionCollapseContext.Provider>;
+}
+
+export function useSectionCollapse(id: CollapsibleSectionId) {
+  const context = useContext(SectionCollapseContext);
+  if (!context) throw new Error("useSectionCollapse must be used within SectionCollapseProvider");
+  const expanded = context.isExpanded(id);
+  return {
+    expanded,
+    toggle: () => context.toggle(id),
+    expand: () => context.expand(id),
+    panelId: `${id}-section-panel`,
+    headingId: `${id}-heading`,
+  };
+}
+
+export function SectionHeadingBar({
+  sectionId,
+  kicker,
+  title,
+}: {
+  sectionId: CollapsibleSectionId;
+  kicker: string;
+  title: string;
+}) {
+  const { expanded, toggle, panelId, headingId } = useSectionCollapse(sectionId);
+  const action = expanded ? "Collapse" : "Expand";
+
+  return (
+    <div className="section-heading-bar">
+      <div className="min-w-0">
+        <p className="kicker">{kicker}</p>
+        <h2 id={headingId} className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-5xl">
+          {title}
+        </h2>
+      </div>
+      <button
+        type="button"
+        className="btn section-toggle"
+        aria-expanded={expanded}
+        aria-controls={panelId}
+        aria-label={`${action} ${title}`}
+        onClick={toggle}
+      >
+        <span>{action}</span>
+        <ChevronIcon collapsed={!expanded} />
+      </button>
+    </div>
+  );
+}
+
+export function SectionPanel({
+  sectionId,
+  children,
+}: {
+  sectionId: CollapsibleSectionId;
+  children: ReactNode;
+}) {
+  const { expanded, panelId } = useSectionCollapse(sectionId);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    if (expanded) panel.removeAttribute("inert");
+    else panel.setAttribute("inert", "");
+  }, [expanded]);
+
+  return (
+    <div
+      ref={panelRef}
+      id={panelId}
+      className={`section-collapse ${expanded ? "is-open" : "is-collapsed"}`}
+      aria-hidden={!expanded}
+    >
+      <div className="section-collapse-inner">{children}</div>
+    </div>
+  );
+}
+
+function ChevronIcon({ collapsed }: { collapsed: boolean }) {
+  return (
+    <svg
+      className={`section-chevron ${collapsed ? "is-collapsed" : ""}`}
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+    >
+      <path
+        d="M3.2 6.1 8 10.8l4.8-4.7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

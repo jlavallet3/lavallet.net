@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   SOURCE_MCKINSEY_2026,
   SOURCE_OPENROUTER,
@@ -17,6 +17,7 @@ import { McpPanel } from "./McpPanel";
 import { ModelPopularityChart } from "./ModelPopularityChart";
 import { MomentumChart } from "./MomentumChart";
 import { NewsFeed } from "./NewsFeed";
+import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
 import { SlideChrome } from "./SlideChrome";
 import { UrgencyGapChart } from "./UrgencyGapChart";
 
@@ -39,6 +40,9 @@ export function TrendsSection({
   onTrends: (next: TrendsFile) => void;
 }) {
   const [mode, setMode] = useState<Mode>(readMode);
+  const { expanded } = useSectionCollapse("trends");
+  const [chartEpoch, setChartEpoch] = useState(0);
+  const wasExpanded = useRef(true);
   const { theme } = useTheme();
   const slides = useMemo<CarouselSlide[]>(() => {
     if (!trends) return [];
@@ -165,14 +169,28 @@ export function TrendsSection({
     window.history.replaceState(null, "", next);
   }, [mode]);
 
+  useEffect(() => {
+    if (expanded && !wasExpanded.current) {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const timer = window.setTimeout(() => {
+        setChartEpoch((epoch) => epoch + 1);
+        window.dispatchEvent(new Event("resize"));
+      }, reduceMotion ? 0 : 300);
+      wasExpanded.current = true;
+      return () => window.clearTimeout(timer);
+    }
+    if (!expanded) wasExpanded.current = false;
+    return undefined;
+  }, [expanded]);
+
   return (
-    <section id="trends" className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-      <p className="kicker">01 — Signal</p>
-      <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="max-w-xl font-display text-4xl font-semibold tracking-tight md:text-5xl">
-          AI & developer trends
-        </h2>
-      </div>
+    <section
+      id="trends"
+      className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}
+      aria-labelledby="trends-heading"
+    >
+      <SectionHeadingBar sectionId="trends" kicker="01 — Signal" title="AI & developer trends" />
+      <SectionPanel sectionId="trends">
       <p className="mt-4 max-w-2xl text-muted">
         Two ways to feed this page. The default is a free scheduled pipeline. The other is the on-demand path a
         Foundry service would take, shown as a walkthrough until that API is deployed.
@@ -250,7 +268,7 @@ export function TrendsSection({
               </p>
             )}
 
-            <ChartCarousel slides={slides} />
+            <ChartCarousel key={chartEpoch} slides={slides} active={expanded} />
 
             {trends.spotlight?.repos?.length || trends.spotlight?.models?.length ? (
               <div className="mt-4 flex flex-wrap gap-2">
@@ -293,6 +311,7 @@ export function TrendsSection({
           </>
         ) : null}
       </div>
+      </SectionPanel>
     </section>
   );
 }
