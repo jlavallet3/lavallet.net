@@ -49,7 +49,7 @@ export function AboutSection() {
             current work in Azure cloud architecture, Python, FastAPI, and Microsoft Foundry.
           </p>
           <p className="mt-4 text-muted">
-            Day to day that means GitHub, Azure DevOps, and Atlassian: issues, pipelines, and the systems they ship.
+            Day to day that means GitHub: issues, pipelines, and the systems they ship.
             This site is the public map of that practice — the trends pipeline, the platform diagram, and the apps
             queued behind it.
           </p>
