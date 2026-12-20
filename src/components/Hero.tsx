@@ -22,8 +22,9 @@ export function Hero({ generatedAt }: { generatedAt: string | null }) {
         </p>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
           Enterprise .NET is the foundation. My current focus is building Python and FastAPI services—hosted in
-          Microsoft Azure, with data in Azure SQL and Cosmos DB—that call Microsoft Foundry agents. Delivery runs
-          through GitHub: backlog, pipeline, and production in one loop.
+          Microsoft Azure, with data in Azure SQL and Cosmos DB—that call Microsoft Foundry agents. Development 
+          with Grok Bot, Grok Build / Cursor, VS Code, or Visual Studio. Delivery runs through GitHub: backlog, 
+          pipeline, and production in one loop.
         </p>
         <div className="mt-8 flex flex-wrap gap-2">
           {QUICK_LINKS.map((link) =>
