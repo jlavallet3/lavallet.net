@@ -56,9 +56,10 @@ export function AboutSection() {
             current work in Azure cloud architecture, Python, FastAPI, and Microsoft Foundry.
           </p>
           <p className="mt-4 text-muted">
-            Day to day that means GitHub: issues, pipelines, and the systems they ship.
-            This site is the public map of that practice — the trends pipeline, the platform diagram, and the apps
-            queued behind it.
+            Day to day that means development in Grok Bot, Grok Build / Cursor, VS Code, or 
+            Visual Studio and project management in GitHub: issues, pipelines, and the systems 
+            they ship. This site is the public map of that practice — the trends pipeline, the 
+            platform diagram, and the apps queued behind it.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <a
