@@ -186,6 +186,16 @@ section[id] {
   max-width: 100%;
 }
 
+a.chip {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: var(--signal);
+  color: var(--ink);
+}
+
 .chip-live {
   color: var(--good);
   border-color: color-mix(in srgb, var(--good) 50%, var(--line));
@@ -362,7 +372,7 @@ section[id] {
   display: flex;
   gap: 0.45rem;
   overflow-x: auto;
-  padding-bottom: 0.2rem;
+  padding: 4px 2px 0.35rem;
   scrollbar-width: thin;
 }
 
@@ -425,6 +435,76 @@ section[id] {
   }
 }
 
+:is(
+  button,
+  a.btn,
+  a.chip,
+  a.skip,
+  [role="button"],
+  [role="tab"]
+):not(:disabled):not([aria-disabled="true"]) {
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: center;
+  transition:
+    transform 130ms ease-out,
+    border-color 130ms ease-out,
+    background-color 130ms ease-out,
+    color 130ms ease-out,
+    opacity 130ms ease-out;
+}
+
+:is(
+  button,
+  a.btn,
+  a.chip,
+  [role="button"],
+  [role="tab"]
+):not(:disabled):not([aria-disabled="true"]) {
+  position: relative;
+}
+
+:is(
+  button,
+  a.btn,
+  a.chip,
+  a.skip,
+  [role="button"],
+  [role="tab"]
+):not(:disabled):not([aria-disabled="true"]):active {
+  transform: translateY(1px) scale(0.97);
+  transition-duration: 70ms;
+}
+
+a[href]:not(.btn):not(.chip):not(.skip):active {
+  opacity: 0.76;
+}
+
+.text-link:active {
+  opacity: 0.78;
+  text-decoration-color: var(--signal);
+}
+
+.is-click-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 46%, transparent);
+  animation: tactile-click-pulse 250ms ease-out forwards;
+}
+
+@keyframes tactile-click-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 46%, transparent);
+    opacity: 1;
+  }
+  100% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 0%, transparent);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -436,5 +516,37 @@ section[id] {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  :is(
+    button,
+    a.btn,
+    a.chip,
+    a.skip,
+    [role="button"],
+    [role="tab"]
+  ):not(:disabled):not([aria-disabled="true"]):active,
+  :is(
+    button,
+    a.btn,
+    a.chip,
+    a.skip,
+    [role="button"],
+    [role="tab"]
+  ).is-click-confirm {
+    transform: none;
+    border-color: var(--signal);
+  }
+
+  .btn-solid:active,
+  .btn-solid.is-click-confirm,
+  .filter-btn.is-active:active,
+  .carousel-pill.is-active:active {
+    opacity: 0.88;
+  }
+
+  .is-click-pulse::after {
+    animation: none;
+    box-shadow: none;
   }
 }
