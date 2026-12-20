@@ -31,7 +31,7 @@ export function ChartCarousel({ slides }: { slides: CarouselSlide[] }) {
   const [index, setIndex] = useState(0);
   const [autoAdvance, setAutoAdvance] = useState(() => !prefersReducedMotion());
   const [hovered, setHovered] = useState(false);
-  const [focusWithin, setFocusWithin] = useState(false);
+  const [keyboardFocusWithin, setKeyboardFocusWithin] = useState(false);
   const [timerNonce, setTimerNonce] = useState(0);
   const count = slides.length;
   const current = slides[index] ?? slides[0];
@@ -65,7 +65,7 @@ export function ChartCarousel({ slides }: { slides: CarouselSlide[] }) {
     [goTo, resetTimer],
   );
 
-  const timerActive = autoAdvance && !hovered && !focusWithin && count > 1;
+  const timerActive = autoAdvance && !hovered && !keyboardFocusWithin && count > 1;
 
   useEffect(() => {
     if (index >= count) setIndex(0);
@@ -114,9 +114,25 @@ export function ChartCarousel({ slides }: { slides: CarouselSlide[] }) {
     }
   }
 
+  const syncKeyboardFocus = useCallback(() => {
+    const root = regionRef.current;
+    const active = document.activeElement;
+    setKeyboardFocusWithin(
+      Boolean(root && active instanceof HTMLElement && root.contains(active) && active.matches(":focus-visible")),
+    );
+  }, []);
+
+  function onFocusCapture() {
+    syncKeyboardFocus();
+  }
+
   function onBlurCapture(event: FocusEvent<HTMLDivElement>) {
     const next = event.relatedTarget as Node | null;
-    if (!event.currentTarget.contains(next)) setFocusWithin(false);
+    if (!event.currentTarget.contains(next)) {
+      setKeyboardFocusWithin(false);
+      return;
+    }
+    window.requestAnimationFrame(syncKeyboardFocus);
   }
 
   function toggleAutoAdvance() {
@@ -139,7 +155,7 @@ export function ChartCarousel({ slides }: { slides: CarouselSlide[] }) {
       onKeyDown={onKeyDown}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocusWithin(true)}
+      onFocusCapture={onFocusCapture}
       onBlurCapture={onBlurCapture}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -161,7 +177,7 @@ export function ChartCarousel({ slides }: { slides: CarouselSlide[] }) {
           </button>
           <button
             type="button"
-            className="btn"
+            className="btn carousel-play"
             onClick={toggleAutoAdvance}
             aria-pressed={autoAdvance}
             aria-label={playLabel}

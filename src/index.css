@@ -347,6 +347,10 @@ section[id] {
   white-space: nowrap;
 }
 
+.carousel-play {
+  min-width: 6.15rem;
+}
+
 @media (max-width: 420px) {
   .carousel-controls .btn {
     padding: 0.42rem 0.7rem;
