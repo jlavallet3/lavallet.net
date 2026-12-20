@@ -336,6 +336,28 @@ section[id] {
   outline-offset: 4px;
 }
 
+.carousel-controls {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carousel-controls .btn {
+  white-space: nowrap;
+}
+
+.carousel-play {
+  min-width: 6.15rem;
+}
+
+@media (max-width: 420px) {
+  .carousel-controls .btn {
+    padding: 0.42rem 0.7rem;
+    font-size: 0.9rem;
+  }
+}
+
 .carousel-pills {
   display: flex;
   gap: 0.45rem;
