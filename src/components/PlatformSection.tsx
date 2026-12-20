@@ -3,7 +3,7 @@ import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCo
 const NODES = [
   {
     title: "Custom domain",
-    body: "lavallet.net points at the Static Web App. Mail stays where it is: existing MX records are not part of this site.",
+    body: "lavallet.net points at the Static Web App hosted in Azure. Mail stays where it is: existing MX records are not part of this site.",
   },
   {
     title: "Azure Static Web Apps Free",
