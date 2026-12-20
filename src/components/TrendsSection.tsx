@@ -42,7 +42,7 @@ export function TrendsSection({
   const [mode, setMode] = useState<Mode>(readMode);
   const { expanded } = useSectionCollapse("trends");
   const [chartEpoch, setChartEpoch] = useState(0);
-  const wasExpanded = useRef(true);
+  const wasExpanded = useRef(expanded);
   const { theme } = useTheme();
   const slides = useMemo<CarouselSlide[]>(() => {
     if (!trends) return [];
@@ -172,12 +172,17 @@ export function TrendsSection({
   useEffect(() => {
     if (expanded && !wasExpanded.current) {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const timer = window.setTimeout(() => {
+      const remountCharts = () => {
         setChartEpoch((epoch) => epoch + 1);
         window.dispatchEvent(new Event("resize"));
-      }, reduceMotion ? 0 : 300);
+      };
+      const frame = window.requestAnimationFrame(remountCharts);
+      const timer = window.setTimeout(remountCharts, reduceMotion ? 0 : 300);
       wasExpanded.current = true;
-      return () => window.clearTimeout(timer);
+      return () => {
+        window.cancelAnimationFrame(frame);
+        window.clearTimeout(timer);
+      };
     }
     if (!expanded) wasExpanded.current = false;
     return undefined;

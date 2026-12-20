@@ -24,13 +24,21 @@ interface SectionCollapseContextValue {
 
 const SectionCollapseContext = createContext<SectionCollapseContextValue | null>(null);
 
-function allExpanded(): ExpandedMap {
+function allCollapsed(): ExpandedMap {
   return {
-    trends: true,
-    work: true,
-    platform: true,
-    about: true,
+    trends: false,
+    work: false,
+    platform: false,
+    about: false,
   };
+}
+
+function initialExpanded(): ExpandedMap {
+  const next = allCollapsed();
+  if (typeof window === "undefined") return next;
+  const id = hashSectionId(window.location.hash);
+  if (id) next[id] = true;
+  return next;
 }
 
 function isCollapsibleSectionId(value: string): value is CollapsibleSectionId {
@@ -60,7 +68,7 @@ function scrollToSection(id: string): void {
 }
 
 export function SectionCollapseProvider({ children }: { children: ReactNode }) {
-  const [expanded, setExpanded] = useState<ExpandedMap>(allExpanded);
+  const [expanded, setExpanded] = useState<ExpandedMap>(initialExpanded);
   const expandedRef = useRef(expanded);
   const pendingScrollId = useRef<CollapsibleSectionId | null>(null);
   expandedRef.current = expanded;
@@ -84,7 +92,10 @@ export function SectionCollapseProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const initialId = hashSectionId(window.location.hash);
-    if (initialId) revealSection(initialId, false);
+    if (initialId) {
+      expand(initialId);
+      pendingScrollId.current = initialId;
+    }
 
     const onHashChange = () => {
       const id = hashSectionId(window.location.hash);
@@ -117,7 +128,7 @@ export function SectionCollapseProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("hashchange", onHashChange);
       document.removeEventListener("click", onClick);
     };
-  }, [revealSection]);
+  }, [expand, revealSection]);
 
   useEffect(() => {
     const id = pendingScrollId.current;
