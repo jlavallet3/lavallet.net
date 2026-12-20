@@ -23,7 +23,7 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function ChartCarousel({ slides }: { slides: CarouselSlide[] }) {
+export function ChartCarousel({ slides, active = true }: { slides: CarouselSlide[]; active?: boolean }) {
   const labelId = useId();
   const regionRef = useRef<HTMLDivElement>(null);
   const pillsRef = useRef<HTMLDivElement>(null);
@@ -65,7 +65,7 @@ export function ChartCarousel({ slides }: { slides: CarouselSlide[] }) {
     [goTo, resetTimer],
   );
 
-  const timerActive = autoAdvance && !hovered && !keyboardFocusWithin && count > 1;
+  const timerActive = active && autoAdvance && !hovered && !keyboardFocusWithin && count > 1;
 
   useEffect(() => {
     if (index >= count) setIndex(0);

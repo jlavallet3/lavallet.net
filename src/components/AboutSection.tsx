@@ -1,5 +1,6 @@
 import { credentials, site } from "../data/site";
 import { trackEvent } from "../lib/analytics";
+import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
 
 const CERTIFICATIONS = [
   {
@@ -33,14 +34,20 @@ function CertLink({ id, href }: { id: string; href: string }) {
 
 export function AboutSection() {
   const linkedin = site.linkedin.includes("/in/") ? site.linkedin : "https://www.linkedin.com/";
+  const { expanded } = useSectionCollapse("about");
 
   return (
-    <section id="about" className="border-t border-line">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:py-24">
+    <section
+      id="about"
+      className="border-t border-line"
+      aria-labelledby="about-heading"
+    >
+      <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>
+        <SectionHeadingBar sectionId="about" kicker="04 — About" title="About & credentials" />
+        <SectionPanel sectionId="about">
+      <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div>
-          <p className="kicker">04 — About</p>
-          <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-5xl">About & credentials</h2>
-          <p className="mt-4 text-lg text-muted">
+          <p className="mt-0 text-lg text-muted">
             Enterprise architect and Microsoft certified AI developer (
             <CertLink {...CERTIFICATIONS[0]} />, <CertLink {...CERTIFICATIONS[1]} />, and{" "}
             <span className="whitespace-nowrap">
@@ -90,6 +97,8 @@ export function AboutSection() {
             </li>
           ))}
         </ul>
+      </div>
+        </SectionPanel>
       </div>
     </section>
   );

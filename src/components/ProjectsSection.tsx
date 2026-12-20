@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project, type ProjectStatus } from "../data/projects";
 import { trackEvent } from "../lib/analytics";
+import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
 
 export function ProjectsSection() {
   const [active, setActive] = useState<Project | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const { expanded } = useSectionCollapse("work");
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -14,10 +16,14 @@ export function ProjectsSection() {
   }, [active]);
 
   return (
-    <section id="work" className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-        <p className="kicker">02 — Work</p>
-        <h2 className="mt-3 max-w-xl font-display text-4xl font-semibold tracking-tight md:text-5xl">Project showcase</h2>
+    <section
+      id="work"
+      className="border-t border-line"
+      aria-labelledby="work-heading"
+    >
+      <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>
+        <SectionHeadingBar sectionId="work" kicker="02 — Work" title="Project showcase" />
+        <SectionPanel sectionId="work">
         <p className="mt-4 max-w-2xl text-muted">
           Four apps the family can actually use. Each one keeps household data in its own store, and each one has a
           one-click Demo Mode: pre-seeded sample data, isolated from the real rows, so every feature can be tried
@@ -95,6 +101,7 @@ export function ProjectsSection() {
             </article>
           ))}
         </div>
+        </SectionPanel>
       </div>
 
       <dialog
