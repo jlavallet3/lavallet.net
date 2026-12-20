@@ -102,7 +102,13 @@ export function SectionCollapseProvider({ children }: { children: ReactNode }) {
       if (!href || !href.startsWith("#") || href === "#") return;
       const id = hashSectionId(href);
       if (!id) return;
+      event.preventDefault();
+      const wasCollapsed = !expandedRef.current[id];
+      if (window.location.hash !== `#${id}`) {
+        window.history.pushState(null, "", `#${id}`);
+      }
       revealSection(id, true);
+      if (!wasCollapsed) scrollToSection(id);
     };
 
     window.addEventListener("hashchange", onHashChange);
@@ -116,13 +122,12 @@ export function SectionCollapseProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const id = pendingScrollId.current;
     if (!id || !expanded[id]) return;
-    const frame = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        pendingScrollId.current = null;
-        scrollToSection(id);
-      });
-    });
-    return () => window.cancelAnimationFrame(frame);
+    const delay = prefersReducedMotion() ? 0 : 320;
+    const timer = window.setTimeout(() => {
+      pendingScrollId.current = null;
+      scrollToSection(id);
+    }, delay);
+    return () => window.clearTimeout(timer);
   }, [expanded]);
 
   const value = useMemo<SectionCollapseContextValue>(
@@ -180,7 +185,7 @@ export function SectionHeadingBar({
         onClick={toggle}
       >
         <span>{action}</span>
-        <ChevronIcon collapsed={!expanded} />
+        <ChevronIcon expanded={expanded} />
       </button>
     </div>
   );
@@ -215,10 +220,10 @@ export function SectionPanel({
   );
 }
 
-function ChevronIcon({ collapsed }: { collapsed: boolean }) {
+function ChevronIcon({ expanded }: { expanded: boolean }) {
   return (
     <svg
-      className={`section-chevron ${collapsed ? "is-collapsed" : ""}`}
+      className={`section-chevron ${expanded ? "is-expanded" : ""}`}
       width="14"
       height="14"
       viewBox="0 0 16 16"

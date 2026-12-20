@@ -123,7 +123,7 @@ section[id] {
   transition: transform 180ms ease;
 }
 
-.section-chevron.is-collapsed {
+.section-chevron.is-expanded {
   transform: rotate(180deg);
 }
 
