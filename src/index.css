@@ -119,6 +119,11 @@ section.border-t.is-collapsed {
   border-top-color: var(--line);
 }
 
+/* Footer sits outside <main>, so hide its rule while About is collapsed. */
+main:has(#about.is-collapsed) + footer.border-t {
+  border-top-color: transparent;
+}
+
 .section-heading-bar {
   display: flex;
   flex-wrap: wrap;
