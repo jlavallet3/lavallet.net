@@ -39,7 +39,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="border-t border-line"
+      className={`border-t border-line${expanded ? "" : " is-collapsed"}`}
       aria-labelledby="about-heading"
     >
       <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>

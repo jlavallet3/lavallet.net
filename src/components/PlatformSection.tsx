@@ -33,7 +33,7 @@ export function PlatformSection() {
   return (
     <section
       id="platform"
-      className="border-t border-line"
+      className={`border-t border-line${expanded ? "" : " is-collapsed"}`}
       aria-labelledby="platform-heading"
     >
       <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>

@@ -18,7 +18,7 @@ export function ProjectsSection() {
   return (
     <section
       id="work"
-      className="border-t border-line"
+      className={`border-t border-line${expanded ? "" : " is-collapsed"}`}
       aria-labelledby="work-heading"
     >
       <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>
