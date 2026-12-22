@@ -124,17 +124,51 @@ main:has(#about.is-collapsed) + footer.border-t {
   border-top-color: transparent;
 }
 
+.section-heading {
+  margin: 0;
+  font: inherit;
+}
+
 .section-heading-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 0.85rem 1rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+}
+
+.section-heading-bar .kicker,
+.section-heading-title {
+  display: block;
 }
 
 .section-toggle {
+  position: relative;
   flex-shrink: 0;
   min-width: 7.4rem;
+  pointer-events: none;
+  transform-origin: center;
+  transition:
+    transform 130ms ease-out,
+    border-color 130ms ease-out,
+    background-color 130ms ease-out,
+    color 130ms ease-out,
+    opacity 130ms ease-out;
+}
+
+.section-heading-bar:hover .section-toggle,
+.section-heading-bar:focus-visible .section-toggle {
+  border-color: var(--signal);
 }
 
 .section-chevron {
@@ -555,6 +589,15 @@ a.chip:hover {
   transition-duration: 70ms;
 }
 
+button.section-heading-bar:not(:disabled):not([aria-disabled="true"]):active {
+  transform: none;
+}
+
+button.section-heading-bar:not(:disabled):not([aria-disabled="true"]):active .section-toggle {
+  transform: translateY(1px) scale(0.97);
+  transition-duration: 70ms;
+}
+
 a[href]:not(.btn):not(.chip):not(.skip):active {
   opacity: 0.76;
 }
@@ -623,6 +666,13 @@ a[href]:not(.btn):not(.chip):not(.skip):active {
   .filter-btn.is-active:active,
   .carousel-pill.is-active:active {
     opacity: 0.88;
+  }
+
+  .section-heading-bar:active .section-toggle,
+  .section-heading-bar.is-click-confirm .section-toggle,
+  .section-toggle.is-click-confirm {
+    transform: none;
+    border-color: var(--signal);
   }
 
   .is-click-pulse::after {
