@@ -180,25 +180,26 @@ export function SectionHeadingBar({
   const action = expanded ? "Collapse" : "Expand";
 
   return (
-    <div className="section-heading-bar">
-      <div className="min-w-0">
-        <p className="kicker">{kicker}</p>
-        <h2 id={headingId} className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-5xl">
-          {title}
-        </h2>
-      </div>
+    <h2 id={headingId} className="section-heading">
       <button
         type="button"
-        className="btn section-toggle"
+        className="section-heading-bar"
         aria-expanded={expanded}
         aria-controls={panelId}
-        aria-label={`${action} ${title}`}
         onClick={toggle}
       >
-        <span>{action}</span>
-        <ChevronIcon expanded={expanded} />
+        <span className="min-w-0">
+          <span className="kicker">{kicker}</span>
+          <span className="section-heading-title mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-5xl">
+            {title}
+          </span>
+        </span>
+        <span className="btn section-toggle" aria-hidden="true">
+          <span>{action}</span>
+          <ChevronIcon expanded={expanded} />
+        </span>
       </button>
-    </div>
+    </h2>
   );
 }
 

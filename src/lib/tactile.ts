@@ -24,7 +24,12 @@ function prefersReducedMotion(): boolean {
 function closestPressTarget(target: EventTarget | null): HTMLElement | null {
   if (!(target instanceof Element)) return null;
   const match = target.closest(PRESS_SELECTOR);
-  return match instanceof HTMLElement ? match : null;
+  if (!(match instanceof HTMLElement)) return null;
+  if (match.classList.contains("section-heading-bar")) {
+    const toggle = match.querySelector(".section-toggle");
+    if (toggle instanceof HTMLElement) return toggle;
+  }
+  return match;
 }
 
 function closestInteractive(target: EventTarget | null): HTMLElement | null {
