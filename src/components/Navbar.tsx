@@ -38,25 +38,27 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            className="btn hidden sm:inline-flex"
-            href={site.github}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackEvent("portfolio_cta_clicked", { label: "GitHub", target: site.github })}
-          >
-            GitHub
-          </a>
-          <a
-            className="btn hidden sm:inline-flex"
-            href={linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            onClick={() => trackEvent("portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })}
-          >
-            LinkedIn
-          </a>
+          <div className="hidden items-center gap-2 sm:flex">
+            <a
+              className="btn"
+              href={site.github}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackEvent("portfolio_cta_clicked", { label: "GitHub", target: site.github })}
+            >
+              GitHub
+            </a>
+            <a
+              className="btn"
+              href={linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              onClick={() => trackEvent("portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })}
+            >
+              LinkedIn
+            </a>
+          </div>
           <button type="button" className="btn" onClick={toggle} aria-pressed={theme === "dark"} aria-label={`Switch to ${next} theme`}>
             <ThemeIcon theme={theme} />
             <span className="hidden sm:inline">{theme === "dark" ? "Light" : "Dark"}</span>
