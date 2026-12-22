@@ -9,7 +9,7 @@ export const site = {
    * Full profile URL, including /in/. An empty string or a URL without /in/
    * keeps the control visible but does not navigate to a guessed profile.
    */
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/jlavallet/",
   email: "hello@lavallet.net",
   mcpApiUrl: (import.meta.env.VITE_MCP_API_URL ?? "").trim(),
 } as const;
