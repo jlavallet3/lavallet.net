@@ -14,6 +14,7 @@ export function Navbar() {
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const next = theme === "dark" ? "light" : "dark";
+  const linkedin = site.linkedin.includes("/in/") ? site.linkedin : "https://www.linkedin.com/";
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-nav backdrop-blur-md">
@@ -37,15 +38,27 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            className="btn hidden sm:inline-flex"
-            href={site.github}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackEvent("portfolio_cta_clicked", { label: "GitHub", target: site.github })}
-          >
-            GitHub
-          </a>
+          <div className="hidden items-center gap-2 sm:flex">
+            <a
+              className="btn"
+              href={site.github}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackEvent("portfolio_cta_clicked", { label: "GitHub", target: site.github })}
+            >
+              GitHub
+            </a>
+            <a
+              className="btn"
+              href={linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              onClick={() => trackEvent("portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })}
+            >
+              LinkedIn
+            </a>
+          </div>
           <button type="button" className="btn" onClick={toggle} aria-pressed={theme === "dark"} aria-label={`Switch to ${next} theme`}>
             <ThemeIcon theme={theme} />
             <span className="hidden sm:inline">{theme === "dark" ? "Light" : "Dark"}</span>
@@ -85,6 +98,19 @@ export function Navbar() {
               }}
             >
               GitHub
+            </a>
+            <a
+              href={linkedin}
+              className="rounded-lg px-2 py-2 text-ink no-underline hover:bg-paper-2 sm:hidden"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              onClick={() => {
+                trackEvent("portfolio_cta_clicked", { label: "LinkedIn", target: linkedin });
+                setOpen(false);
+              }}
+            >
+              LinkedIn
             </a>
           </div>
         </nav>
