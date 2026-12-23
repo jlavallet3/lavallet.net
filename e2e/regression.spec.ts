@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { fixtureInsights } from "../src/test/insightsFixture";
 
 const SECTION_HEADINGS = [
   { id: "trends", title: "AI & developer trends" },
@@ -52,6 +53,38 @@ test.describe("lavallet.net regression", () => {
     await expect(page.getByRole("heading", { name: "Jack Lavallet" })).toBeVisible();
     await expandSection(page, "AI & developer trends");
     await expect(page.getByText(/Last updated/i)).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("omits Website Insights until a real snapshot clears the traffic thresholds", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Website Insights" })).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" })).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test("shows Website Insights from a labeled fixture and switches visible periods", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await page.route("**/data/insights.json", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(fixtureInsights),
+      });
+    });
+    await page.goto("/");
+
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" })).toBeVisible();
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" }).click();
+    await expect(heading(page, "Website Insights")).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("tab", { name: /Weekly/i })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tab", { name: /Yearly/i })).toHaveCount(0);
+    await expect(page.getByText("42", { exact: true })).toBeVisible();
+
+    await page.getByRole("tab", { name: /Monthly/i }).click();
+    await expect(page.getByRole("tab", { name: /Monthly/i })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByText("80", { exact: true })).toBeVisible();
     expect(errors).toEqual([]);
   });
 

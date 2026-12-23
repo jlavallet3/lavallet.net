@@ -1,0 +1,92 @@
+name: Update website insights
+
+on:
+  schedule:
+    # Daily at 06:00 UTC. Change this cron to refresh more or less often.
+    # Clarity allows 10 Data Export API requests per project per day.
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: update-insights
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Detect Azure OIDC secrets
+        id: azure
+        env:
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+        run: |
+          if [ -n "$AZURE_CLIENT_ID" ] && [ -n "$AZURE_TENANT_ID" ] && [ -n "$AZURE_SUBSCRIPTION_ID" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "Azure OIDC secrets are not set. Application Insights will be skipped."
+          fi
+
+      - name: Azure login
+        if: steps.azure.outputs.present == 'true'
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Resolve Application Insights app id
+        if: steps.azure.outputs.present == 'true'
+        env:
+          APPINSIGHTS_APP_ID: ${{ vars.APPINSIGHTS_APP_ID }}
+          APPINSIGHTS_RESOURCE_NAME: ${{ vars.APPINSIGHTS_RESOURCE_NAME }}
+        run: |
+          APP_ID="$APPINSIGHTS_APP_ID"
+          RESOURCE_NAME="${APPINSIGHTS_RESOURCE_NAME:-appi-lavallet-portfolio}"
+          if [ -z "$APP_ID" ]; then
+            RESOURCE_ID=$(az resource list --name "$RESOURCE_NAME" --resource-type "microsoft.insights/components" --query "[0].id" -o tsv)
+            if [ -n "$RESOURCE_ID" ]; then
+              APP_ID=$(az resource show --ids "$RESOURCE_ID" --query "properties.AppId" -o tsv)
+            fi
+          fi
+          if [ -n "$APP_ID" ]; then
+            echo "APPINSIGHTS_APP_ID=$APP_ID" >> "$GITHUB_ENV"
+            TOKEN=$(az account get-access-token --resource "https://api.applicationinsights.io" --query accessToken -o tsv)
+            echo "::add-mask::$TOKEN"
+            echo "AZURE_ACCESS_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+          else
+            echo "Could not resolve an Application Insights app id for $RESOURCE_NAME."
+          fi
+
+      - name: Fetch aggregated insights
+        env:
+          CLARITY_API_TOKEN: ${{ secrets.CLARITY_API_TOKEN }}
+        run: node scripts/fetch-insights.mjs
+
+      - name: Commit insights.json when it changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f public/data/insights.json ]; then
+            git add public/data/insights.json
+          fi
+          if git diff --staged --quiet; then
+            echo "No changes in public/data/insights.json"
+          else
+            git commit -m "chore: refresh public/data/insights.json"
+            git push
+          fi
