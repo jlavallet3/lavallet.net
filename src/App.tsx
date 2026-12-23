@@ -9,6 +9,7 @@ import { ProjectsSection } from "./components/ProjectsSection";
 import { SectionCollapseProvider } from "./components/SectionCollapse";
 import { TrendsSection } from "./components/TrendsSection";
 import { insightsConfig } from "./data/insightsConfig";
+import { trackClick } from "./lib/analytics";
 import { ThemeProvider } from "./theme/ThemeProvider";
 import { isInsightsFile, shouldShowInsights, type InsightsFile } from "./types/insights";
 import { isTrendsFile, type TrendsFile } from "./types/trends";
@@ -72,7 +73,7 @@ function Shell() {
 
   return (
     <>
-      <a className="skip" href="#content">
+      <a className="skip" href="#content" onClick={() => trackClick("/clicks/skip-to-content", "skip_to_content_clicked")}>
         Skip to content
       </a>
       <SectionCollapseProvider>

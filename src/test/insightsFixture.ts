@@ -29,6 +29,10 @@ export const fixtureInsights: InsightsFile = {
         { path: "/", views: 30 },
         { path: "/index.html", views: 12 },
       ],
+      topClicks: [
+        { path: "/clicks/github", clicks: 4 },
+        { path: "/clicks/meal-planner/architecture", clicks: 2 },
+      ],
       engagement: {
         avgScrollDepth: 61.5,
         avgEngagementSeconds: 44,
@@ -46,6 +50,7 @@ export const fixtureInsights: InsightsFile = {
       avgLoadMs: 790,
       series: [{ date: "2026-12-01", label: "Dec 1", pageViews: 12, sessions: 5 }],
       topPages: [{ path: "/", views: 55 }],
+      topClicks: [{ path: "/clicks/linkedin", clicks: 1 }],
       engagement: null,
     },
     yearly: {

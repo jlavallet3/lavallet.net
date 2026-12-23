@@ -5,7 +5,7 @@ import {
   SOURCE_MS_FY26_Q1,
   SOURCE_MS_SECURITY_AGENTS,
 } from "../data/enterpriseSignals";
-import { trackEvent } from "../lib/analytics";
+import { trackClick } from "../lib/analytics";
 import { formatCount, formatTimestamp, safeHttpUrl } from "../lib/format";
 import { useTheme } from "../theme/ThemeProvider";
 import { llmUsageModels, type TrendsFile } from "../types/trends";
@@ -156,7 +156,7 @@ export function TrendsSection({
 
   function chooseMode(next: Mode) {
     if (next === mode) return;
-    trackEvent("trends_mode_toggled", { mode: next });
+    trackClick(`/clicks/trends/mode/${next}`, "trends_mode_toggled", { mode: next });
     setMode(next);
   }
 
@@ -248,7 +248,12 @@ export function TrendsSection({
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => trackEvent("portfolio_cta_clicked", { label: source.label, target: href })}
+                    onClick={() =>
+                      trackClick("/clicks/trends/sources", "portfolio_cta_clicked", {
+                        label: source.label,
+                        target: href,
+                      })
+                    }
                   >
                     {source.label}
                     {source.ok ? "" : " · unavailable"}
@@ -284,7 +289,12 @@ export function TrendsSection({
                     href={repo.url}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => trackEvent("portfolio_cta_clicked", { label: repo.name, target: repo.url })}
+                    onClick={() =>
+                      trackClick("/clicks/trends/spotlight", "portfolio_cta_clicked", {
+                        label: repo.name,
+                        target: repo.url,
+                      })
+                    }
                   >
                     {repo.name} · {formatCount(repo.stars)}
                   </a>
@@ -296,7 +306,12 @@ export function TrendsSection({
                     href={model.url}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => trackEvent("portfolio_cta_clicked", { label: model.id, target: model.url })}
+                    onClick={() =>
+                      trackClick("/clicks/trends/spotlight", "portfolio_cta_clicked", {
+                        label: model.id,
+                        target: model.url,
+                      })
+                    }
                   >
                     {model.id}
                   </a>

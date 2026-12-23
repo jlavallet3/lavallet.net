@@ -3,7 +3,28 @@
  * Public output is aggregate counts and averages only.
  */
 
+import clickCatalog from "../src/data/clickCatalog.json" with { type: "json" };
+
 export const APPINSIGHTS_RESOURCE = "appi-lavallet-portfolio";
+export const CLICK_CATALOG = clickCatalog;
+const CLICK_CATALOG_SET = new Set(CLICK_CATALOG);
+const CLICK_CATALOG_INDEX = new Map(CLICK_CATALOG.map((path, index) => [path, index]));
+const PROJECT_SLUGS = new Set(["meal-planner", "warranty-vault", "trivia-host", "sports-tracker"]);
+const SECTION_IDS = new Set(["trends", "work", "platform", "about", "insights"]);
+const CAROUSEL_SLIDES = new Set([
+  "fortune-adoption",
+  "urgency-gap",
+  "agent-divide",
+  "model-popularity",
+  "ecosystem-momentum",
+  "stack-adoption",
+]);
+const INSIGHT_PERIOD_IDS = new Set(["weekly", "monthly", "yearly"]);
+const CERT_IDS = {
+  "ai-901": "/clicks/certifications/ai-901",
+  "ai-103": "/clicks/certifications/ai-103",
+  "ai-500": "/clicks/certifications/ai-500",
+};
 export const CLARITY_EXPORT_URL = "https://www.clarity.ms/export-data/api/v1/project-live-insights";
 export const PERIODS = {
   weekly: { days: 7, bin: "1d" },
@@ -184,6 +205,60 @@ AppBrowserTimings
 }
 
 /**
+ * Custom events in Log Analytics use AppEvents: Name, Properties, TimeGenerated, ItemCount.
+ * Do not query AppPageViews here. Click counts stay out of page-view totals.
+ */
+export function customEventsQuery(days) {
+  return `
+AppEvents
+| where TimeGenerated >= ago(${days}d)
+| extend eventName = tostring(Name)
+| extend clickPath = tostring(Properties.clickPath)
+| extend label = tostring(Properties.label)
+| extend target = tostring(Properties.target)
+| extend projectId = tostring(Properties.projectId)
+| extend clickType = tostring(Properties.clickType)
+| extend slideId = tostring(Properties.slideId)
+| extend trigger = tostring(Properties.trigger)
+| extend sectionId = tostring(Properties.sectionId)
+| extend action = tostring(Properties.action)
+| extend period = tostring(Properties.period)
+| extend mode = tostring(Properties.mode)
+| extend step = tostring(Properties.step)
+| extend filter = tostring(Properties.filter)
+| extend momentumId = tostring(Properties.momentumId)
+| summarize eventCount=count() by eventName, clickPath, label, target, projectId, clickType, slideId, trigger, sectionId, action, period, mode, step, filter, momentumId
+`.trim();
+}
+
+/**
+ * Application Insights REST API custom events use customEvents: name, customDimensions,
+ * timestamp, itemCount. This is the same classic schema family as pageViews.
+ */
+export function classicCustomEventsQuery(days) {
+  return `
+customEvents
+| where timestamp >= ago(${days}d)
+| extend eventName = tostring(name)
+| extend clickPath = tostring(customDimensions.clickPath)
+| extend label = tostring(customDimensions.label)
+| extend target = tostring(customDimensions.target)
+| extend projectId = tostring(customDimensions.projectId)
+| extend clickType = tostring(customDimensions.clickType)
+| extend slideId = tostring(customDimensions.slideId)
+| extend trigger = tostring(customDimensions.trigger)
+| extend sectionId = tostring(customDimensions.sectionId)
+| extend action = tostring(customDimensions.action)
+| extend period = tostring(customDimensions.period)
+| extend mode = tostring(customDimensions.mode)
+| extend step = tostring(customDimensions.step)
+| extend filter = tostring(customDimensions.filter)
+| extend momentumId = tostring(customDimensions.momentumId)
+| summarize eventCount=count() by eventName, clickPath, label, target, projectId, clickType, slideId, trigger, sectionId, action, period, mode, step, filter, momentumId
+`.trim();
+}
+
+/**
  * Application Insights REST API keeps the classic table and column names, even
  * for workspace-based resources. Direct Log Analytics queries use App* tables.
  */
@@ -200,9 +275,10 @@ export function queriesForSchema(schema) {
       totalsQuery: classicTotalsQuery,
       topPagesQuery: classicTopPagesQuery,
       loadTimeQuery: classicLoadTimeQuery,
+      customEventsQuery: classicCustomEventsQuery,
     };
   }
-  return { pageViewsQuery, totalsQuery, topPagesQuery, loadTimeQuery };
+  return { pageViewsQuery, totalsQuery, topPagesQuery, loadTimeQuery, customEventsQuery };
 }
 
 export function periodTimespan(days) {
@@ -219,6 +295,7 @@ export function generatedInsightQueries() {
         { schema, period, kind: "totals", query: queries.totalsQuery(spec.days) },
         { schema, period, kind: "topPages", query: queries.topPagesQuery(spec.days) },
         { schema, period, kind: "loadTime", query: queries.loadTimeQuery(spec.days) },
+        { schema, period, kind: "customEvents", query: queries.customEventsQuery(spec.days) },
       );
     }
   }
@@ -245,6 +322,185 @@ export function sanitizeTopPages(rows) {
     .map(([path, views]) => ({ path, views }))
     .sort((a, b) => b.views - a.views)
     .slice(0, 8);
+}
+
+function text(value) {
+  return typeof value === "string" ? value.trim() : value == null ? "" : String(value).trim();
+}
+
+function lower(value) {
+  return text(value).toLowerCase();
+}
+
+function parseTarget(value) {
+  const raw = text(value);
+  if (!raw) return null;
+  try {
+    return new URL(raw);
+  } catch {
+    return null;
+  }
+}
+
+function isGithubProfile(target) {
+  const url = parseTarget(target);
+  if (!url) return false;
+  const host = url.hostname.replace(/^www\./, "").toLowerCase();
+  return host === "github.com" && /^\/jlavallet3\/?$/i.test(url.pathname);
+}
+
+function isLinkedInProfile(target) {
+  const url = parseTarget(target);
+  if (!url) return false;
+  const host = url.hostname.replace(/^www\./, "").toLowerCase();
+  return host === "linkedin.com" && /^\/in\/jlavallet\/?$/i.test(url.pathname);
+}
+
+function certPathFromLabel(label) {
+  const key = lower(label).replace(/[^a-z0-9]+/g, "");
+  return CERT_IDS[key] ?? null;
+}
+
+function projectClickPath(projectId, clickType) {
+  const slug = text(projectId);
+  const type = lower(clickType);
+  if (!PROJECT_SLUGS.has(slug)) return null;
+  if (type === "architecture" || type === "demo" || type === "repo") return `/clicks/${slug}/${type}`;
+  return null;
+}
+
+function catalogPath(path) {
+  const value = text(path);
+  return CLICK_CATALOG_SET.has(value) ? value : null;
+}
+
+/**
+ * Map a custom event onto a catalog /clicks path.
+ * Historical events may lack clickPath; map those from the older name and properties when possible.
+ * Automatic carousel changes, and older mixed carousel events, are ignored.
+ */
+export function clickPathFromEvent(row) {
+  const eventName = text(row.eventName ?? row.name ?? row.Name);
+  const trigger = lower(row.trigger);
+  if (eventName === "trends_carousel_changed" && trigger !== "manual") return null;
+
+  const tagged = catalogPath(row.clickPath);
+  if (tagged) return tagged;
+
+  if (eventName === "project_architecture_opened") {
+    return projectClickPath(row.projectId, "architecture");
+  }
+
+  if (eventName === "section_toggled") {
+    const sectionId = text(row.sectionId);
+    const action = lower(row.action);
+    if (SECTION_IDS.has(sectionId) && (action === "open" || action === "close")) {
+      return `/clicks/sections/${sectionId}/${action}`;
+    }
+    return null;
+  }
+
+  if (eventName === "theme_toggled") return "/clicks/theme";
+
+  if (eventName === "insights_period_selected") {
+    const period = lower(row.period);
+    return INSIGHT_PERIOD_IDS.has(period) ? `/clicks/insights/${period}` : null;
+  }
+
+  if (eventName === "trends_carousel_changed") {
+    const slideId = text(row.slideId);
+    return CAROUSEL_SLIDES.has(slideId) ? `/clicks/trends/carousel/${slideId}` : null;
+  }
+
+  if (eventName === "trends_carousel_autoadvance") {
+    const action = lower(row.action);
+    if (action === "play" || action === "pause") return `/clicks/trends/carousel/${action}`;
+    return null;
+  }
+
+  if (eventName === "trends_mode_toggled") {
+    const mode = lower(row.mode);
+    if (mode === "scheduled" || mode === "mcp") return `/clicks/trends/mode/${mode}`;
+    return null;
+  }
+
+  if (eventName === "skip_to_content_clicked") return "/clicks/skip-to-content";
+  if (eventName === "nav_home_clicked") return "/clicks/nav/home";
+  if (eventName === "nav_menu_toggled") {
+    const action = lower(row.action);
+    if (action === "open" || action === "close") return `/clicks/nav/menu/${action}`;
+    return null;
+  }
+  if (eventName === "project_architecture_closed") return "/clicks/projects/architecture/close";
+  if (eventName === "mcp_step_toggled") {
+    const step = text(row.step);
+    const action = lower(row.action);
+    if (/^[1-4]$/.test(step) && (action === "open" || action === "close")) {
+      return `/clicks/trends/mcp/step/${step}/${action}`;
+    }
+    return null;
+  }
+  if (eventName === "news_filter_selected") {
+    const slug = lower(row.filter)
+      .replace(/&/g, " ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    return catalogPath(`/clicks/trends/news/filter/${slug || "all"}`);
+  }
+  if (eventName === "momentum_bar_selected") {
+    return catalogPath(`/clicks/trends/momentum/${text(row.momentumId)}`);
+  }
+
+  if (eventName !== "portfolio_cta_clicked") return null;
+
+  const clickType = lower(row.clickType);
+  const projectPath = projectClickPath(row.projectId, clickType);
+  if (projectPath) return projectPath;
+
+  const label = text(row.label);
+  const target = text(row.target);
+  const cert = certPathFromLabel(label);
+  if (cert) return cert;
+  if (lower(label) === "github repo" || lower(label) === "live demo") return null;
+  if (isGithubProfile(target) || ((lower(label) === "github" || lower(label).startsWith("github ·")) && !target)) {
+    return "/clicks/github";
+  }
+  if (isLinkedInProfile(target) || (lower(label) === "linkedin" && !target)) return "/clicks/linkedin";
+  if (lower(target).startsWith("mailto:") || (lower(label) === "email" && !target)) return "/clicks/email";
+  if (lower(label) === "live demo" || lower(label) === "github repo") return null;
+  if (lower(label) === "run live simulation" || lower(label) === "run live endpoint") return "/clicks/trends/mcp/run";
+  return null;
+}
+
+export function emptyTopClicks() {
+  return CLICK_CATALOG.map((path) => ({ path, clicks: 0 }));
+}
+
+export function completeTopClicks(rows) {
+  const counts = new Map(CLICK_CATALOG.map((path) => [path, 0]));
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const path = text(row?.path);
+    if (!path.startsWith("/clicks/") || looksLikePii(path)) continue;
+    counts.set(path, (counts.get(path) ?? 0) + toNumber(row.clicks ?? row.eventCount ?? row.count));
+  }
+  return [...counts.entries()]
+    .map(([path, clicks]) => ({ path, clicks }))
+    .sort((a, b) => {
+      if (b.clicks !== a.clicks) return b.clicks - a.clicks;
+      const ai = CLICK_CATALOG_INDEX.get(a.path) ?? CLICK_CATALOG.length;
+      const bi = CLICK_CATALOG_INDEX.get(b.path) ?? CLICK_CATALOG.length;
+      return ai - bi || a.path.localeCompare(b.path);
+    });
+}
+
+export function sanitizeTopClicks(rows) {
+  const counts = new Map();
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const path = clickPathFromEvent(row) ?? catalogPath(row.path);
+    if (!path) continue;
+    counts.set(path, (counts.get(path) ?? 0) + toNumber(row.eventCount ?? row.clicks ?? row.count));
+  }
+  return completeTopClicks([...counts.entries()].map(([path, clicks]) => ({ path, clicks })));
 }
 
 export function seriesFromRows(rows) {
@@ -357,6 +613,7 @@ export function emptyPeriod(days, now = new Date()) {
     avgLoadMs: null,
     series: [],
     topPages: [],
+    topClicks: emptyTopClicks(),
     engagement: null,
   };
 }
@@ -382,6 +639,7 @@ function clonePeriod(period) {
     ...period,
     series: Array.isArray(period.series) ? period.series.map((point) => ({ ...point })) : [],
     topPages: Array.isArray(period.topPages) ? period.topPages.map((page) => ({ ...page })) : [],
+    topClicks: completeTopClicks(period.topClicks),
     engagement: period.engagement ? { ...period.engagement } : null,
   };
 }
@@ -424,6 +682,7 @@ export function assembleInsightsSnapshot({
   );
   for (const id of Object.keys(PERIODS)) {
     if (!nextPeriods[id]) nextPeriods[id] = emptyPeriod(PERIODS[id].days, now);
+    nextPeriods[id].topClicks = completeTopClicks(nextPeriods[id].topClicks);
     nextPeriods[id].engagement = engagementForPeriod(clarityDaily, nextPeriods[id].start, nextPeriods[id].end);
     if ((!nextPeriods[id].topPages || nextPeriods[id].topPages.length === 0) && clarity?.topPages?.length) {
       nextPeriods[id].topPages = clarity.topPages;

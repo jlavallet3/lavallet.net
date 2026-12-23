@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { trackEvent } from "../lib/analytics";
+import { trackClick } from "../lib/analytics";
 
 export interface CarouselSlide {
   id: string;
@@ -38,17 +38,20 @@ export function ChartCarousel({ slides, active = true }: { slides: CarouselSlide
   indexRef.current = index;
 
   const goTo = useCallback(
-    (nextIndex: number) => {
+    (nextIndex: number, trigger: "manual" | "automatic" = "automatic") => {
       if (!count) return;
       const wrapped = ((nextIndex % count) + count) % count;
-      setIndex((currentIndex) => {
-        if (wrapped === currentIndex) return currentIndex;
-        const slide = slides[wrapped];
-        if (slide) {
-          trackEvent("trends_carousel_changed", { slideId: slide.id, slideTitle: slide.title });
-        }
-        return wrapped;
-      });
+      if (wrapped === indexRef.current) return;
+      const slide = slides[wrapped];
+      if (slide && trigger === "manual") {
+        trackClick(`/clicks/trends/carousel/${slide.id}`, "trends_carousel_changed", {
+          slideId: slide.id,
+          slideTitle: slide.title,
+          trigger: "manual",
+        });
+      }
+      indexRef.current = wrapped;
+      setIndex(wrapped);
     },
     [count, slides],
   );
@@ -59,7 +62,7 @@ export function ChartCarousel({ slides, active = true }: { slides: CarouselSlide
 
   const goToManual = useCallback(
     (nextIndex: number) => {
-      goTo(nextIndex);
+      goTo(nextIndex, "manual");
       resetTimer();
     },
     [goTo, resetTimer],
@@ -83,7 +86,7 @@ export function ChartCarousel({ slides, active = true }: { slides: CarouselSlide
   useEffect(() => {
     if (!timerActive) return;
     const id = window.setInterval(() => {
-      goTo(indexRef.current + 1);
+      goTo(indexRef.current + 1, "automatic");
     }, AUTO_ADVANCE_MS);
     return () => window.clearInterval(id);
   }, [goTo, timerActive, timerNonce]);
@@ -136,7 +139,12 @@ export function ChartCarousel({ slides, active = true }: { slides: CarouselSlide
   }
 
   function toggleAutoAdvance() {
-    setAutoAdvance((enabled) => !enabled);
+    setAutoAdvance((enabled) => {
+      trackClick(enabled ? "/clicks/trends/carousel/pause" : "/clicks/trends/carousel/play", "trends_carousel_autoadvance", {
+        action: enabled ? "pause" : "play",
+      });
+      return !enabled;
+    });
     resetTimer();
   }
 

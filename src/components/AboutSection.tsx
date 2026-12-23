@@ -1,5 +1,5 @@
 import { credentials, site } from "../data/site";
-import { trackEvent } from "../lib/analytics";
+import { trackClick } from "../lib/analytics";
 import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
 
 const CERTIFICATIONS = [
@@ -24,7 +24,9 @@ function CertLink({ id, href }: { id: string; href: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackEvent("portfolio_cta_clicked", { label: id, target: href })}
+      onClick={() =>
+        trackClick(`/clicks/certifications/${id.toLowerCase()}`, "portfolio_cta_clicked", { label: id, target: href })
+      }
     >
       {id}
       <span className="sr-only"> (opens in a new tab)</span>
@@ -68,7 +70,10 @@ export function AboutSection() {
               target="_blank"
               rel="noreferrer"
               onClick={() =>
-                trackEvent("portfolio_cta_clicked", { label: `GitHub · ${site.githubHandle}`, target: site.github })
+                trackClick("/clicks/github", "portfolio_cta_clicked", {
+                  label: `GitHub · ${site.githubHandle}`,
+                  target: site.github,
+                })
               }
             >
               GitHub · {site.githubHandle}
@@ -78,14 +83,21 @@ export function AboutSection() {
               href={linkedin}
               target="_blank"
               rel="noreferrer"
-              onClick={() => trackEvent("portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })}
+              onClick={() =>
+                trackClick("/clicks/linkedin", "portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })
+              }
             >
               LinkedIn
             </a>
             <a
               className="btn"
               href={`mailto:${site.email}`}
-              onClick={() => trackEvent("portfolio_cta_clicked", { label: "Email", target: `mailto:${site.email}` })}
+              onClick={() =>
+                trackClick("/clicks/email", "portfolio_cta_clicked", {
+                  label: "Email",
+                  target: `mailto:${site.email}`,
+                })
+              }
             >
               {site.email}
             </a>

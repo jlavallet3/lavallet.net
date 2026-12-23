@@ -86,3 +86,8 @@ export function trackEvent(name: string, properties?: Record<string, string>): v
     // Telemetry must not break the click that triggered it.
   }
 }
+
+/** Records a visitor click as a custom event. Does not call trackPageView. */
+export function trackClick(clickPath: string, name: string, properties?: Record<string, string>): void {
+  trackEvent(name, { ...properties, clickPath });
+}

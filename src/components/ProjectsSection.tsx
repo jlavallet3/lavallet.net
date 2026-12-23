@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project, type ProjectStatus } from "../data/projects";
-import { trackEvent } from "../lib/analytics";
+import { trackClick } from "../lib/analytics";
 import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
 
 export function ProjectsSection() {
@@ -54,7 +54,7 @@ export function ProjectsSection() {
                   type="button"
                   className="btn btn-solid"
                   onClick={() => {
-                    trackEvent("project_architecture_opened", {
+                    trackClick(`/clicks/${project.slug}/architecture`, "project_architecture_opened", {
                       projectId: project.slug,
                       projectTitle: project.name,
                     });
@@ -70,7 +70,12 @@ export function ProjectsSection() {
                     target="_blank"
                     rel="noreferrer"
                     onClick={() =>
-                      trackEvent("portfolio_cta_clicked", { label: "Live Demo", target: project.liveUrl ?? "" })
+                      trackClick(`/clicks/${project.slug}/demo`, "portfolio_cta_clicked", {
+                        label: "Live Demo",
+                        target: project.liveUrl ?? "",
+                        projectId: project.slug,
+                        clickType: "demo",
+                      })
                     }
                   >
                     Live Demo
@@ -87,7 +92,12 @@ export function ProjectsSection() {
                     target="_blank"
                     rel="noreferrer"
                     onClick={() =>
-                      trackEvent("portfolio_cta_clicked", { label: "GitHub Repo", target: project.repoUrl ?? "" })
+                      trackClick(`/clicks/${project.slug}/repo`, "portfolio_cta_clicked", {
+                        label: "GitHub Repo",
+                        target: project.repoUrl ?? "",
+                        projectId: project.slug,
+                        clickType: "repo",
+                      })
                     }
                   >
                     GitHub Repo
@@ -110,10 +120,21 @@ export function ProjectsSection() {
         aria-labelledby="project-arch-title"
         onClose={() => setActive(null)}
         onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setActive(null);
+          if (event.target === event.currentTarget) {
+            trackClick("/clicks/projects/architecture/close", "project_architecture_closed");
+            setActive(null);
+          }
         }}
       >
-        {active ? <ArchitectureDialog project={active} onClose={() => setActive(null)} /> : null}
+        {active ? (
+          <ArchitectureDialog
+            project={active}
+            onClose={() => {
+              trackClick("/clicks/projects/architecture/close", "project_architecture_closed");
+              setActive(null);
+            }}
+          />
+        ) : null}
       </dialog>
     </section>
   );

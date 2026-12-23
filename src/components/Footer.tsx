@@ -1,5 +1,5 @@
 import { site } from "../data/site";
-import { trackEvent } from "../lib/analytics";
+import { trackClick } from "../lib/analytics";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -16,7 +16,7 @@ export function Footer() {
             href={site.github}
             target="_blank"
             rel="noreferrer"
-            onClick={() => trackEvent("portfolio_cta_clicked", { label: "GitHub", target: site.github })}
+            onClick={() => trackClick("/clicks/github", "portfolio_cta_clicked", { label: "GitHub", target: site.github })}
           >
             GitHub
           </a>
@@ -24,13 +24,17 @@ export function Footer() {
             href={linkedin}
             target="_blank"
             rel="noreferrer"
-            onClick={() => trackEvent("portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })}
+            onClick={() =>
+              trackClick("/clicks/linkedin", "portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })
+            }
           >
             LinkedIn
           </a>
           <a
             href={`mailto:${site.email}`}
-            onClick={() => trackEvent("portfolio_cta_clicked", { label: "Email", target: `mailto:${site.email}` })}
+            onClick={() =>
+              trackClick("/clicks/email", "portfolio_cta_clicked", { label: "Email", target: `mailto:${site.email}` })
+            }
           >
             {site.email}
           </a>

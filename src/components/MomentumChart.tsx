@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { trackClick } from "../lib/analytics";
 import type { MomentumItem } from "../types/trends";
 import { useChartTheme } from "../theme/useChartTheme";
 
@@ -89,7 +90,10 @@ export function MomentumChart({ items }: { items: MomentumItem[] }) {
             }}
             onClick={(entry) => {
               const id = barId(entry);
-              if (id) setFocusId(id);
+              if (id) {
+                trackClick(`/clicks/trends/momentum/${id}`, "momentum_bar_selected", { momentumId: id });
+                setFocusId(id);
+              }
             }}
           />
         </BarChart>

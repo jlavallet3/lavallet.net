@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
+import { completeTopClicks, shouldShowTopPages } from "../data/clickCatalog";
 import { insightsConfig, type InsightPeriodId } from "../data/insightsConfig";
+import { trackClick } from "../lib/analytics";
 import { formatCount, formatTimestamp } from "../lib/format";
 import { useTheme } from "../theme/ThemeProvider";
 import { type InsightsFile, visibleInsightPeriods } from "../types/insights";
-import { InsightsTopPagesChart, InsightsTrafficChart } from "./InsightsCharts";
+import { InsightsTopClicksChart, InsightsTopPagesChart, InsightsTrafficChart } from "./InsightsCharts";
 import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
 
 const PERIOD_COPY: Record<InsightPeriodId, { label: string; note: string }> = {
@@ -69,7 +71,10 @@ export function InsightsSection({ insights }: { insights: InsightsFile | null })
                 aria-selected={periodId === id}
                 aria-controls="insights-period-panel"
                 className={periodId === id ? "is-active" : ""}
-                onClick={() => setPeriodId(id)}
+                onClick={() => {
+                  trackClick(`/clicks/insights/${id}`, "insights_period_selected", { period: id });
+                  setPeriodId(id);
+                }}
               >
                 <span className="seg-title">{PERIOD_COPY[id].label}</span>
                 <span className="seg-note">{PERIOD_COPY[id].note}</span>
@@ -85,7 +90,7 @@ export function InsightsSection({ insights }: { insights: InsightsFile | null })
               <Stat label="Avg load time" value={formatLoad(period.avgLoadMs)} />
             </dl>
 
-            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className={`mt-8 grid gap-6 ${shouldShowTopPages(period.topPages) ? "lg:grid-cols-2" : ""}`}>
               <div className="panel p-4 md:p-5">
                 <h3 className="font-display text-xl font-semibold tracking-tight">Page views</h3>
                 <p className="mt-1 text-sm text-muted">Application Insights counts for this period.</p>
@@ -93,12 +98,28 @@ export function InsightsSection({ insights }: { insights: InsightsFile | null })
                   <InsightsTrafficChart key={`${theme}-${periodId}-traffic`} period={period} />
                 </div>
               </div>
-              <div className="panel p-4 md:p-5">
-                <h3 className="font-display text-xl font-semibold tracking-tight">Top pages</h3>
-                <p className="mt-1 text-sm text-muted">Paths only. Query strings are removed before publishing.</p>
-                <div className="mt-4">
-                  <InsightsTopPagesChart key={`${theme}-${periodId}-pages`} period={period} />
+              {shouldShowTopPages(period.topPages) ? (
+                <div className="panel p-4 md:p-5">
+                  <h3 className="font-display text-xl font-semibold tracking-tight">Top pages</h3>
+                  <p className="mt-1 text-sm text-muted">Paths only. Query strings are removed before publishing.</p>
+                  <div className="mt-4">
+                    <InsightsTopPagesChart key={`${theme}-${periodId}-pages`} period={period} />
+                  </div>
                 </div>
+              ) : null}
+            </div>
+
+            <div className="panel mt-6 p-4 md:p-5">
+              <h3 className="font-display text-xl font-semibold tracking-tight">Top clicks</h3>
+              <p className="mt-1 text-sm text-muted">
+                Action clicks from Application Insights custom events. Page-view totals are unchanged. Every catalog
+                action is listed, including actions with no clicks in this period.
+              </p>
+              <div className="mt-4">
+                <InsightsTopClicksChart
+                  key={`${theme}-${periodId}-clicks`}
+                  rows={completeTopClicks(period.topClicks)}
+                />
               </div>
             </div>
 

@@ -6,9 +6,10 @@
  *
  * Workspace-based Application Insights resources store telemetry in a Log
  * Analytics workspace, so the primary query path uses that workspace and the
- * AppPageViews / AppBrowserTimings schema. The Application Insights REST API
- * remains a fallback and is queried with the classic pageViews / browserTimings
- * schema.
+ * AppPageViews / AppBrowserTimings / AppEvents schema. The Application Insights
+ * REST API remains a fallback and is queried with the classic pageViews /
+ * browserTimings / customEvents schema. Click counts come only from custom
+ * events and are never added to page-view totals.
  *
  * If Application Insights cannot supply page views, the script keeps the last
  * successful page-view snapshot when one exists. It does not publish zeros
@@ -28,6 +29,7 @@ import {
   periodTimespan,
   queriesForSchema,
   sanitizeQueryErrorBody,
+  sanitizeTopClicks,
   sanitizeTopPages,
   schemaForQueryApi,
   seriesFromRows,
@@ -152,7 +154,7 @@ async function fetchPeriod(queryFn, schema, id, now) {
   const queries = queriesForSchema(schema);
   const timespan = periodTimespan(spec.days);
   const period = emptyPeriod(spec.days, now);
-  const [seriesResult, totalsResult, pagesResult, loadResult] = await Promise.all([
+  const [seriesResult, totalsResult, pagesResult, loadResult, clicksResult] = await Promise.all([
     queryFn(queries.pageViewsQuery(spec.days, spec.bin), timespan),
     queryFn(queries.totalsQuery(spec.days), timespan),
     queryFn(queries.topPagesQuery(spec.days), timespan),
@@ -160,6 +162,7 @@ async function fetchPeriod(queryFn, schema, id, now) {
       console.warn(String(error instanceof Error ? error.message : error));
       return null;
     }),
+    queryFn(queries.customEventsQuery(spec.days), timespan),
   ]);
 
   const totals = tableRows(totalsResult)[0] ?? {};
@@ -170,6 +173,7 @@ async function fetchPeriod(queryFn, schema, id, now) {
   period.avgLoadMs = toNullableNumber(load.avgLoadMs);
   period.series = seriesFromRows(tableRows(seriesResult));
   period.topPages = sanitizeTopPages(tableRows(pagesResult));
+  period.topClicks = sanitizeTopClicks(tableRows(clicksResult));
   return period;
 }
 

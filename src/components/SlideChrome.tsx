@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { trackEvent } from "../lib/analytics";
+import { trackClick } from "../lib/analytics";
 import { safeHttpUrl } from "../lib/format";
 
 export interface SlideSource {
@@ -39,7 +39,12 @@ export function SlideChrome({
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => trackEvent("portfolio_cta_clicked", { label: source.label, target: href })}
+                  onClick={() =>
+                    trackClick("/clicks/trends/sources", "portfolio_cta_clicked", {
+                      label: source.label,
+                      target: href,
+                    })
+                  }
                 >
                   {source.label}
                 </a>

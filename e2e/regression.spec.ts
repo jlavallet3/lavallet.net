@@ -52,7 +52,7 @@ test.describe("lavallet.net regression", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Jack Lavallet" })).toBeVisible();
     await expandSection(page, "AI & developer trends");
-    await expect(page.getByText(/Last updated/i)).toBeVisible();
+    await expect(page.locator("#trends").getByText(/Last updated/i)).toBeVisible();
     expect(errors).toEqual([]);
   });
 
@@ -89,9 +89,15 @@ test.describe("lavallet.net regression", () => {
     await expect(page.getByRole("tab", { name: /Yearly/i })).toHaveCount(0);
     await expect(page.getByText("42", { exact: true })).toBeVisible();
 
+    await expect(page.getByRole("heading", { name: "Top pages" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Top clicks" })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Top clicks" }).getByText("/clicks/meal-planner/demo: 0")).toBeVisible();
+
     await page.getByRole("tab", { name: /Monthly/i }).click();
     await expect(page.getByRole("tab", { name: /Monthly/i })).toHaveAttribute("aria-selected", "true");
     await expect(page.getByText("80", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Top pages" })).toHaveCount(0);
+    await expect(page.getByRole("list", { name: "Top clicks" }).getByText("/clicks/sports-tracker/repo: 0")).toBeVisible();
     expect(errors).toEqual([]);
   });
 
@@ -149,6 +155,11 @@ test.describe("lavallet.net regression", () => {
     await expect(carousel).toBeVisible();
     await expect(page.getByText("Slide 1 of 6")).toBeVisible();
     await expect(page.getByRole("tablist", { name: "Chart slides" }).getByRole("tab")).toHaveCount(6);
+    await page.waitForTimeout(400);
+    await expect(page.getByText("Slide 1 of 6")).toBeVisible();
+    await page.getByRole("button", { name: "Pause auto-advance" }).click();
+    await expect(page.getByRole("button", { name: "Play auto-advance" })).toBeVisible();
+    await expect(page.getByText("Slide 1 of 6")).toBeVisible();
 
     await page.getByRole("button", { name: "Next chart" }).click();
     await expect(page.getByText("Slide 2 of 6")).toBeVisible();
@@ -157,10 +168,10 @@ test.describe("lavallet.net regression", () => {
     await page.getByRole("button", { name: "Previous chart" }).click();
     await expect(page.getByText("Slide 1 of 6")).toBeVisible();
 
-    const pause = page.getByRole("button", { name: "Pause auto-advance" });
-    await expect(pause).toHaveAttribute("aria-pressed", "true");
-    await pause.click();
-    await expect(page.getByRole("button", { name: "Play auto-advance" })).toHaveAttribute("aria-pressed", "false");
+    const play = page.getByRole("button", { name: "Play auto-advance" });
+    await expect(play).toHaveAttribute("aria-pressed", "false");
+    await play.click();
+    await expect(page.getByRole("button", { name: "Pause auto-advance" })).toHaveAttribute("aria-pressed", "true");
 
     expect(errors).toEqual([]);
   });

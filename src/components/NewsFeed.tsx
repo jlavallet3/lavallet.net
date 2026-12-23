@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { trackEvent } from "../lib/analytics";
+import { trackClick } from "../lib/analytics";
+import { newsFilterClickPath } from "../lib/clicks";
 import { formatRelative, safeHttpUrl } from "../lib/format";
 import { STORY_TAGS, type StoryTag, type TrendStory } from "../types/trends";
 
@@ -23,7 +24,10 @@ export function NewsFeed({ stories }: { stories: TrendStory[] }) {
               role="tab"
               aria-selected={selected}
               className={selected ? "filter-btn is-active" : "filter-btn"}
-              onClick={() => setFilter(tag)}
+              onClick={() => {
+                trackClick(newsFilterClickPath(tag), "news_filter_selected", { filter: tag });
+                setFilter(tag);
+              }}
             >
               {tag}
               <span className="ml-2 font-mono text-[11px] opacity-80">{count}</span>
@@ -58,7 +62,12 @@ export function NewsFeed({ stories }: { stories: TrendStory[] }) {
                             target="_blank"
                             rel="noreferrer"
                             className="text-ink hover:text-signal"
-                            onClick={() => trackEvent("portfolio_cta_clicked", { label: story.title, target: href })}
+                            onClick={() =>
+                              trackClick("/clicks/trends/news", "portfolio_cta_clicked", {
+                                label: story.title,
+                                target: href,
+                              })
+                            }
                           >
                             {story.title}
                           </a>
