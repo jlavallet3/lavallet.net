@@ -73,7 +73,7 @@ The job needs permission to push. This file sets `contents: write`. If `main` is
 
 ## Website Insights pipeline
 
-The public **Website Insights** section reads `public/data/insights.json`. That file is **not** committed with sample traffic. The section and its navbar link stay hidden until a real snapshot exists and at least one period meets its minimum page-view threshold.
+The public **Website Insights** section reads `public/data/insights.json`. The committed file is a placeholder with empty periods and no traffic numbers. The section and its navbar link stay hidden until a real snapshot exists and at least one period meets its minimum page-view threshold.
 
 [`src/data/insightsConfig.json`](src/data/insightsConfig.json) is the master control:
 
