@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
   id-token: write
 
 concurrency:
@@ -54,6 +55,7 @@ jobs:
         env:
           APPINSIGHTS_APP_ID: ${{ vars.APPINSIGHTS_APP_ID }}
           APPINSIGHTS_RESOURCE_NAME: ${{ vars.APPINSIGHTS_RESOURCE_NAME }}
+          LOG_ANALYTICS_WORKSPACE_ID: ${{ vars.LOG_ANALYTICS_WORKSPACE_ID }}
         run: |
           APP_ID="$APPINSIGHTS_APP_ID"
           RESOURCE_NAME="${APPINSIGHTS_RESOURCE_NAME:-appi-lavallet-portfolio}"
@@ -63,7 +65,7 @@ jobs:
               APP_ID=$(az resource show --ids "$RESOURCE_ID" --query "properties.AppId" -o tsv)
             fi
           fi
-          if [ -n "$APP_ID" ]; then
+          if [ -n "$APP_ID" ] && [ "$APP_ID" != "None" ]; then
             echo "APPINSIGHTS_APP_ID=$APP_ID" >> "$GITHUB_ENV"
             TOKEN=$(az account get-access-token --resource "https://api.applicationinsights.io" --query accessToken -o tsv)
             echo "::add-mask::$TOKEN"
@@ -72,12 +74,39 @@ jobs:
             echo "Could not resolve an Application Insights app id for $RESOURCE_NAME."
           fi
 
+          WORKSPACE_ID="${LOG_ANALYTICS_WORKSPACE_ID:-}"
+          if [ -z "$WORKSPACE_ID" ]; then
+            COMPONENT_ID=$(az resource list --name "$RESOURCE_NAME" --resource-type "microsoft.insights/components" --query "[0].id" -o tsv)
+            if [ -n "$COMPONENT_ID" ]; then
+              WORKSPACE_RESOURCE_ID=$(az resource show --ids "$COMPONENT_ID" --query "properties.WorkspaceResourceId" -o tsv || true)
+              if [ -z "$WORKSPACE_RESOURCE_ID" ] || [ "$WORKSPACE_RESOURCE_ID" = "None" ]; then
+                WORKSPACE_RESOURCE_ID=$(az resource show --ids "$COMPONENT_ID" --query "properties.workspaceResourceId" -o tsv || true)
+              fi
+              if [ -n "$WORKSPACE_RESOURCE_ID" ] && [ "$WORKSPACE_RESOURCE_ID" != "None" ]; then
+                WORKSPACE_ID=$(az monitor log-analytics workspace show --ids "$WORKSPACE_RESOURCE_ID" --query customerId -o tsv || true)
+              fi
+            fi
+          fi
+          if [ -n "$WORKSPACE_ID" ] && [ "$WORKSPACE_ID" != "None" ]; then
+            echo "LOG_ANALYTICS_WORKSPACE_ID=$WORKSPACE_ID" >> "$GITHUB_ENV"
+            LA_TOKEN=$(az account get-access-token --resource "https://api.loganalytics.azure.com" --query accessToken -o tsv || true)
+            if [ -n "$LA_TOKEN" ]; then
+              echo "::add-mask::$LA_TOKEN"
+              echo "LOG_ANALYTICS_TOKEN=$LA_TOKEN" >> "$GITHUB_ENV"
+            else
+              echo "Could not get a Log Analytics access token. Falling back to the Application Insights REST API."
+            fi
+          else
+            echo "Could not resolve a Log Analytics workspace id for $RESOURCE_NAME. Falling back to the Application Insights REST API."
+          fi
+
       - name: Fetch aggregated insights
         env:
           CLARITY_API_TOKEN: ${{ secrets.CLARITY_API_TOKEN }}
         run: node scripts/fetch-insights.mjs
 
       - name: Commit insights.json when it changes
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -86,7 +115,18 @@ jobs:
           fi
           if git diff --staged --quiet; then
             echo "No changes in public/data/insights.json"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: refresh public/data/insights.json"
             git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Deploy the snapshot
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Pushes made with GITHUB_TOKEN do not start other workflows. Dispatch
+          # the Static Web Apps deploy so the new snapshot reaches lavallet.net.
+          gh workflow run azure-static-web-apps.yml --ref main

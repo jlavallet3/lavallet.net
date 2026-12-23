@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: update-trends
@@ -29,13 +30,25 @@ jobs:
         run: node scripts/fetch-trends.mjs
 
       - name: Commit trends.json when it changes
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/trends.json
           if git diff --staged --quiet; then
             echo "No changes in public/data/trends.json"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: refresh public/data/trends.json"
             git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Deploy the snapshot
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Pushes made with GITHUB_TOKEN do not start other workflows. Dispatch
+          # the Static Web Apps deploy so the new snapshot reaches lavallet.net.
+          gh workflow run azure-static-web-apps.yml --ref main

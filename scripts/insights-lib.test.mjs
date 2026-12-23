@@ -1,10 +1,98 @@
 import { describe, expect, it } from "vitest";
 import {
   aggregateClarity,
+  assembleInsightsSnapshot,
   assertNoPii,
+  classicPageViewsQuery,
+  hasUsablePageViewSnapshot,
+  pageViewsQuery,
+  sanitizeQueryErrorBody,
   sanitizeTopPages,
   stripUrlToPath,
+  totalsQuery,
 } from "./insights-lib.mjs";
+
+const placeholder = {
+  schemaVersion: 1,
+  generatedAt: "1970-01-01T00:00:00.000Z",
+  placeholder: true,
+  sources: {
+    applicationInsights: { ok: false, resource: "appi-lavallet-portfolio" },
+    clarity: { ok: false },
+  },
+  periods: {},
+  clarityDaily: [],
+};
+
+const failedZeroSnapshot = {
+  schemaVersion: 1,
+  generatedAt: "2026-12-23T05:13:10.168Z",
+  sources: {
+    applicationInsights: { ok: false, resource: "appi-lavallet-portfolio" },
+    clarity: { ok: true },
+  },
+  periods: {
+    weekly: { start: "2026-12-17", end: "2026-12-23", pageViews: 0, sessions: 0, visitors: 0, avgLoadMs: null, series: [], topPages: [], engagement: null },
+    monthly: { start: "2026-11-24", end: "2026-12-23", pageViews: 0, sessions: 0, visitors: 0, avgLoadMs: null, series: [], topPages: [], engagement: null },
+    yearly: { start: "2025-12-24", end: "2026-12-23", pageViews: 0, sessions: 0, visitors: 0, avgLoadMs: null, series: [], topPages: [], engagement: null },
+  },
+  clarityDaily: [],
+};
+
+const goodSnapshot = {
+  schemaVersion: 1,
+  generatedAt: "2026-12-22T06:00:00.000Z",
+  sources: {
+    applicationInsights: { ok: true, resource: "appi-lavallet-portfolio" },
+    clarity: { ok: true },
+  },
+  periods: {
+    weekly: {
+      start: "2026-12-16",
+      end: "2026-12-22",
+      pageViews: 42,
+      sessions: 18,
+      visitors: 15,
+      avgLoadMs: 800,
+      series: [{ date: "2026-12-22", label: "Dec 22", pageViews: 12, sessions: 4 }],
+      topPages: [{ path: "/", views: 42 }],
+      engagement: null,
+    },
+    monthly: {
+      start: "2026-11-23",
+      end: "2026-12-22",
+      pageViews: 80,
+      sessions: 30,
+      visitors: 24,
+      avgLoadMs: 790,
+      series: [],
+      topPages: [{ path: "/", views: 80 }],
+      engagement: null,
+    },
+    yearly: {
+      start: "2025-12-23",
+      end: "2026-12-22",
+      pageViews: 120,
+      sessions: 50,
+      visitors: 40,
+      avgLoadMs: 810,
+      series: [],
+      topPages: [{ path: "/", views: 120 }],
+      engagement: null,
+    },
+  },
+  clarityDaily: [
+    {
+      date: "2026-12-22",
+      sessions: 8,
+      pageViews: 12,
+      avgScrollDepth: 70,
+      avgEngagementSeconds: 30,
+      rageClickRate: 0,
+      deadClickRate: 0,
+    },
+  ],
+};
 
 describe("insights privacy filters", () => {
   it("strips query strings and fragments from page URLs", () => {
@@ -39,5 +127,86 @@ describe("insights privacy filters", () => {
     expect(() => assertNoPii({ client_IP: "1.2.3.4" })).toThrow(/PII-like key/);
     expect(() => assertNoPii({ path: "/search?q=jack" })).toThrow(/PII-like value/);
     expect(() => assertNoPii({ pageViews: 12, path: "/" })).not.toThrow();
+  });
+});
+
+describe("workspace Application Insights queries", () => {
+  it("uses Log Analytics table and column names for the workspace-based resource", () => {
+    expect(pageViewsQuery(7, "1d")).toContain("AppPageViews");
+    expect(pageViewsQuery(7, "1d")).toContain("TimeGenerated");
+    expect(pageViewsQuery(7, "1d")).toContain("SessionId");
+    expect(pageViewsQuery(7, "1d")).toContain("UserId");
+    expect(pageViewsQuery(7, "1d")).not.toContain("session_Id");
+    expect(totalsQuery(30)).toContain("AppPageViews");
+    expect(classicPageViewsQuery(7, "1d")).toContain("pageViews");
+    expect(classicPageViewsQuery(7, "1d")).toContain("session_Id");
+  });
+
+  it("redacts tokens from query error bodies", () => {
+    expect(sanitizeQueryErrorBody('{"error":"nope"}')).toBe('{"error":"nope"}');
+    expect(sanitizeQueryErrorBody("Authorization: Bearer abc.def.ghi")).toContain("[redacted]");
+    expect(sanitizeQueryErrorBody("")).toBe("(empty response body)");
+  });
+});
+
+describe("snapshot fallback when Application Insights fails", () => {
+  const now = new Date("2026-12-23T06:00:00.000Z");
+  const clarity = {
+    sessions: 12,
+    pageViews: 0,
+    avgScrollDepth: 81.31,
+    avgEngagementSeconds: null,
+    rageClickRate: 0,
+    deadClickRate: 0,
+    topPages: [{ path: "/", views: 0 }],
+  };
+
+  it("does not treat a placeholder or a failed zeroed snapshot as last-good page views", () => {
+    expect(hasUsablePageViewSnapshot(placeholder)).toBe(false);
+    expect(hasUsablePageViewSnapshot(failedZeroSnapshot)).toBe(false);
+    expect(hasUsablePageViewSnapshot(goodSnapshot)).toBe(true);
+  });
+
+  it("leaves the file unchanged when Clarity succeeds but there is no last-good page-view snapshot", () => {
+    const fromPlaceholder = assembleInsightsSnapshot({
+      previous: placeholder,
+      now,
+      appInsightsOk: false,
+      clarityOk: true,
+      periods: {},
+      clarity,
+    });
+    expect(fromPlaceholder.write).toBe(false);
+
+    const fromZeroed = assembleInsightsSnapshot({
+      previous: failedZeroSnapshot,
+      now,
+      appInsightsOk: false,
+      clarityOk: true,
+      periods: {},
+      clarity,
+    });
+    expect(fromZeroed.write).toBe(false);
+  });
+
+  it("keeps last-good page views and still records new Clarity data", () => {
+    const assembled = assembleInsightsSnapshot({
+      previous: goodSnapshot,
+      now,
+      appInsightsOk: false,
+      clarityOk: true,
+      periods: {},
+      clarity,
+    });
+    expect(assembled.write).toBe(true);
+    expect(assembled.file.periods.weekly.pageViews).toBe(42);
+    expect(assembled.file.periods.monthly.pageViews).toBe(80);
+    expect(assembled.file.sources.applicationInsights.ok).toBe(false);
+    expect(assembled.file.sources.clarity.ok).toBe(true);
+    expect(assembled.file.clarityDaily.some((entry) => entry.date === "2026-12-23" && entry.sessions === 12)).toBe(true);
+    expect(assembled.file.periods.weekly.start).toBe("2026-12-17");
+    expect(assembled.file.periods.weekly.end).toBe("2026-12-23");
+    expect(assembled.file.periods.weekly.engagement?.daysCovered).toBe(2);
+    expect(assembled.file.periods.weekly.engagement?.avgScrollDepth).toBeCloseTo((70 + 81.31) / 2);
   });
 });

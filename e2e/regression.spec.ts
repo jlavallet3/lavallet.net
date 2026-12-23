@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { fixtureInsights } from "../src/test/insightsFixture";
+import { fixtureInsights, placeholderInsights } from "../src/test/insightsFixture";
 
 const SECTION_HEADINGS = [
   { id: "trends", title: "AI & developer trends" },
@@ -58,6 +58,13 @@ test.describe("lavallet.net regression", () => {
 
   test("omits Website Insights until a real snapshot clears the traffic thresholds", async ({ page }) => {
     const errors = collectPageErrors(page);
+    await page.route("**/data/insights.json", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(placeholderInsights),
+      });
+    });
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Website Insights" })).toHaveCount(0);
     await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" })).toHaveCount(0);

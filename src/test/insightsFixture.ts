@@ -62,6 +62,21 @@ export const fixtureInsights: InsightsFile = {
   },
 };
 
+export const placeholderInsights: InsightsFile = {
+  schemaVersion: 1,
+  generatedAt: "1970-01-01T00:00:00.000Z",
+  pipeline: {
+    id: "scheduled-static-json",
+    cadence: "24h",
+    script: "scripts/fetch-insights.mjs",
+  },
+  sources: {
+    applicationInsights: { ok: false, resource: "appi-lavallet-portfolio" },
+    clarity: { ok: false },
+  },
+  periods: {},
+};
+
 export const lowTrafficInsights: InsightsFile = {
   ...fixtureInsights,
   periods: {

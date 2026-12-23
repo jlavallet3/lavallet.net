@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T05:13:10.168Z",
+  "generatedAt": "1970-01-01T00:00:00.000Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "24h",
@@ -12,86 +12,11 @@
       "resource": "appi-lavallet-portfolio"
     },
     "clarity": {
-      "ok": true
+      "ok": false
     }
   },
-  "periods": {
-    "weekly": {
-      "start": "2026-12-17",
-      "end": "2026-12-23",
-      "pageViews": 0,
-      "sessions": 0,
-      "visitors": 0,
-      "avgLoadMs": null,
-      "series": [],
-      "topPages": [
-        {
-          "path": "/",
-          "views": 0
-        }
-      ],
-      "engagement": {
-        "avgScrollDepth": 81.31,
-        "avgEngagementSeconds": null,
-        "rageClickRate": 0,
-        "deadClickRate": 0,
-        "daysCovered": 1
-      }
-    },
-    "monthly": {
-      "start": "2026-11-24",
-      "end": "2026-12-23",
-      "pageViews": 0,
-      "sessions": 0,
-      "visitors": 0,
-      "avgLoadMs": null,
-      "series": [],
-      "topPages": [
-        {
-          "path": "/",
-          "views": 0
-        }
-      ],
-      "engagement": {
-        "avgScrollDepth": 81.31,
-        "avgEngagementSeconds": null,
-        "rageClickRate": 0,
-        "deadClickRate": 0,
-        "daysCovered": 1
-      }
-    },
-    "yearly": {
-      "start": "2025-12-24",
-      "end": "2026-12-23",
-      "pageViews": 0,
-      "sessions": 0,
-      "visitors": 0,
-      "avgLoadMs": null,
-      "series": [],
-      "topPages": [
-        {
-          "path": "/",
-          "views": 0
-        }
-      ],
-      "engagement": {
-        "avgScrollDepth": 81.31,
-        "avgEngagementSeconds": null,
-        "rageClickRate": 0,
-        "deadClickRate": 0,
-        "daysCovered": 1
-      }
-    }
-  },
-  "clarityDaily": [
-    {
-      "date": "2026-12-23",
-      "sessions": 12,
-      "pageViews": 0,
-      "avgScrollDepth": 81.31,
-      "avgEngagementSeconds": null,
-      "rageClickRate": 0,
-      "deadClickRate": 0
-    }
-  ]
+  "periods": {},
+  "clarityDaily": [],
+  "placeholder": true,
+  "note": "Placeholder only. Not live site metrics. The Website Insights section stays hidden until a real snapshot clears the traffic thresholds."
 }
