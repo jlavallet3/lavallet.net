@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "generatedAt": "2026-12-23T06:03:27.247Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "24h",
@@ -8,15 +8,177 @@
   },
   "sources": {
     "applicationInsights": {
-      "ok": false,
+      "ok": true,
       "resource": "appi-lavallet-portfolio"
     },
     "clarity": {
-      "ok": false
+      "ok": true
     }
   },
-  "periods": {},
-  "clarityDaily": [],
-  "placeholder": true,
-  "note": "Placeholder only. Not live site metrics. The Website Insights section stays hidden until a real snapshot clears the traffic thresholds."
+  "periods": {
+    "weekly": {
+      "start": "2026-12-17",
+      "end": "2026-12-23",
+      "pageViews": 191,
+      "sessions": 70,
+      "visitors": 53,
+      "avgLoadMs": 1026.432098765432,
+      "series": [
+        {
+          "date": "2026-12-18",
+          "label": "Dec 18",
+          "pageViews": 10,
+          "sessions": 1
+        },
+        {
+          "date": "2026-12-19",
+          "label": "Dec 19",
+          "pageViews": 41,
+          "sessions": 17
+        },
+        {
+          "date": "2026-12-20",
+          "label": "Dec 20",
+          "pageViews": 71,
+          "sessions": 24
+        },
+        {
+          "date": "2026-12-21",
+          "label": "Dec 21",
+          "pageViews": 22,
+          "sessions": 10
+        },
+        {
+          "date": "2026-12-22",
+          "label": "Dec 22",
+          "pageViews": 33,
+          "sessions": 12
+        },
+        {
+          "date": "2026-12-23",
+          "label": "Dec 23",
+          "pageViews": 14,
+          "sessions": 7
+        }
+      ],
+      "topPages": [
+        {
+          "path": "/",
+          "views": 191
+        }
+      ],
+      "engagement": {
+        "avgScrollDepth": 81.31,
+        "avgEngagementSeconds": null,
+        "rageClickRate": 0,
+        "deadClickRate": 0,
+        "daysCovered": 1
+      }
+    },
+    "monthly": {
+      "start": "2026-11-24",
+      "end": "2026-12-23",
+      "pageViews": 191,
+      "sessions": 70,
+      "visitors": 53,
+      "avgLoadMs": 1026.432098765432,
+      "series": [
+        {
+          "date": "2026-12-18",
+          "label": "Dec 18",
+          "pageViews": 10,
+          "sessions": 1
+        },
+        {
+          "date": "2026-12-19",
+          "label": "Dec 19",
+          "pageViews": 41,
+          "sessions": 17
+        },
+        {
+          "date": "2026-12-20",
+          "label": "Dec 20",
+          "pageViews": 71,
+          "sessions": 24
+        },
+        {
+          "date": "2026-12-21",
+          "label": "Dec 21",
+          "pageViews": 22,
+          "sessions": 10
+        },
+        {
+          "date": "2026-12-22",
+          "label": "Dec 22",
+          "pageViews": 33,
+          "sessions": 12
+        },
+        {
+          "date": "2026-12-23",
+          "label": "Dec 23",
+          "pageViews": 14,
+          "sessions": 7
+        }
+      ],
+      "topPages": [
+        {
+          "path": "/",
+          "views": 191
+        }
+      ],
+      "engagement": {
+        "avgScrollDepth": 81.31,
+        "avgEngagementSeconds": null,
+        "rageClickRate": 0,
+        "deadClickRate": 0,
+        "daysCovered": 1
+      }
+    },
+    "yearly": {
+      "start": "2025-12-24",
+      "end": "2026-12-23",
+      "pageViews": 191,
+      "sessions": 70,
+      "visitors": 53,
+      "avgLoadMs": 1026.432098765432,
+      "series": [
+        {
+          "date": "2026-12-14",
+          "label": "Dec 14",
+          "pageViews": 122,
+          "sessions": 42
+        },
+        {
+          "date": "2026-12-21",
+          "label": "Dec 21",
+          "pageViews": 69,
+          "sessions": 28
+        }
+      ],
+      "topPages": [
+        {
+          "path": "/",
+          "views": 191
+        }
+      ],
+      "engagement": {
+        "avgScrollDepth": 81.31,
+        "avgEngagementSeconds": null,
+        "rageClickRate": 0,
+        "deadClickRate": 0,
+        "daysCovered": 1
+      }
+    }
+  },
+  "clarityDaily": [
+    {
+      "date": "2026-12-23",
+      "sessions": 12,
+      "pageViews": 0,
+      "avgScrollDepth": 81.31,
+      "avgEngagementSeconds": null,
+      "rageClickRate": 0,
+      "deadClickRate": 0
+    }
+  ]
 }
