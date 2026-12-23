@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T14:24:14.117Z",
+  "generatedAt": "2026-12-23T18:02:08.869Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "24h",
@@ -19,10 +19,10 @@
     "weekly": {
       "start": "2026-12-17",
       "end": "2026-12-23",
-      "pageViews": 196,
-      "sessions": 73,
-      "visitors": 55,
-      "avgLoadMs": 1044.710843373494,
+      "pageViews": 204,
+      "sessions": 76,
+      "visitors": 56,
+      "avgLoadMs": 1046.8837209302326,
       "series": [
         {
           "date": "2026-12-18",
@@ -57,24 +57,85 @@
         {
           "date": "2026-12-23",
           "label": "Dec 23",
-          "pageViews": 19,
-          "sessions": 10
+          "pageViews": 27,
+          "sessions": 13
         }
       ],
       "topPages": [
         {
           "path": "/",
-          "views": 196
+          "views": 204
         }
       ],
-      "engagement": {
-        "avgScrollDepth": 81.31,
-        "avgEngagementSeconds": null,
-        "rageClickRate": 0,
-        "deadClickRate": 0,
-        "daysCovered": 1
-      },
       "topClicks": [
+        {
+          "path": "/clicks/linkedin",
+          "clicks": 9
+        },
+        {
+          "path": "/clicks/github",
+          "clicks": 6
+        },
+        {
+          "path": "/clicks/meal-planner/architecture",
+          "clicks": 5
+        },
+        {
+          "path": "/clicks/trends/mode/mcp",
+          "clicks": 4
+        },
+        {
+          "path": "/clicks/sections/insights/open",
+          "clicks": 2
+        },
+        {
+          "path": "/clicks/trends/mode/scheduled",
+          "clicks": 2
+        },
+        {
+          "path": "/clicks/trends/mcp/run",
+          "clicks": 2
+        },
+        {
+          "path": "/clicks/sections/trends/open",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/sections/trends/close",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/sections/work/open",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/sections/about/open",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/email",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/certifications/ai-103",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/trends/carousel/urgency-gap",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/trends/carousel/stack-adoption",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/warranty-vault/architecture",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/projects/architecture/close",
+          "clicks": 1
+        },
         {
           "path": "/clicks/skip-to-content",
           "clicks": 0
@@ -92,18 +153,6 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/sections/trends/open",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/sections/trends/close",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/sections/work/open",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/sections/work/close",
           "clicks": 0
         },
@@ -116,15 +165,7 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/sections/about/open",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/sections/about/close",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/sections/insights/open",
           "clicks": 0
         },
         {
@@ -132,23 +173,7 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/github",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/linkedin",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/email",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/certifications/ai-901",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/certifications/ai-103",
           "clicks": 0
         },
         {
@@ -172,19 +197,7 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/trends/mode/scheduled",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/trends/mode/mcp",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/trends/carousel/fortune-adoption",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/trends/carousel/urgency-gap",
           "clicks": 0
         },
         {
@@ -200,19 +213,11 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/trends/carousel/stack-adoption",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/trends/carousel/play",
           "clicks": 0
         },
         {
           "path": "/clicks/trends/carousel/pause",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/trends/mcp/run",
           "clicks": 0
         },
         {
@@ -304,19 +309,11 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/meal-planner/architecture",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/meal-planner/demo",
           "clicks": 0
         },
         {
           "path": "/clicks/meal-planner/repo",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/warranty-vault/architecture",
           "clicks": 0
         },
         {
@@ -350,20 +347,23 @@
         {
           "path": "/clicks/sports-tracker/repo",
           "clicks": 0
-        },
-        {
-          "path": "/clicks/projects/architecture/close",
-          "clicks": 0
         }
-      ]
+      ],
+      "engagement": {
+        "avgScrollDepth": 81.31,
+        "avgEngagementSeconds": null,
+        "rageClickRate": 0,
+        "deadClickRate": 0,
+        "daysCovered": 1
+      }
     },
     "monthly": {
       "start": "2026-11-24",
       "end": "2026-12-23",
-      "pageViews": 196,
-      "sessions": 73,
-      "visitors": 55,
-      "avgLoadMs": 1044.710843373494,
+      "pageViews": 204,
+      "sessions": 76,
+      "visitors": 56,
+      "avgLoadMs": 1046.8837209302326,
       "series": [
         {
           "date": "2026-12-18",
@@ -398,24 +398,85 @@
         {
           "date": "2026-12-23",
           "label": "Dec 23",
-          "pageViews": 19,
-          "sessions": 10
+          "pageViews": 27,
+          "sessions": 13
         }
       ],
       "topPages": [
         {
           "path": "/",
-          "views": 196
+          "views": 204
         }
       ],
-      "engagement": {
-        "avgScrollDepth": 81.31,
-        "avgEngagementSeconds": null,
-        "rageClickRate": 0,
-        "deadClickRate": 0,
-        "daysCovered": 1
-      },
       "topClicks": [
+        {
+          "path": "/clicks/linkedin",
+          "clicks": 9
+        },
+        {
+          "path": "/clicks/github",
+          "clicks": 6
+        },
+        {
+          "path": "/clicks/meal-planner/architecture",
+          "clicks": 5
+        },
+        {
+          "path": "/clicks/trends/mode/mcp",
+          "clicks": 4
+        },
+        {
+          "path": "/clicks/sections/insights/open",
+          "clicks": 2
+        },
+        {
+          "path": "/clicks/trends/mode/scheduled",
+          "clicks": 2
+        },
+        {
+          "path": "/clicks/trends/mcp/run",
+          "clicks": 2
+        },
+        {
+          "path": "/clicks/sections/trends/open",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/sections/trends/close",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/sections/work/open",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/sections/about/open",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/email",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/certifications/ai-103",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/trends/carousel/urgency-gap",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/trends/carousel/stack-adoption",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/warranty-vault/architecture",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/projects/architecture/close",
+          "clicks": 1
+        },
         {
           "path": "/clicks/skip-to-content",
           "clicks": 0
@@ -433,18 +494,6 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/sections/trends/open",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/sections/trends/close",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/sections/work/open",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/sections/work/close",
           "clicks": 0
         },
@@ -457,15 +506,7 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/sections/about/open",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/sections/about/close",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/sections/insights/open",
           "clicks": 0
         },
         {
@@ -473,23 +514,7 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/github",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/linkedin",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/email",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/certifications/ai-901",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/certifications/ai-103",
           "clicks": 0
         },
         {
@@ -513,19 +538,7 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/trends/mode/scheduled",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/trends/mode/mcp",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/trends/carousel/fortune-adoption",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/trends/carousel/urgency-gap",
           "clicks": 0
         },
         {
@@ -541,19 +554,11 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/trends/carousel/stack-adoption",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/trends/carousel/play",
           "clicks": 0
         },
         {
           "path": "/clicks/trends/carousel/pause",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/trends/mcp/run",
           "clicks": 0
         },
         {
@@ -645,19 +650,11 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/meal-planner/architecture",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/meal-planner/demo",
           "clicks": 0
         },
         {
           "path": "/clicks/meal-planner/repo",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/warranty-vault/architecture",
           "clicks": 0
         },
         {
@@ -691,20 +688,23 @@
         {
           "path": "/clicks/sports-tracker/repo",
           "clicks": 0
-        },
-        {
-          "path": "/clicks/projects/architecture/close",
-          "clicks": 0
         }
-      ]
+      ],
+      "engagement": {
+        "avgScrollDepth": 81.31,
+        "avgEngagementSeconds": null,
+        "rageClickRate": 0,
+        "deadClickRate": 0,
+        "daysCovered": 1
+      }
     },
     "yearly": {
       "start": "2025-12-24",
       "end": "2026-12-23",
-      "pageViews": 196,
-      "sessions": 73,
-      "visitors": 55,
-      "avgLoadMs": 1044.710843373494,
+      "pageViews": 204,
+      "sessions": 76,
+      "visitors": 56,
+      "avgLoadMs": 1046.8837209302326,
       "series": [
         {
           "date": "2026-12-14",
@@ -715,24 +715,85 @@
         {
           "date": "2026-12-21",
           "label": "Dec 21",
-          "pageViews": 74,
-          "sessions": 31
+          "pageViews": 82,
+          "sessions": 34
         }
       ],
       "topPages": [
         {
           "path": "/",
-          "views": 196
+          "views": 204
         }
       ],
-      "engagement": {
-        "avgScrollDepth": 81.31,
-        "avgEngagementSeconds": null,
-        "rageClickRate": 0,
-        "deadClickRate": 0,
-        "daysCovered": 1
-      },
       "topClicks": [
+        {
+          "path": "/clicks/linkedin",
+          "clicks": 9
+        },
+        {
+          "path": "/clicks/github",
+          "clicks": 6
+        },
+        {
+          "path": "/clicks/meal-planner/architecture",
+          "clicks": 5
+        },
+        {
+          "path": "/clicks/trends/mode/mcp",
+          "clicks": 4
+        },
+        {
+          "path": "/clicks/sections/insights/open",
+          "clicks": 2
+        },
+        {
+          "path": "/clicks/trends/mode/scheduled",
+          "clicks": 2
+        },
+        {
+          "path": "/clicks/trends/mcp/run",
+          "clicks": 2
+        },
+        {
+          "path": "/clicks/sections/trends/open",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/sections/trends/close",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/sections/work/open",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/sections/about/open",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/email",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/certifications/ai-103",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/trends/carousel/urgency-gap",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/trends/carousel/stack-adoption",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/warranty-vault/architecture",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/projects/architecture/close",
+          "clicks": 1
+        },
         {
           "path": "/clicks/skip-to-content",
           "clicks": 0
@@ -750,18 +811,6 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/sections/trends/open",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/sections/trends/close",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/sections/work/open",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/sections/work/close",
           "clicks": 0
         },
@@ -774,15 +823,7 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/sections/about/open",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/sections/about/close",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/sections/insights/open",
           "clicks": 0
         },
         {
@@ -790,23 +831,7 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/github",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/linkedin",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/email",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/certifications/ai-901",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/certifications/ai-103",
           "clicks": 0
         },
         {
@@ -830,19 +855,7 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/trends/mode/scheduled",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/trends/mode/mcp",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/trends/carousel/fortune-adoption",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/trends/carousel/urgency-gap",
           "clicks": 0
         },
         {
@@ -858,19 +871,11 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/trends/carousel/stack-adoption",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/trends/carousel/play",
           "clicks": 0
         },
         {
           "path": "/clicks/trends/carousel/pause",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/trends/mcp/run",
           "clicks": 0
         },
         {
@@ -962,19 +967,11 @@
           "clicks": 0
         },
         {
-          "path": "/clicks/meal-planner/architecture",
-          "clicks": 0
-        },
-        {
           "path": "/clicks/meal-planner/demo",
           "clicks": 0
         },
         {
           "path": "/clicks/meal-planner/repo",
-          "clicks": 0
-        },
-        {
-          "path": "/clicks/warranty-vault/architecture",
           "clicks": 0
         },
         {
@@ -1008,12 +1005,15 @@
         {
           "path": "/clicks/sports-tracker/repo",
           "clicks": 0
-        },
-        {
-          "path": "/clicks/projects/architecture/close",
-          "clicks": 0
         }
-      ]
+      ],
+      "engagement": {
+        "avgScrollDepth": 81.31,
+        "avgEngagementSeconds": null,
+        "rageClickRate": 0,
+        "deadClickRate": 0,
+        "daysCovered": 1
+      }
     }
   },
   "clarityDaily": [
