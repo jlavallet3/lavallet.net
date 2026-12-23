@@ -130,8 +130,8 @@ pageViews
 | extend noHash = tostring(split(noQuery, "#")[0])
 | extend parsed = parse_url(noHash)
 | extend path = iff(isempty(tostring(parsed.Path)), "/", tostring(parsed.Path))
-| summarize views=count() by path
-| top 8 by views desc
+| summarize pageCount=count() by path
+| top 8 by pageCount desc
 `.trim();
 }
 
@@ -170,8 +170,8 @@ AppPageViews
 | extend noHash = tostring(split(noQuery, "#")[0])
 | extend parsed = parse_url(noHash)
 | extend path = iff(isempty(tostring(parsed.Path)), "/", tostring(parsed.Path))
-| summarize views=count() by path
-| top 8 by views desc
+| summarize pageCount=count() by path
+| top 8 by pageCount desc
 `.trim();
 }
 
@@ -181,6 +181,16 @@ AppBrowserTimings
 | where TimeGenerated >= ago(${days}d)
 | summarize avgLoadMs=avg(TotalDurationMs)
 `.trim();
+}
+
+/**
+ * Application Insights REST API keeps the classic table and column names, even
+ * for workspace-based resources. Direct Log Analytics queries use App* tables.
+ */
+export function schemaForQueryApi(api) {
+  if (api === "applicationInsights") return "classic";
+  if (api === "logAnalytics") return "workspace";
+  throw new Error(`Unknown insights query API: ${api}`);
 }
 
 export function queriesForSchema(schema) {
@@ -193,6 +203,26 @@ export function queriesForSchema(schema) {
     };
   }
   return { pageViewsQuery, totalsQuery, topPagesQuery, loadTimeQuery };
+}
+
+export function periodTimespan(days) {
+  return `P${days}D`;
+}
+
+export function generatedInsightQueries() {
+  const generated = [];
+  for (const schema of ["classic", "workspace"]) {
+    const queries = queriesForSchema(schema);
+    for (const [period, spec] of Object.entries(PERIODS)) {
+      generated.push(
+        { schema, period, kind: "pageViews", query: queries.pageViewsQuery(spec.days, spec.bin) },
+        { schema, period, kind: "totals", query: queries.totalsQuery(spec.days) },
+        { schema, period, kind: "topPages", query: queries.topPagesQuery(spec.days) },
+        { schema, period, kind: "loadTime", query: queries.loadTimeQuery(spec.days) },
+      );
+    }
+  }
+  return generated;
 }
 
 export function sanitizeQueryErrorBody(body) {
@@ -209,7 +239,7 @@ export function sanitizeTopPages(rows) {
   for (const row of rows) {
     const path = stripUrlToPath(String(row.path ?? row.url ?? "/"));
     if (looksLikePii(path)) continue;
-    counts.set(path, (counts.get(path) ?? 0) + toNumber(row.views ?? row.pageViews ?? row.count));
+    counts.set(path, (counts.get(path) ?? 0) + toNumber(row.pageCount ?? row.views ?? row.pageViews ?? row.count));
   }
   return [...counts.entries()]
     .map(([path, views]) => ({ path, views }))

@@ -22,6 +22,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history so a snapshot commit can rebase if main moved during the job.
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -90,9 +93,14 @@ jobs:
           if [ -n "$WORKSPACE_ID" ] && [ "$WORKSPACE_ID" != "None" ]; then
             echo "LOG_ANALYTICS_WORKSPACE_ID=$WORKSPACE_ID" >> "$GITHUB_ENV"
             LA_TOKEN=$(az account get-access-token --resource "https://api.loganalytics.azure.com" --query accessToken -o tsv || true)
-            if [ -n "$LA_TOKEN" ]; then
+            if [ -z "$LA_TOKEN" ] || [ "$LA_TOKEN" = "None" ]; then
+              echo "Could not get a Log Analytics access token for https://api.loganalytics.azure.com. Retrying with https://api.loganalytics.io."
+              LA_TOKEN=$(az account get-access-token --resource "https://api.loganalytics.io" --query accessToken -o tsv || true)
+            fi
+            if [ -n "$LA_TOKEN" ] && [ "$LA_TOKEN" != "None" ]; then
               echo "::add-mask::$LA_TOKEN"
               echo "LOG_ANALYTICS_TOKEN=$LA_TOKEN" >> "$GITHUB_ENV"
+              echo "Log Analytics access token acquired."
             else
               echo "Could not get a Log Analytics access token. Falling back to the Application Insights REST API."
             fi
@@ -107,6 +115,7 @@ jobs:
 
       - name: Commit insights.json when it changes
         id: commit
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -118,7 +127,9 @@ jobs:
             echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: refresh public/data/insights.json"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
             echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
 

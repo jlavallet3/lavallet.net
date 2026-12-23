@@ -88,7 +88,7 @@ If every period is below threshold, or `enabled` is `false`, the section and the
 
 `scripts/fetch-insights.mjs` queries:
 
-- Azure Application Insights (`appi-lavallet-portfolio`) for page views, sessions, visitors, average load time, and top paths. That resource is workspace-based, so the job first queries the backing Log Analytics workspace (`managed-appi-lavallet-portfolio-ws`) with the workspace schema (`AppPageViews`, `AppBrowserTimings`, `TimeGenerated`, `SessionId`, `UserId`, `Url`). If that path is unavailable, it falls back to the Application Insights REST API.
+- Azure Application Insights (`appi-lavallet-portfolio`) for page views, sessions, visitors, average load time, and top paths. That resource is workspace-based, so the job first queries the backing Log Analytics workspace (`managed-appi-lavallet-portfolio-ws`) with the workspace schema (`AppPageViews`, `AppBrowserTimings`, `TimeGenerated`, `SessionId`, `UserId`, `Url`). If that path is unavailable, it falls back to the Application Insights REST API with the classic schema (`pageViews`, `browserTimings`, `timestamp`, `session_Id`, `user_Id`, `url`, `totalDuration`). The Log Analytics token is requested for `https://api.loganalytics.azure.com`, and if that audience is missing in the tenant the job retries `https://api.loganalytics.io`.
 - Microsoft Clarity Data Export API, for aggregated engagement (scroll depth, engagement time, rage-click rate, dead-click rate)
 
 When a query fails, the workflow log includes the HTTP status and the response body with tokens redacted.
@@ -97,7 +97,7 @@ The script strips query strings and fragments from URLs, keeps path counts only,
 
 [`.github/workflows/update-insights.yml`](.github/workflows/update-insights.yml) runs daily at 06:00 UTC (`0 6 * * *`) and on `workflow_dispatch`. Change that cron to refresh more or less often. Clarity allows 10 Data Export API requests per project per day; this job uses two. If credentials are missing or both sources fail, the workflow leaves any existing snapshot unchanged and does not invent numbers. If Application Insights fails after a previous successful page-view snapshot, the job keeps those page-view numbers and still writes newer Clarity data. It does not publish a Clarity-only file with zeroed page views.
 
-Pushes from this workflow use `GITHUB_TOKEN`, which does not start the Static Web Apps workflow. After a snapshot commit, the job dispatches **Azure Static Web Apps** on `main` so `https://lavallet.net/data/insights.json` updates.
+Pushes from this workflow use `GITHUB_TOKEN`, which does not start the Static Web Apps workflow. After a snapshot commit, the job rebases onto the latest `main` if needed, pushes, and dispatches **Azure Static Web Apps** on `main` so `https://lavallet.net/data/insights.json` updates. Snapshot commits run only when the workflow is started from `main`.
 
 The job needs permission to push (`contents: write`), to dispatch the deploy workflow (`actions: write`), and, for Azure OIDC, `id-token: write`.
 
