@@ -7,11 +7,11 @@ const NODES = [
   },
   {
     title: "Azure Static Web Apps Free",
-    body: "The React build in dist/ is the public site, including public/data/trends.json. staticwebapp.config.json keeps the data file from being swallowed by the SPA fallback.",
+    body: "The React build in dist/ is the public site, including public/data/trends.json and, when a live snapshot exists, public/data/insights.json. staticwebapp.config.json keeps those data files from being swallowed by the SPA fallback.",
   },
   {
     title: "GitHub Actions",
-    body: "Push to main typechecks, builds, and deploys. A second workflow runs every 12 hours, fetches public trend data with no API keys, and commits the JSON if it changed.",
+    body: "Push to main typechecks, builds, and deploys. A second workflow runs every 12 hours, fetches public trend data with no API keys, and commits the JSON if it changed. A daily workflow can refresh aggregated Website Insights from Application Insights and Clarity when those credentials are configured.",
   },
   {
     title: "Azure Container Apps",

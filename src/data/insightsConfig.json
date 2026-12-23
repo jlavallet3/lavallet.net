@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "thresholds": {
+    "weekly": 10,
+    "monthly": 25,
+    "yearly": 50
+  }
+}

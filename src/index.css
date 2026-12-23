@@ -115,12 +115,14 @@ section.border-t.is-collapsed {
 /* Restore the divider under an expanded section even if the next one is collapsed. */
 #trends:not(.is-collapsed) + #work.is-collapsed,
 #work:not(.is-collapsed) + #platform.is-collapsed,
-#platform:not(.is-collapsed) + #about.is-collapsed {
+#platform:not(.is-collapsed) + #about.is-collapsed,
+#about:not(.is-collapsed) + #insights.is-collapsed {
   border-top-color: var(--line);
 }
 
-/* Footer sits outside <main>, so hide its rule while About is collapsed. */
-main:has(#about.is-collapsed) + footer.border-t {
+/* Footer sits outside <main>, so hide its rule while the last section is collapsed. */
+main:has(#insights.is-collapsed) + footer.border-t,
+main:not(:has(#insights)):has(#about.is-collapsed) + footer.border-t {
   border-top-color: transparent;
 }
 

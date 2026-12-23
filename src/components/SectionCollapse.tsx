@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 
-export const COLLAPSIBLE_SECTION_IDS = ["trends", "work", "platform", "about"] as const;
+export const COLLAPSIBLE_SECTION_IDS = ["trends", "work", "platform", "about", "insights"] as const;
 
 export type CollapsibleSectionId = (typeof COLLAPSIBLE_SECTION_IDS)[number];
 
@@ -30,6 +30,7 @@ function allCollapsed(): ExpandedMap {
     work: false,
     platform: false,
     about: false,
+    insights: false,
   };
 }
 

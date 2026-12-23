@@ -2,7 +2,7 @@
 
 Portfolio hub for Jack Lavallet — Microsoft certified AI developer and .NET / Azure cloud architect.
 
-The site is a static React app (Vite, TypeScript, Tailwind). It is meant to deploy on **Azure Static Web Apps (Free)** from GitHub Actions. Charts and the news list read `public/data/trends.json`, which a scheduled workflow refreshes from free public endpoints. No paid API keys.
+The site is a static React app (Vite, TypeScript, Tailwind). It is meant to deploy on **Azure Static Web Apps (Free)** from GitHub Actions. Charts and the news list read `public/data/trends.json`, which a scheduled workflow refreshes from free public endpoints. A second scheduled workflow can refresh `public/data/insights.json` from Application Insights and Microsoft Clarity. Until that snapshot exists and clears the traffic thresholds, the Website Insights section stays hidden.
 
 ## Local development
 
@@ -26,6 +26,7 @@ Other scripts:
 | `npm run preview` | Serve the production build |
 | `npm run test:e2e` | Playwright regression tests against the production preview |
 | `npm run fetch-trends` | Rebuild `public/data/trends.json` from public APIs |
+| `npm run fetch-insights` | Rebuild `public/data/insights.json` when insights credentials are present |
 
 ## Tests
 
@@ -39,7 +40,7 @@ npm run build
 npm run test:e2e
 ```
 
-`npm test` covers collapsed-by-default sections, heading and hash expand/collapse, the AI Trends carousel, the theme toggle, and `trends.json` fallback handling. `npm run test:e2e` boots `vite preview`, walks the same visitor journeys, checks credential and anchor links, and fails on console errors or uncaught page exceptions.
+`npm test` covers collapsed-by-default sections, heading and hash expand/collapse, the AI Trends carousel, the theme toggle, `trends.json` fallback handling, and Website Insights threshold hiding, missing-snapshot fallback, and period switching. `npm run test:e2e` boots `vite preview`, walks the same visitor journeys, checks credential and anchor links, confirms Insights stays hidden without a live snapshot, and fails on console errors or uncaught page exceptions.
 
 GitHub Actions runs typechecking, `npm test`, and Playwright on every pull request and on pushes to `main` ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). The Azure Static Web Apps workflow still typechecks, builds, and deploys independently.
 
@@ -70,6 +71,50 @@ Scheduled workflows run from the default branch only, and only after the workflo
 
 The job needs permission to push. This file sets `contents: write`. If `main` is protected and the bot cannot push, the commit step fails — allow the Actions token to update `main`, or change the job to open a pull request instead.
 
+## Website Insights pipeline
+
+The public **Website Insights** section reads `public/data/insights.json`. The committed file is a placeholder with empty periods and no traffic numbers. The section and its navbar link stay hidden until a real snapshot exists and at least one period meets its minimum page-view threshold.
+
+[`src/data/insightsConfig.json`](src/data/insightsConfig.json) is the master control:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `enabled` | `true` | Set to `false` to hide the whole section and skip the scheduled fetch. |
+| `thresholds.weekly` | `10` | Hide the Weekly tab when that period has fewer page views. |
+| `thresholds.monthly` | `25` | Hide the Monthly tab when that period has fewer page views. |
+| `thresholds.yearly` | `50` | Hide the Yearly tab when that period has fewer page views. |
+
+If every period is below threshold, or `enabled` is `false`, the section and the Insights nav link are omitted.
+
+`scripts/fetch-insights.mjs` queries:
+
+- Azure Application Insights (`appi-lavallet-portfolio`) through the Application Insights Query API and KQL, for page views, sessions, visitors, average load time, and top paths
+- Microsoft Clarity Data Export API, for aggregated engagement (scroll depth, engagement time, rage-click rate, dead-click rate)
+
+The script strips query strings and fragments from URLs, keeps path counts only, and refuses to write IP addresses, user ids, session ids, emails, or raw URLs with query strings. Clarity’s export API only returns the last 1–3 days, so the snapshot stores a rolling daily Clarity history and averages whatever days exist inside each Weekly / Monthly / Yearly window.
+
+[`.github/workflows/update-insights.yml`](.github/workflows/update-insights.yml) runs daily at 06:00 UTC (`0 6 * * *`) and on `workflow_dispatch`. Change that cron to refresh more or less often. Clarity allows 10 Data Export API requests per project per day; this job uses two. If credentials are missing or both sources fail, the workflow leaves any existing snapshot unchanged and does not invent numbers.
+
+The job needs permission to push (`contents: write`) and, for Azure OIDC, `id-token: write`.
+
+### Secrets and Azure permissions Jack still needs to add
+
+Live snapshots cannot run until these exist. Do not commit the values.
+
+1. **Microsoft Entra app + GitHub OIDC**
+   - Create an app registration and federated credential that trusts this repository’s GitHub Actions.
+   - GitHub secrets: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`.
+2. **Least-privilege read on telemetry**
+   - Assign **Monitoring Reader** on `appi-lavallet-portfolio`.
+   - If the resource is workspace-based, also assign **Monitoring Reader** (or **Log Analytics Reader**) on the backing Log Analytics workspace.
+3. **Application Insights app id**
+   - Optional GitHub variable `APPINSIGHTS_APP_ID` (API Access blade). If unset, the workflow looks up the resource named `appi-lavallet-portfolio`, or `APPINSIGHTS_RESOURCE_NAME` if you set that variable.
+4. **Clarity Data Export token**
+   - In the Clarity project: **Settings → Data Export → Generate new API token**.
+   - GitHub secret: `CLARITY_API_TOKEN`.
+
+Until those values exist, `npm run fetch-insights` exits without writing a public snapshot, and the live site keeps Website Insights hidden.
+
 ## Azure Static Web Apps (Free)
 
 [`.github/workflows/azure-static-web-apps.yml`](.github/workflows/azure-static-web-apps.yml) does two things:
@@ -88,7 +133,7 @@ Create the Azure resource so this repo stays the owner of the workflow:
    - Value: the deployment token
 6. Merge to `main`. The deploy job builds `dist/` (`app_location: /`, `output_location: dist`) and uploads it.
 
-`staticwebapp.config.json` sends unknown routes to `index.html` and leaves `/data/*` alone so the trends file is served as JSON.
+`staticwebapp.config.json` sends unknown routes to `index.html` and leaves `/data/*` alone so the trends and insights files are served as JSON.
 
 ## Analytics Setup (Application Insights + Microsoft Clarity)
 

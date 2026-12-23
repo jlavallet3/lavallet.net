@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "fetch-trends": "node scripts/fetch-trends.mjs"
+    "fetch-trends": "node scripts/fetch-trends.mjs",
+    "fetch-insights": "node scripts/fetch-insights.mjs"
   },
   "engines": {
     "node": ">=20"

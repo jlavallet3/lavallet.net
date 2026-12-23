@@ -10,7 +10,8 @@ const LINKS = [
   { href: "#about", label: "About" },
 ];
 
-export function Navbar() {
+export function Navbar({ showInsights = false }: { showInsights?: boolean }) {
+  const links = showInsights ? [...LINKS, { href: "#insights", label: "Insights" }] : LINKS;
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const next = theme === "dark" ? "light" : "dark";
@@ -30,7 +31,7 @@ export function Navbar() {
         </a>
 
         <nav className="hidden items-center gap-6 text-sm md:flex" aria-label="Primary">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <a key={link.href} href={link.href} className="text-muted no-underline hover:text-ink">
               {link.label}
             </a>
@@ -77,7 +78,7 @@ export function Navbar() {
       {open ? (
         <nav id="mobile-nav" className="border-t border-line px-5 py-3 md:hidden" aria-label="Mobile">
           <div className="flex flex-col gap-1">
-            {LINKS.map((link) => (
+            {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
