@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T06:08:57.195Z",
+  "generatedAt": "2026-12-23T14:24:14.117Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "24h",
@@ -12,17 +12,17 @@
       "resource": "appi-lavallet-portfolio"
     },
     "clarity": {
-      "ok": true
+      "ok": false
     }
   },
   "periods": {
     "weekly": {
       "start": "2026-12-17",
       "end": "2026-12-23",
-      "pageViews": 191,
-      "sessions": 70,
-      "visitors": 53,
-      "avgLoadMs": 1026.432098765432,
+      "pageViews": 196,
+      "sessions": 73,
+      "visitors": 55,
+      "avgLoadMs": 1044.710843373494,
       "series": [
         {
           "date": "2026-12-18",
@@ -57,14 +57,14 @@
         {
           "date": "2026-12-23",
           "label": "Dec 23",
-          "pageViews": 14,
-          "sessions": 7
+          "pageViews": 19,
+          "sessions": 10
         }
       ],
       "topPages": [
         {
           "path": "/",
-          "views": 191
+          "views": 196
         }
       ],
       "engagement": {
@@ -78,10 +78,10 @@
     "monthly": {
       "start": "2026-11-24",
       "end": "2026-12-23",
-      "pageViews": 191,
-      "sessions": 70,
-      "visitors": 53,
-      "avgLoadMs": 1026.432098765432,
+      "pageViews": 196,
+      "sessions": 73,
+      "visitors": 55,
+      "avgLoadMs": 1044.710843373494,
       "series": [
         {
           "date": "2026-12-18",
@@ -116,14 +116,14 @@
         {
           "date": "2026-12-23",
           "label": "Dec 23",
-          "pageViews": 14,
-          "sessions": 7
+          "pageViews": 19,
+          "sessions": 10
         }
       ],
       "topPages": [
         {
           "path": "/",
-          "views": 191
+          "views": 196
         }
       ],
       "engagement": {
@@ -137,10 +137,10 @@
     "yearly": {
       "start": "2025-12-24",
       "end": "2026-12-23",
-      "pageViews": 191,
-      "sessions": 70,
-      "visitors": 53,
-      "avgLoadMs": 1026.432098765432,
+      "pageViews": 196,
+      "sessions": 73,
+      "visitors": 55,
+      "avgLoadMs": 1044.710843373494,
       "series": [
         {
           "date": "2026-12-14",
@@ -151,14 +151,14 @@
         {
           "date": "2026-12-21",
           "label": "Dec 21",
-          "pageViews": 69,
-          "sessions": 28
+          "pageViews": 74,
+          "sessions": 31
         }
       ],
       "topPages": [
         {
           "path": "/",
-          "views": 191
+          "views": 196
         }
       ],
       "engagement": {
