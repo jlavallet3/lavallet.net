@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T12:08:00.476Z",
+  "generatedAt": "2026-12-23T00:13:38.935Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "12h",
@@ -59,16 +59,16 @@
       "metric": 1126,
       "unit": "mean trend score",
       "detail": "Mean Hugging Face trending score 1126 · lead mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "delta": -1,
+      "delta": 0,
       "deltaBasis": "previous-run"
     },
     {
       "id": "llm-agents",
       "name": "LLM & agent repos",
       "score": 76,
-      "metric": 220474,
+      "metric": 220727,
       "unit": "median stars",
-      "detail": "Median stars 220,474 · affaan-m/ECC",
+      "detail": "Median stars 220,727 · affaan-m/ECC",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -86,10 +86,10 @@
       "id": "fastapi",
       "name": "FastAPI & Python APIs",
       "score": 81,
-      "metric": 105642,
+      "metric": 105656,
       "unit": "median stars",
-      "detail": "Stars 105,642 · fastapi/fastapi",
-      "delta": 1,
+      "detail": "Stars 105,656 · fastapi/fastapi",
+      "delta": 0,
       "deltaBasis": "previous-run"
     },
     {
@@ -105,11 +105,11 @@
     {
       "id": "hn-ai",
       "name": "HN AI front page",
-      "score": 87,
-      "metric": 5712,
+      "score": 95,
+      "metric": 8479,
       "unit": "front-page points",
-      "detail": "10 matching stories · 5,712 points",
-      "delta": 13,
+      "detail": "10 matching stories · 8,479 points",
+      "delta": 8,
       "deltaBasis": "previous-run"
     }
   ],
@@ -265,10 +265,61 @@
           "foundry": 73,
           "openModels": 58
         }
+      },
+      {
+        "label": "Dec 23",
+        "date": "2026-12-23",
+        "live": true,
+        "values": {
+          "dotnet": 63,
+          "fastapi": 81,
+          "foundry": 73,
+          "openModels": 58
+        }
       }
     ]
   },
   "stories": [
+    {
+      "id": "hn-51011848",
+      "title": "I do not consent to be governed by AI corporations",
+      "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-22T19:28:08.000Z",
+      "score": 310,
+      "detail": "310 points"
+    },
+    {
+      "id": "hn-51009951",
+      "title": "Claude Opus 5.6 requires data retention by default",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-22T17:21:32.000Z",
+      "score": 614,
+      "detail": "614 points"
+    },
+    {
+      "id": "hn-51008586",
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-22T15:58:09.000Z",
+      "score": 1244,
+      "detail": "1244 points"
+    },
+    {
+      "id": "hn-51002896",
+      "title": "Ask HN: Where did you move to from Claude Code",
+      "url": "https://news.ycombinator.com/item?id=51002896",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-22T07:21:28.000Z",
+      "score": 1254,
+      "detail": "1254 points"
+    },
     {
       "id": "hn-51002442",
       "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
@@ -276,18 +327,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-22T06:05:14.000Z",
-      "score": 796,
-      "detail": "796 points"
-    },
-    {
-      "id": "hn-51000903",
-      "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
-      "url": "https://news.ycombinator.com/item?id=51000903",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-22T02:25:42.000Z",
-      "score": 541,
-      "detail": "541 points"
+      "score": 1672,
+      "detail": "1672 points"
     },
     {
       "id": "hn-51000839",
@@ -296,28 +337,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-22T02:18:16.000Z",
-      "score": 774,
-      "detail": "774 points"
-    },
-    {
-      "id": "hn-50999634",
-      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-22T00:09:39.000Z",
-      "score": 512,
-      "detail": "512 points"
-    },
-    {
-      "id": "hn-50996047",
-      "title": "Upload your agent logs to accelerate open-source LLM research",
-      "url": "https://commontraces.org/",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-21T19:52:37.000Z",
-      "score": 798,
-      "detail": "798 points"
+      "score": 1182,
+      "detail": "1182 points"
     },
     {
       "id": "rss-2c2361f",
@@ -328,16 +349,6 @@
       "publishedAt": "2026-12-21T18:05:00.000Z",
       "score": null,
       "detail": null
-    },
-    {
-      "id": "hn-50990681",
-      "title": "OpenAI Voyager",
-      "url": "https://openai.com/index/voyager/",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-21T13:58:01.000Z",
-      "score": 627,
-      "detail": "627 points"
     },
     {
       "id": "rss-738f0b67",
@@ -396,8 +407,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-16T13:29:19.000Z",
-      "score": 2297,
-      "detail": "image-text-to-text · 2,297 likes · trend 2014"
+      "score": 2392,
+      "detail": "image-text-to-text · 2,392 likes · trend 2085"
     },
     {
       "id": "rss-f4ca8c0b",
@@ -455,7 +466,7 @@
       {
         "name": "affaan-m/ECC",
         "url": "https://github.com/affaan-m/ECC",
-        "stars": 326586,
+        "stars": 326867,
         "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor…",
         "language": "JavaScript",
         "bucket": "llm"
@@ -463,7 +474,7 @@
       {
         "name": "NousResearch/hermes-agent",
         "url": "https://github.com/NousResearch/hermes-agent",
-        "stars": 275362,
+        "stars": 275500,
         "description": "The agent that grows with you",
         "language": "Python",
         "bucket": "llm"
@@ -471,7 +482,7 @@
       {
         "name": "fastapi/fastapi",
         "url": "https://github.com/fastapi/fastapi",
-        "stars": 105642,
+        "stars": 105656,
         "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
         "language": "Python",
         "bucket": "fastapi"
@@ -479,7 +490,7 @@
       {
         "name": "dotnet/aspnetcore",
         "url": "https://github.com/dotnet/aspnetcore",
-        "stars": 38608,
+        "stars": 38615,
         "description": "ASP.NET Core is a cross-platform .NET framework for building modern cloud-based web applications on Windows, Mac, or Linux.",
         "language": "C#",
         "bucket": "dotnet"
@@ -495,7 +506,7 @@
       {
         "name": "Azure/azure-quickstart-templates",
         "url": "https://github.com/Azure/azure-quickstart-templates",
-        "stars": 14932,
+        "stars": 14933,
         "description": "Azure Quickstart Templates",
         "language": "Bicep",
         "bucket": "azure"
@@ -514,49 +525,49 @@
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "pipeline": "image-text-to-text",
-        "likes": 2297,
+        "likes": 2392,
         "downloads": 29753,
-        "trendingScore": 2014
-      },
-      {
-        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "pipeline": "image-text-to-text",
-        "likes": 4617,
-        "downloads": 152991,
-        "trendingScore": 1371
+        "trendingScore": 2085
       },
       {
         "id": "meta-models/Muse-Glimmer-1.5-30B",
         "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
         "pipeline": "image-text-to-text",
-        "likes": 1396,
+        "likes": 1497,
         "downloads": 36579,
-        "trendingScore": 1215
+        "trendingScore": 1289
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "pipeline": "image-text-to-text",
+        "likes": 4705,
+        "downloads": 152991,
+        "trendingScore": 1198
       },
       {
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "pipeline": "image-text-to-text",
-        "likes": 11184,
+        "likes": 11292,
         "downloads": 475674,
-        "trendingScore": 888
-      },
-      {
-        "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-        "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
-        "pipeline": "image-text-to-text",
-        "likes": 836,
-        "downloads": 7771,
-        "trendingScore": 636
+        "trendingScore": 865
       },
       {
         "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
         "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
         "pipeline": "text-generation",
-        "likes": 779,
+        "likes": 840,
         "downloads": 11344,
-        "trendingScore": 631
+        "trendingScore": 668
+      },
+      {
+        "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+        "pipeline": "image-text-to-text",
+        "likes": 871,
+        "downloads": 7771,
+        "trendingScore": 651
       }
     ]
   },
@@ -635,10 +646,10 @@
   "synthesis": {
     "note": "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
     "bullets": [
-      "HN AI front page leads this snapshot at index 87. 10 matching stories · 5,712 points.",
-      "Highest Hugging Face trend in the pull: mistralai/NemoChonk-Nano-95B-A7B-Preview (2,297 likes, trend 2014).",
-      "Heaviest public repo in the sample: affaan-m/ECC (326,586 stars).",
-      "Latest story in the mix: “Claude won't finish an XSS audit on my own website without “Defense Access”” (Hacker News)."
+      "HN AI front page leads this snapshot at index 95. 10 matching stories · 8,479 points.",
+      "Highest Hugging Face trend in the pull: mistralai/NemoChonk-Nano-95B-A7B-Preview (2,392 likes, trend 2085).",
+      "Heaviest public repo in the sample: affaan-m/ECC (326,867 stars).",
+      "Latest story in the mix: “I do not consent to be governed by AI corporations” (Hacker News)."
     ]
   }
 }
