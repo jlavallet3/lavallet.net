@@ -1,6 +1,6 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { formatTokens, safeHttpUrl } from "../lib/format";
-import { trackEvent } from "../lib/analytics";
+import { trackClick } from "../lib/analytics";
 import type { LlmUsageSignal } from "../types/trends";
 import { useChartTheme } from "../theme/useChartTheme";
 
@@ -93,7 +93,9 @@ export function ModelPopularityChart({ models }: { models: LlmUsageSignal[] }) {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => trackEvent("portfolio_cta_clicked", { label: model.name, target: href })}
+                  onClick={() =>
+                    trackClick("/clicks/trends/models", "portfolio_cta_clicked", { label: model.name, target: href })
+                  }
                 >
                   {label}
                 </a>

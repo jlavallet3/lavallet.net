@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { site } from "../data/site";
-import { trackEvent } from "../lib/analytics";
+import { trackClick } from "../lib/analytics";
 import { buildTrace, type TraceStep } from "../lib/trace";
 import { isTrendsFile, type TrendsFile } from "../types/trends";
 
@@ -59,7 +59,7 @@ export function McpPanel({
   }, [runState, trace]);
 
   async function run() {
-    trackEvent("portfolio_cta_clicked", {
+    trackClick("/clicks/trends/mcp/run", "portfolio_cta_clicked", {
       label: site.mcpApiUrl ? "Run live endpoint" : "Run live simulation",
       target: site.mcpApiUrl || "in-browser-simulation",
     });
@@ -140,7 +140,15 @@ export function McpPanel({
                 type="button"
                 className="flex w-full items-start justify-between gap-3 text-left"
                 aria-expanded={open}
-                onClick={() => setOpenStep(open ? null : step.step)}
+                onClick={() => {
+                  const nextOpen = !open;
+                  trackClick(
+                    `/clicks/trends/mcp/step/${step.step}/${nextOpen ? "open" : "close"}`,
+                    "mcp_step_toggled",
+                    { step: String(step.step), action: nextOpen ? "open" : "close" },
+                  );
+                  setOpenStep(nextOpen ? step.step : null);
+                }}
               >
                 <span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">

@@ -8,6 +8,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { trackClick } from "../lib/analytics";
+import { sectionClickPath } from "../lib/clicks";
 
 export const COLLAPSIBLE_SECTION_IDS = ["trends", "work", "platform", "about", "insights"] as const;
 
@@ -120,6 +122,9 @@ export function SectionCollapseProvider({ children }: { children: ReactNode }) {
         window.history.pushState(null, "", `#${id}`);
       }
       revealSection(id, true);
+      if (wasCollapsed) {
+        trackClick(sectionClickPath(id, "open"), "section_toggled", { sectionId: id, action: "open" });
+      }
       if (!wasCollapsed) scrollToSection(id);
     };
 
@@ -161,7 +166,13 @@ export function useSectionCollapse(id: CollapsibleSectionId) {
   const expanded = context.isExpanded(id);
   return {
     expanded,
-    toggle: () => context.toggle(id),
+    toggle: () => {
+      trackClick(sectionClickPath(id, expanded ? "close" : "open"), "section_toggled", {
+        sectionId: id,
+        action: expanded ? "close" : "open",
+      });
+      context.toggle(id);
+    },
     expand: () => context.expand(id),
     panelId: `${id}-section-panel`,
     headingId: `${id}-heading`,

@@ -2,6 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { jsonResponse, validTrends } from "../test/trendsFixture";
+import { CLICK_CATALOG } from "../data/clickCatalog";
 import { fixtureInsights, lowTrafficInsights } from "../test/insightsFixture";
 import { mockTrendsFetch, renderApp } from "../test/renderApp";
 
@@ -59,5 +60,31 @@ describe("Website Insights section", () => {
     await user.click(within(tabs).getByRole("tab", { name: /Monthly/i }));
     expect(within(tabs).getByRole("tab", { name: /Monthly/i })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("80")).toBeInTheDocument();
+  });
+
+  it("shows Top pages only when the period has more than one path", async () => {
+    const user = userEvent.setup();
+    mockSite(fixtureInsights);
+    renderApp();
+
+    await user.click(await screen.findByRole("button", { name: /Website Insights/i }));
+    expect(screen.getByRole("heading", { name: "Top pages" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: /Monthly/i }));
+    expect(screen.queryByRole("heading", { name: "Top pages" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Top clicks" })).toBeInTheDocument();
+  });
+
+  it("lists every catalog click action, including actions with zero clicks", async () => {
+    const user = userEvent.setup();
+    mockSite(fixtureInsights);
+    renderApp();
+
+    await user.click(await screen.findByRole("button", { name: /Website Insights/i }));
+    const clicks = screen.getByRole("list", { name: "Top clicks" });
+    expect(within(clicks).getByText("/clicks/github: 4")).toBeInTheDocument();
+    expect(within(clicks).getByText("/clicks/meal-planner/demo: 0")).toBeInTheDocument();
+    expect(within(clicks).getByText("/clicks/sports-tracker/repo: 0")).toBeInTheDocument();
+    expect(within(clicks).getAllByRole("listitem")).toHaveLength(CLICK_CATALOG.length);
   });
 });

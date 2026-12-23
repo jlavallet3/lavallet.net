@@ -1,5 +1,5 @@
 import { site } from "../data/site";
-import { trackEvent } from "../lib/analytics";
+import { trackClick } from "../lib/analytics";
 import { formatTimestamp } from "../lib/format";
 
 const QUICK_LINKS = [
@@ -35,7 +35,9 @@ export function Hero({ generatedAt }: { generatedAt: string | null }) {
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                onClick={() => trackEvent("portfolio_cta_clicked", { label: link.label, target: link.href })}
+                onClick={() =>
+                  trackClick("/clicks/github", "portfolio_cta_clicked", { label: link.label, target: link.href })
+                }
               >
                 {link.label}
               </a>

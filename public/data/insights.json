@@ -73,7 +73,289 @@
         "rageClickRate": 0,
         "deadClickRate": 0,
         "daysCovered": 1
-      }
+      },
+      "topClicks": [
+        {
+          "path": "/clicks/skip-to-content",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/nav/home",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/nav/menu/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/nav/menu/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/trends/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/trends/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/work/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/work/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/platform/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/platform/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/about/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/about/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/insights/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/insights/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/github",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/linkedin",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/email",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/certifications/ai-901",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/certifications/ai-103",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/certifications/ai-500",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/theme",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/insights/weekly",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/insights/monthly",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/insights/yearly",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mode/scheduled",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mode/mcp",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/fortune-adoption",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/urgency-gap",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/agent-divide",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/model-popularity",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/ecosystem-momentum",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/stack-adoption",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/play",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/pause",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/run",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/1/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/1/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/2/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/2/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/3/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/3/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/4/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/4/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/sources",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/spotlight",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/models",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/open-models",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/llm-agents",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/dotnet",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/fastapi",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/azure",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/hn-ai",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news/filter/all",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news/filter/microsoft-azure-ai",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news/filter/models-agents",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news/filter/dev-tools",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/meal-planner/architecture",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/meal-planner/demo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/meal-planner/repo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/warranty-vault/architecture",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/warranty-vault/demo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/warranty-vault/repo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trivia-host/architecture",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trivia-host/demo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trivia-host/repo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sports-tracker/architecture",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sports-tracker/demo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sports-tracker/repo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/projects/architecture/close",
+          "clicks": 0
+        }
+      ]
     },
     "monthly": {
       "start": "2026-11-24",
@@ -132,7 +414,289 @@
         "rageClickRate": 0,
         "deadClickRate": 0,
         "daysCovered": 1
-      }
+      },
+      "topClicks": [
+        {
+          "path": "/clicks/skip-to-content",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/nav/home",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/nav/menu/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/nav/menu/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/trends/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/trends/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/work/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/work/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/platform/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/platform/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/about/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/about/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/insights/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/insights/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/github",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/linkedin",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/email",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/certifications/ai-901",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/certifications/ai-103",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/certifications/ai-500",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/theme",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/insights/weekly",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/insights/monthly",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/insights/yearly",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mode/scheduled",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mode/mcp",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/fortune-adoption",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/urgency-gap",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/agent-divide",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/model-popularity",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/ecosystem-momentum",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/stack-adoption",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/play",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/pause",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/run",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/1/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/1/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/2/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/2/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/3/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/3/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/4/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/4/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/sources",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/spotlight",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/models",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/open-models",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/llm-agents",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/dotnet",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/fastapi",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/azure",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/hn-ai",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news/filter/all",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news/filter/microsoft-azure-ai",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news/filter/models-agents",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news/filter/dev-tools",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/meal-planner/architecture",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/meal-planner/demo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/meal-planner/repo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/warranty-vault/architecture",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/warranty-vault/demo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/warranty-vault/repo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trivia-host/architecture",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trivia-host/demo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trivia-host/repo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sports-tracker/architecture",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sports-tracker/demo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sports-tracker/repo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/projects/architecture/close",
+          "clicks": 0
+        }
+      ]
     },
     "yearly": {
       "start": "2025-12-24",
@@ -167,7 +731,289 @@
         "rageClickRate": 0,
         "deadClickRate": 0,
         "daysCovered": 1
-      }
+      },
+      "topClicks": [
+        {
+          "path": "/clicks/skip-to-content",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/nav/home",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/nav/menu/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/nav/menu/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/trends/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/trends/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/work/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/work/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/platform/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/platform/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/about/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/about/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/insights/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sections/insights/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/github",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/linkedin",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/email",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/certifications/ai-901",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/certifications/ai-103",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/certifications/ai-500",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/theme",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/insights/weekly",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/insights/monthly",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/insights/yearly",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mode/scheduled",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mode/mcp",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/fortune-adoption",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/urgency-gap",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/agent-divide",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/model-popularity",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/ecosystem-momentum",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/stack-adoption",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/play",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/carousel/pause",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/run",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/1/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/1/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/2/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/2/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/3/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/3/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/4/open",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/mcp/step/4/close",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/sources",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/spotlight",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/models",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/open-models",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/llm-agents",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/dotnet",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/fastapi",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/azure",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/momentum/hn-ai",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news/filter/all",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news/filter/microsoft-azure-ai",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news/filter/models-agents",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news/filter/dev-tools",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trends/news",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/meal-planner/architecture",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/meal-planner/demo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/meal-planner/repo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/warranty-vault/architecture",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/warranty-vault/demo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/warranty-vault/repo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trivia-host/architecture",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trivia-host/demo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/trivia-host/repo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sports-tracker/architecture",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sports-tracker/demo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/sports-tracker/repo",
+          "clicks": 0
+        },
+        {
+          "path": "/clicks/projects/architecture/close",
+          "clicks": 0
+        }
+      ]
     }
   },
   "clarityDaily": [

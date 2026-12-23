@@ -3,15 +3,21 @@ import {
   aggregateClarity,
   assembleInsightsSnapshot,
   assertNoPii,
+  classicCustomEventsQuery,
   classicLoadTimeQuery,
   classicPageViewsQuery,
   classicTopPagesQuery,
+  clickPathFromEvent,
+  CLICK_CATALOG,
+  completeTopClicks,
+  customEventsQuery,
   generatedInsightQueries,
   hasUsablePageViewSnapshot,
   loadTimeQuery,
   pageViewsQuery,
   periodTimespan,
   sanitizeQueryErrorBody,
+  sanitizeTopClicks,
   sanitizeTopPages,
   schemaForQueryApi,
   stripUrlToPath,
@@ -183,6 +189,126 @@ describe("workspace Application Insights queries", () => {
     expect(topPagesQuery(7)).toContain("top 8 by pageCount desc");
   });
 
+  it("queries custom events with the schema that matches each API", () => {
+    expect(customEventsQuery(7)).toContain("AppEvents");
+    expect(customEventsQuery(7)).toContain("TimeGenerated");
+    expect(customEventsQuery(7)).toContain("Properties.clickPath");
+    expect(customEventsQuery(7)).toContain("tostring(Name)");
+    expect(customEventsQuery(7)).not.toContain("customEvents");
+    expect(customEventsQuery(7)).not.toContain("customDimensions");
+    expect(customEventsQuery(7)).not.toContain("AppPageViews");
+    expect(classicCustomEventsQuery(7)).toContain("customEvents");
+    expect(classicCustomEventsQuery(7)).toContain("timestamp");
+    expect(classicCustomEventsQuery(7)).toContain("customDimensions.clickPath");
+    expect(classicCustomEventsQuery(7)).toContain("tostring(name)");
+    expect(classicCustomEventsQuery(7)).not.toContain("AppEvents");
+    expect(classicCustomEventsQuery(7)).not.toContain("Properties");
+    expect(classicCustomEventsQuery(30)).not.toContain("pageViews");
+  });
+});
+
+describe("top click mapping", () => {
+  it("maps grouped destinations and project click types onto catalog paths", () => {
+    expect(
+      clickPathFromEvent({
+        eventName: "portfolio_cta_clicked",
+        label: "GitHub · jlavallet3",
+        target: "https://github.com/jlavallet3",
+      }),
+    ).toBe("/clicks/github");
+    expect(
+      clickPathFromEvent({
+        eventName: "portfolio_cta_clicked",
+        label: "GitHub",
+        target: "https://github.com/jlavallet3",
+      }),
+    ).toBe("/clicks/github");
+    expect(
+      clickPathFromEvent({
+        eventName: "portfolio_cta_clicked",
+        label: "LinkedIn",
+        target: "https://www.linkedin.com/in/jlavallet/",
+      }),
+    ).toBe("/clicks/linkedin");
+    expect(clickPathFromEvent({ eventName: "project_architecture_opened", projectId: "meal-planner" })).toBe(
+      "/clicks/meal-planner/architecture",
+    );
+    expect(
+      clickPathFromEvent({
+        eventName: "portfolio_cta_clicked",
+        label: "Live Demo",
+        projectId: "trivia-host",
+        clickType: "demo",
+      }),
+    ).toBe("/clicks/trivia-host/demo");
+    expect(
+      clickPathFromEvent({
+        eventName: "portfolio_cta_clicked",
+        label: "GitHub",
+        target: "https://github.com/explore",
+      }),
+    ).toBeNull();
+  });
+
+  it("ignores automatic carousel changes and older mixed carousel events", () => {
+    expect(
+      clickPathFromEvent({
+        eventName: "trends_carousel_changed",
+        slideId: "urgency-gap",
+        trigger: "automatic",
+      }),
+    ).toBeNull();
+    expect(
+      clickPathFromEvent({
+        eventName: "trends_carousel_changed",
+        slideId: "urgency-gap",
+      }),
+    ).toBeNull();
+    expect(
+      clickPathFromEvent({
+        eventName: "trends_carousel_changed",
+        slideId: "urgency-gap",
+        trigger: "manual",
+        clickPath: "/clicks/trends/carousel/urgency-gap",
+      }),
+    ).toBe("/clicks/trends/carousel/urgency-gap");
+  });
+
+  it("keeps click counts out of page views and fills catalog actions with zero", () => {
+    const pages = sanitizeTopPages([{ path: "/", pageCount: 12 }]);
+    const clicks = sanitizeTopClicks([
+      {
+        eventName: "portfolio_cta_clicked",
+        label: "GitHub",
+        target: "https://github.com/jlavallet3",
+        eventCount: 5,
+      },
+      {
+        eventName: "trends_carousel_changed",
+        slideId: "fortune-adoption",
+        trigger: "automatic",
+        eventCount: 40,
+      },
+    ]);
+    expect(pages).toEqual([{ path: "/", views: 12 }]);
+    expect(clicks.find((row) => row.path === "/clicks/github")?.clicks).toBe(5);
+    expect(clicks.find((row) => row.path === "/clicks/trends/carousel/fortune-adoption")?.clicks).toBe(0);
+    expect(clicks.find((row) => row.path === "/clicks/meal-planner/demo")?.clicks).toBe(0);
+    expect(clicks.find((row) => row.path === "/clicks/sports-tracker/repo")?.clicks).toBe(0);
+    expect(clicks).toHaveLength(CLICK_CATALOG.length);
+    expect(completeTopClicks([{ path: "/clicks/theme", clicks: 2 }]).map((row) => row.path)).toEqual(
+      expect.arrayContaining(CLICK_CATALOG),
+    );
+    const ranked = completeTopClicks([
+      { path: "/clicks/theme", clicks: 2 },
+      { path: "/clicks/github", clicks: 2 },
+    ]);
+    expect(ranked[0].path).toBe("/clicks/github");
+    expect(ranked[1].path).toBe("/clicks/theme");
+  });
+});
+
+describe("query error redaction", () => {
   it("redacts tokens from query error bodies", () => {
     expect(sanitizeQueryErrorBody('{"error":"nope"}')).toBe('{"error":"nope"}');
     expect(sanitizeQueryErrorBody("Authorization: Bearer abc.def.ghi")).toContain("[redacted]");

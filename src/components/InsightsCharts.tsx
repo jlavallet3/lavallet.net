@@ -1,4 +1,5 @@
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import type { InsightTopClick } from "../data/clickCatalog";
 import type { InsightPeriod } from "../types/insights";
 import { useChartTheme } from "../theme/useChartTheme";
 
@@ -124,5 +125,31 @@ export function InsightsTopPagesChart({ period }: { period: InsightPeriod }) {
         </BarChart>
       </ResponsiveContainer>
     </div>
+  );
+}
+
+export function InsightsTopClicksChart({ rows }: { rows: InsightTopClick[] }) {
+  const max = Math.max(1, ...rows.map((row) => row.clicks));
+
+  return (
+    <ol className="top-clicks max-h-[36rem] space-y-2 overflow-y-auto pr-1" aria-label="Top clicks">
+      {rows.map((row) => (
+        <li key={row.path} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+          <span className="sr-only">
+            {row.path}: {row.clicks}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate font-mono text-xs text-ink">{row.path}</p>
+            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-paper-2">
+              <div
+                className="h-full rounded-full bg-signal"
+                style={{ width: `${(row.clicks / max) * 100}%` }}
+              />
+            </div>
+          </div>
+          <span className="font-mono text-sm text-muted">{row.clicks}</span>
+        </li>
+      ))}
+    </ol>
   );
 }

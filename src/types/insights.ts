@@ -12,6 +12,11 @@ export interface InsightTopPage {
   views: number;
 }
 
+export interface InsightTopClick {
+  path: string;
+  clicks: number;
+}
+
 export interface InsightEngagement {
   avgScrollDepth: number | null;
   avgEngagementSeconds: number | null;
@@ -29,6 +34,7 @@ export interface InsightPeriod {
   avgLoadMs: number | null;
   series: InsightSeriesPoint[];
   topPages: InsightTopPage[];
+  topClicks?: InsightTopClick[];
   engagement: InsightEngagement | null;
 }
 
@@ -72,6 +78,17 @@ function isTopPage(value: unknown): value is InsightTopPage {
   return typeof page.path === "string" && page.path.startsWith("/") && !page.path.includes("?") && isFiniteNumber(page.views);
 }
 
+function isTopClick(value: unknown): value is InsightTopClick {
+  if (!value || typeof value !== "object") return false;
+  const click = value as Partial<InsightTopClick>;
+  return (
+    typeof click.path === "string" &&
+    click.path.startsWith("/clicks/") &&
+    !click.path.includes("?") &&
+    isFiniteNumber(click.clicks)
+  );
+}
+
 function isEngagement(value: unknown): value is InsightEngagement | null {
   if (value === null) return true;
   if (!value || typeof value !== "object") return false;
@@ -99,6 +116,7 @@ function isPeriod(value: unknown): value is InsightPeriod {
     period.series.every(isSeriesPoint) &&
     Array.isArray(period.topPages) &&
     period.topPages.every(isTopPage) &&
+    (period.topClicks === undefined || (Array.isArray(period.topClicks) && period.topClicks.every(isTopClick))) &&
     isEngagement(period.engagement)
   );
 }

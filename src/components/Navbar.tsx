@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { site } from "../data/site";
-import { trackEvent } from "../lib/analytics";
+import { trackClick } from "../lib/analytics";
 import { useTheme } from "../theme/ThemeProvider";
 
 const LINKS = [
@@ -20,7 +20,11 @@ export function Navbar({ showInsights = false }: { showInsights?: boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-nav backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-        <a href="#top" className="flex items-center gap-3 no-underline">
+        <a
+          href="#top"
+          className="flex items-center gap-3 no-underline"
+          onClick={() => trackClick("/clicks/nav/home", "nav_home_clicked")}
+        >
           <span className="grid h-9 w-9 place-items-center rounded-md border border-line bg-panel font-mono text-xs text-signal">
             JL
           </span>
@@ -45,7 +49,7 @@ export function Navbar({ showInsights = false }: { showInsights?: boolean }) {
               href={site.github}
               target="_blank"
               rel="noreferrer"
-              onClick={() => trackEvent("portfolio_cta_clicked", { label: "GitHub", target: site.github })}
+              onClick={() => trackClick("/clicks/github", "portfolio_cta_clicked", { label: "GitHub", target: site.github })}
             >
               GitHub
             </a>
@@ -55,12 +59,21 @@ export function Navbar({ showInsights = false }: { showInsights?: boolean }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              onClick={() => trackEvent("portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })}
+              onClick={() => trackClick("/clicks/linkedin", "portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })}
             >
               LinkedIn
             </a>
           </div>
-          <button type="button" className="btn" onClick={toggle} aria-pressed={theme === "dark"} aria-label={`Switch to ${next} theme`}>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              trackClick("/clicks/theme", "theme_toggled", { theme: next });
+              toggle();
+            }}
+            aria-pressed={theme === "dark"}
+            aria-label={`Switch to ${next} theme`}
+          >
             <ThemeIcon theme={theme} />
             <span className="hidden sm:inline">{theme === "dark" ? "Light" : "Dark"}</span>
           </button>
@@ -69,7 +82,14 @@ export function Navbar({ showInsights = false }: { showInsights?: boolean }) {
             className="btn md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            onClick={() => setOpen((value) => !value)}
+            onClick={() =>
+              setOpen((value) => {
+                trackClick(value ? "/clicks/nav/menu/close" : "/clicks/nav/menu/open", "nav_menu_toggled", {
+                  action: value ? "close" : "open",
+                });
+                return !value;
+              })
+            }
           >
             Menu
           </button>
@@ -94,7 +114,7 @@ export function Navbar({ showInsights = false }: { showInsights?: boolean }) {
               target="_blank"
               rel="noreferrer"
               onClick={() => {
-                trackEvent("portfolio_cta_clicked", { label: "GitHub", target: site.github });
+                trackClick("/clicks/github", "portfolio_cta_clicked", { label: "GitHub", target: site.github });
                 setOpen(false);
               }}
             >
@@ -107,7 +127,7 @@ export function Navbar({ showInsights = false }: { showInsights?: boolean }) {
               rel="noopener noreferrer"
               aria-label="LinkedIn"
               onClick={() => {
-                trackEvent("portfolio_cta_clicked", { label: "LinkedIn", target: linkedin });
+                trackClick("/clicks/linkedin", "portfolio_cta_clicked", { label: "LinkedIn", target: linkedin });
                 setOpen(false);
               }}
             >

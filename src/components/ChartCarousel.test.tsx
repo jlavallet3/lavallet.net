@@ -2,7 +2,13 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { mockPrefersReducedMotion } from "../test/setup";
+import { trackClick } from "../lib/analytics";
 import { ChartCarousel, type CarouselSlide } from "./ChartCarousel";
+
+vi.mock("../lib/analytics", () => ({
+  trackClick: vi.fn(),
+  trackEvent: vi.fn(),
+}));
 
 const slides: CarouselSlide[] = [
   { id: "one", title: "First chart", pill: "One", content: <p>Slide one body</p> },
@@ -30,6 +36,11 @@ describe("ChartCarousel", () => {
     render(<ChartCarousel slides={slides} />);
 
     await user.click(screen.getByRole("button", { name: "Next chart" }));
+    expect(trackClick).toHaveBeenCalledWith("/clicks/trends/carousel/two", "trends_carousel_changed", {
+      slideId: "two",
+      slideTitle: "Second chart",
+      trigger: "manual",
+    });
     expect(screen.getByRole("heading", { name: "Second chart" })).toBeInTheDocument();
     expect(screen.getByText("Slide 2 of 3")).toBeInTheDocument();
 
@@ -62,6 +73,7 @@ describe("ChartCarousel", () => {
 
     await vi.advanceTimersByTimeAsync(5000);
     expect(screen.getByRole("heading", { name: "Second chart" })).toBeInTheDocument();
+    expect(trackClick).not.toHaveBeenCalled();
 
     screen.getByRole("button", { name: "Pause auto-advance" }).click();
     await vi.advanceTimersByTimeAsync(5000);
