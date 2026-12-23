@@ -3,12 +3,19 @@ import {
   aggregateClarity,
   assembleInsightsSnapshot,
   assertNoPii,
+  classicLoadTimeQuery,
   classicPageViewsQuery,
+  classicTopPagesQuery,
+  generatedInsightQueries,
   hasUsablePageViewSnapshot,
+  loadTimeQuery,
   pageViewsQuery,
+  periodTimespan,
   sanitizeQueryErrorBody,
   sanitizeTopPages,
+  schemaForQueryApi,
   stripUrlToPath,
+  topPagesQuery,
   totalsQuery,
 } from "./insights-lib.mjs";
 
@@ -113,6 +120,18 @@ describe("insights privacy filters", () => {
     ]);
   });
 
+  it("reads the pageCount query alias and still writes the public views field", () => {
+    expect(
+      sanitizeTopPages([
+        { path: "/", pageCount: 4 },
+        { path: "/index.html", pageCount: 1 },
+      ]),
+    ).toEqual([
+      { path: "/", views: 4 },
+      { path: "/index.html", views: 1 },
+    ]);
+  });
+
   it("drops Clarity URL rows to path-only popular pages", () => {
     const summary = aggregateClarity([
       {
@@ -140,6 +159,28 @@ describe("workspace Application Insights queries", () => {
     expect(totalsQuery(30)).toContain("AppPageViews");
     expect(classicPageViewsQuery(7, "1d")).toContain("pageViews");
     expect(classicPageViewsQuery(7, "1d")).toContain("session_Id");
+    expect(classicLoadTimeQuery(7)).toContain("browserTimings");
+    expect(classicLoadTimeQuery(7)).toContain("totalDuration");
+    expect(classicLoadTimeQuery(7)).not.toContain("AppBrowserTimings");
+    expect(loadTimeQuery(7)).toContain("AppBrowserTimings");
+    expect(loadTimeQuery(7)).toContain("TotalDurationMs");
+    expect(loadTimeQuery(7)).not.toContain("browserTimings");
+    expect(schemaForQueryApi("applicationInsights")).toBe("classic");
+    expect(schemaForQueryApi("logAnalytics")).toBe("workspace");
+    expect(periodTimespan(7)).toBe("P7D");
+    expect(periodTimespan(365)).toBe("P365D");
+  });
+
+  it("does not use the KQL keyword views as a column name or alias", () => {
+    const generated = generatedInsightQueries();
+    expect(generated.length).toBeGreaterThan(0);
+    for (const entry of generated) {
+      expect(entry.query, `${entry.schema} ${entry.period} ${entry.kind}`).not.toMatch(/\bviews\b/);
+    }
+    expect(classicTopPagesQuery(7)).toContain("pageCount=count()");
+    expect(topPagesQuery(7)).toContain("pageCount=count()");
+    expect(classicTopPagesQuery(7)).toContain("top 8 by pageCount desc");
+    expect(topPagesQuery(7)).toContain("top 8 by pageCount desc");
   });
 
   it("redacts tokens from query error bodies", () => {

@@ -7,7 +7,8 @@
  * Workspace-based Application Insights resources store telemetry in a Log
  * Analytics workspace, so the primary query path uses that workspace and the
  * AppPageViews / AppBrowserTimings schema. The Application Insights REST API
- * remains a fallback.
+ * remains a fallback and is queried with the classic pageViews / browserTimings
+ * schema.
  *
  * If Application Insights cannot supply page views, the script keeps the last
  * successful page-view snapshot when one exists. It does not publish zeros
@@ -24,9 +25,11 @@ import {
   aggregateClarity,
   assembleInsightsSnapshot,
   emptyPeriod,
+  periodTimespan,
   queriesForSchema,
   sanitizeQueryErrorBody,
   sanitizeTopPages,
+  schemaForQueryApi,
   seriesFromRows,
   tableRows,
   toNullableNumber,
@@ -81,14 +84,14 @@ async function getAzureToken() {
   return typeof payload.access_token === "string" ? payload.access_token : null;
 }
 
-async function postQuery(label, url, token, query) {
+async function postQuery(label, url, token, query, timespan) {
   const response = await fetch(url, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ query }),
+    body: JSON.stringify(timespan ? { query, timespan } : { query }),
   });
   const text = await response.text();
   if (!response.ok) {
@@ -104,18 +107,25 @@ async function postQuery(label, url, token, query) {
 function queryAttempts(appId, appInsightsToken) {
   const attempts = [];
   const workspaceId = env("LOG_ANALYTICS_WORKSPACE_ID");
-  const workspaceToken = env("LOG_ANALYTICS_TOKEN") || appInsightsToken;
+  const dedicatedWorkspaceToken = env("LOG_ANALYTICS_TOKEN");
+  const workspaceToken = dedicatedWorkspaceToken || appInsightsToken;
   if (workspaceId && workspaceToken) {
+    if (!dedicatedWorkspaceToken) {
+      console.warn(
+        "Log Analytics token is not set. Querying the workspace with the Application Insights access token.",
+      );
+    }
     for (const endpoint of LOG_ANALYTICS_ENDPOINTS) {
       attempts.push({
         name: `Log Analytics ${endpoint.replace("https://", "")}`,
-        schema: "workspace",
-        query: (query) =>
+        schema: schemaForQueryApi("logAnalytics"),
+        query: (query, timespan) =>
           postQuery(
             `Log Analytics query (${endpoint})`,
             `${endpoint}/v1/workspaces/${workspaceId}/query`,
             workspaceToken,
             query,
+            timespan,
           ),
       });
     }
@@ -123,24 +133,14 @@ function queryAttempts(appId, appInsightsToken) {
   if (appId && appInsightsToken) {
     attempts.push({
       name: "Application Insights REST API (classic schema)",
-      schema: "classic",
-      query: (query) =>
+      schema: schemaForQueryApi("applicationInsights"),
+      query: (query, timespan) =>
         postQuery(
           "Application Insights query",
           `https://api.applicationinsights.io/v1/apps/${appId}/query`,
           appInsightsToken,
           query,
-        ),
-    });
-    attempts.push({
-      name: "Application Insights REST API (workspace schema)",
-      schema: "workspace",
-      query: (query) =>
-        postQuery(
-          "Application Insights query",
-          `https://api.applicationinsights.io/v1/apps/${appId}/query`,
-          appInsightsToken,
-          query,
+          timespan,
         ),
     });
   }
@@ -150,12 +150,13 @@ function queryAttempts(appId, appInsightsToken) {
 async function fetchPeriod(queryFn, schema, id, now) {
   const spec = PERIODS[id];
   const queries = queriesForSchema(schema);
+  const timespan = periodTimespan(spec.days);
   const period = emptyPeriod(spec.days, now);
   const [seriesResult, totalsResult, pagesResult, loadResult] = await Promise.all([
-    queryFn(queries.pageViewsQuery(spec.days, spec.bin)),
-    queryFn(queries.totalsQuery(spec.days)),
-    queryFn(queries.topPagesQuery(spec.days)),
-    queryFn(queries.loadTimeQuery(spec.days)).catch((error) => {
+    queryFn(queries.pageViewsQuery(spec.days, spec.bin), timespan),
+    queryFn(queries.totalsQuery(spec.days), timespan),
+    queryFn(queries.topPagesQuery(spec.days), timespan),
+    queryFn(queries.loadTimeQuery(spec.days), timespan).catch((error) => {
       console.warn(String(error instanceof Error ? error.message : error));
       return null;
     }),
@@ -221,7 +222,11 @@ async function fetchClarity() {
   if (pagesResponse.ok) {
     const pages = aggregateClarity(await pagesResponse.json());
     if (pages.topPages.length) totals.topPages = pages.topPages;
+  } else {
+    const detail = sanitizeQueryErrorBody(await pagesResponse.text());
+    console.warn(`Clarity URL export failed with HTTP ${pagesResponse.status}: ${detail}`);
   }
+  console.log("Clarity: fetched aggregated engagement.");
   return totals;
 }
 
