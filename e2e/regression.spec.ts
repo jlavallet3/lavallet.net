@@ -1,0 +1,170 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const SECTION_HEADINGS = [
+  { id: "trends", title: "AI & developer trends" },
+  { id: "work", title: "Project showcase" },
+  { id: "platform", title: "How lavallet.net is put together" },
+  { id: "about", title: "About & credentials" },
+] as const;
+
+const CREDENTIALS = [
+  {
+    id: "AI-901",
+    href: "https://learn.microsoft.com/api/credentials/share/en-us/JackLavallet-7287/AA54C61BE11A3E3B?sharingId=580C8C4A607409DA",
+  },
+  {
+    id: "AI-103",
+    href: "https://learn.microsoft.com/api/credentials/share/en-us/JackLavallet-7287/A6D2C3FE4C97B75F?sharingId=580C8C4A607409DA",
+  },
+  {
+    id: "AI-500",
+    href: "https://learn.microsoft.com/en-us/credentials/certifications/multi-agent-ai-solutions-expert/",
+  },
+] as const;
+
+function collectPageErrors(page: Page) {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  page.on("pageerror", (error) => {
+    errors.push(error.message);
+  });
+  return errors;
+}
+
+function heading(page: Page, title: string) {
+  return page.locator(".section-heading-bar", { hasText: title });
+}
+
+async function expandSection(page: Page, title: string) {
+  const button = heading(page, title);
+  if ((await button.getAttribute("aria-expanded")) !== "true") {
+    await button.click();
+  }
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+}
+
+test.describe("lavallet.net regression", () => {
+  test("boots the production build with no console errors or page exceptions", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Jack Lavallet" })).toBeVisible();
+    await expandSection(page, "AI & developer trends");
+    await expect(page.getByText(/Last updated/i)).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("keeps the four main sections collapsed by default and expands each heading", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await page.goto("/");
+
+    for (const section of SECTION_HEADINGS) {
+      const button = heading(page, section.title);
+      await expect(button).toHaveAttribute("aria-expanded", "false");
+      await expect(page.locator(`#${section.id}-section-panel`)).toHaveAttribute("aria-hidden", "true");
+      await expect(page.locator(`#${section.id}-section-panel`)).not.toBeEmpty();
+    }
+
+    for (const section of SECTION_HEADINGS) {
+      await expandSection(page, section.title);
+      await expect(page.locator(`#${section.id}-section-panel`)).toHaveAttribute("aria-hidden", "false");
+      await heading(page, section.title).click();
+      await expect(heading(page, section.title)).toHaveAttribute("aria-expanded", "false");
+    }
+
+    expect(errors).toEqual([]);
+  });
+
+  test("auto-expands sections from navbar and hero jump links", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await page.goto("/");
+
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Work" }).click();
+    await expect(heading(page, "Project showcase")).toHaveAttribute("aria-expanded", "true");
+    await expect(page).toHaveURL(/#work$/);
+
+    await page.getByRole("link", { name: "Live Trends" }).click();
+    await expect(heading(page, "AI & developer trends")).toHaveAttribute("aria-expanded", "true");
+    await expect(page).toHaveURL(/#trends$/);
+
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Architecture" }).click();
+    await expect(heading(page, "How lavallet.net is put together")).toHaveAttribute("aria-expanded", "true");
+
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" }).click();
+    await expect(heading(page, "About & credentials")).toHaveAttribute("aria-expanded", "true");
+
+    await page.getByRole("link", { name: "Projects" }).click();
+    await expect(heading(page, "Project showcase")).toHaveAttribute("aria-expanded", "true");
+
+    expect(errors).toEqual([]);
+  });
+
+  test("steps through the AI Trends carousel and toggles auto-advance", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await page.goto("/");
+    await expandSection(page, "AI & developer trends");
+
+    const carousel = page.getByRole("region", { name: /Fortune 500 Microsoft AI/i });
+    await expect(carousel).toBeVisible();
+    await expect(page.getByText("Slide 1 of 6")).toBeVisible();
+    await expect(page.getByRole("tablist", { name: "Chart slides" }).getByRole("tab")).toHaveCount(6);
+
+    await page.getByRole("button", { name: "Next chart" }).click();
+    await expect(page.getByText("Slide 2 of 6")).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Urgency Gap/i })).toBeVisible();
+
+    await page.getByRole("button", { name: "Previous chart" }).click();
+    await expect(page.getByText("Slide 1 of 6")).toBeVisible();
+
+    const pause = page.getByRole("button", { name: "Pause auto-advance" });
+    await expect(pause).toHaveAttribute("aria-pressed", "true");
+    await pause.click();
+    await expect(page.getByRole("button", { name: "Play auto-advance" })).toHaveAttribute("aria-pressed", "false");
+
+    expect(errors).toEqual([]);
+  });
+
+  test("toggles light and dark theme and persists the preference", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await page.goto("/");
+
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await expect(page.locator("html")).toHaveClass(/light/);
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("lavallet-theme"))).toBe("light");
+
+    await page.reload();
+    await expect(page.locator("html")).toHaveClass(/light/);
+    await page.getByRole("button", { name: "Switch to dark theme" }).click();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+
+    expect(errors).toEqual([]);
+  });
+
+  test("exposes well-formed credential links and internal anchors", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await page.goto("/");
+    await expandSection(page, "About & credentials");
+
+    for (const credential of CREDENTIALS) {
+      const link = page.getByRole("link", { name: new RegExp(`^${credential.id}`) });
+      await expect(link).toHaveAttribute("href", credential.href);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /noopener/);
+    }
+
+    const anchors = page.locator('a[href^="#"]');
+    const count = await anchors.count();
+    expect(count).toBeGreaterThan(0);
+
+    for (let index = 0; index < count; index += 1) {
+      const href = await anchors.nth(index).getAttribute("href");
+      expect(href).toMatch(/^#[A-Za-z][\w-]*$/);
+      const id = href!.slice(1);
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    }
+
+    expect(errors).toEqual([]);
+  });
+});

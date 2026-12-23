@@ -8,3 +8,8 @@ dist
 .DS_Store
 .idea
 .vscode
+coverage
+playwright-report
+test-results
+blob-report
+playwright/.cache

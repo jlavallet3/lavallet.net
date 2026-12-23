@@ -20,9 +20,28 @@ Other scripts:
 | Script | What it does |
 | --- | --- |
 | `npm run typecheck` | `tsc --noEmit` |
+| `npm test` | Vitest unit and component tests |
+| `npm run test:watch` | Vitest in watch mode |
 | `npm run build` | Typecheck and write `dist/` |
 | `npm run preview` | Serve the production build |
+| `npm run test:e2e` | Playwright regression tests against the production preview |
 | `npm run fetch-trends` | Rebuild `public/data/trends.json` from public APIs |
+
+## Tests
+
+Unit and component tests use Vitest and React Testing Library. End-to-end tests use Playwright against the built Vite app.
+
+```bash
+npm install
+npm test
+npx playwright install chromium
+npm run build
+npm run test:e2e
+```
+
+`npm test` covers collapsed-by-default sections, heading and hash expand/collapse, the AI Trends carousel, the theme toggle, and `trends.json` fallback handling. `npm run test:e2e` boots `vite preview`, walks the same visitor journeys, checks credential and anchor links, and fails on console errors or uncaught page exceptions.
+
+GitHub Actions runs typechecking, `npm test`, and Playwright on every pull request and on pushes to `main` ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). The Azure Static Web Apps workflow still typechecks, builds, and deploys independently.
 
 Theme defaults to dark. The navbar toggle stores the choice in `localStorage` under `lavallet-theme`.
 
