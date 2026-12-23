@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import placeholder from "../../public/data/insights.json";
 import { insightsConfig } from "../data/insightsConfig";
-import { fixtureInsights, lowTrafficInsights } from "../test/insightsFixture";
+import { fixtureInsights, lowTrafficInsights, placeholderInsights } from "../test/insightsFixture";
 import { isInsightsFile, shouldShowInsights, visibleInsightPeriods } from "./insights";
 
 describe("isInsightsFile", () => {
@@ -45,8 +44,8 @@ describe("visibleInsightPeriods", () => {
     expect(shouldShowInsights(null, insightsConfig)).toBe(false);
   });
 
-  it("keeps the committed placeholder snapshot hidden", () => {
-    expect(isInsightsFile(placeholder)).toBe(true);
-    expect(shouldShowInsights(isInsightsFile(placeholder) ? placeholder : null, insightsConfig)).toBe(false);
+  it("keeps a placeholder snapshot hidden", () => {
+    expect(isInsightsFile(placeholderInsights)).toBe(true);
+    expect(shouldShowInsights(isInsightsFile(placeholderInsights) ? placeholderInsights : null, insightsConfig)).toBe(false);
   });
 });

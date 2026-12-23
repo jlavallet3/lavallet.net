@@ -65,7 +65,7 @@ It writes a validated `public/data/trends.json`.
 
 The adoption chart needs more than one day of history. The first successful run stores a **one-time baseline** (`live: false`) so the line is readable immediately. Later runs keep that baseline and add or replace a single **measured** point for the current UTC day (`live: true`). The page labels baseline points as baseline.
 
-[`.github/workflows/update-trends.yml`](.github/workflows/update-trends.yml) runs that script on a 12-hour cron (`0 */12 * * *`) and on `workflow_dispatch`. If the JSON changed, the workflow commits it as `github-actions[bot]` and pushes to `main`. That push is what publishes the new file through the Static Web Apps workflow. The trends workflow does not run on every push, so the bot commit does not retrigger itself.
+[`.github/workflows/update-trends.yml`](.github/workflows/update-trends.yml) runs that script on a 12-hour cron (`0 */12 * * *`) and on `workflow_dispatch`. If the JSON changed, the workflow commits it as `github-actions[bot]` and pushes to `main`. Pushes made with the default `GITHUB_TOKEN` do not start other workflows, so after a successful snapshot commit the trends job dispatches [`.github/workflows/azure-static-web-apps.yml`](.github/workflows/azure-static-web-apps.yml) on `main`. That dispatch is what publishes the new file. The trends workflow does not run on every push, so the bot commit does not retrigger itself.
 
 Scheduled workflows run from the default branch only, and only after the workflow file is on that branch. You can run it immediately from the Actions tab with **Run workflow**.
 
@@ -73,7 +73,7 @@ The job needs permission to push. This file sets `contents: write`. If `main` is
 
 ## Website Insights pipeline
 
-The public **Website Insights** section reads `public/data/insights.json`. The committed file is a placeholder with empty periods and no traffic numbers. The section and its navbar link stay hidden until a real snapshot exists and at least one period meets its minimum page-view threshold.
+The public **Website Insights** section reads `public/data/insights.json`. The committed file starts as a placeholder with empty periods and no traffic numbers. The section and its navbar link stay hidden until a real snapshot exists and at least one period meets its minimum page-view threshold.
 
 [`src/data/insightsConfig.json`](src/data/insightsConfig.json) is the master control:
 
@@ -88,14 +88,18 @@ If every period is below threshold, or `enabled` is `false`, the section and the
 
 `scripts/fetch-insights.mjs` queries:
 
-- Azure Application Insights (`appi-lavallet-portfolio`) through the Application Insights Query API and KQL, for page views, sessions, visitors, average load time, and top paths
+- Azure Application Insights (`appi-lavallet-portfolio`) for page views, sessions, visitors, average load time, and top paths. That resource is workspace-based, so the job first queries the backing Log Analytics workspace (`managed-appi-lavallet-portfolio-ws`) with the workspace schema (`AppPageViews`, `AppBrowserTimings`, `TimeGenerated`, `SessionId`, `UserId`, `Url`). If that path is unavailable, it falls back to the Application Insights REST API.
 - Microsoft Clarity Data Export API, for aggregated engagement (scroll depth, engagement time, rage-click rate, dead-click rate)
+
+When a query fails, the workflow log includes the HTTP status and the response body with tokens redacted.
 
 The script strips query strings and fragments from URLs, keeps path counts only, and refuses to write IP addresses, user ids, session ids, emails, or raw URLs with query strings. Clarity’s export API only returns the last 1–3 days, so the snapshot stores a rolling daily Clarity history and averages whatever days exist inside each Weekly / Monthly / Yearly window.
 
-[`.github/workflows/update-insights.yml`](.github/workflows/update-insights.yml) runs daily at 06:00 UTC (`0 6 * * *`) and on `workflow_dispatch`. Change that cron to refresh more or less often. Clarity allows 10 Data Export API requests per project per day; this job uses two. If credentials are missing or both sources fail, the workflow leaves any existing snapshot unchanged and does not invent numbers.
+[`.github/workflows/update-insights.yml`](.github/workflows/update-insights.yml) runs daily at 06:00 UTC (`0 6 * * *`) and on `workflow_dispatch`. Change that cron to refresh more or less often. Clarity allows 10 Data Export API requests per project per day; this job uses two. If credentials are missing or both sources fail, the workflow leaves any existing snapshot unchanged and does not invent numbers. If Application Insights fails after a previous successful page-view snapshot, the job keeps those page-view numbers and still writes newer Clarity data. It does not publish a Clarity-only file with zeroed page views.
 
-The job needs permission to push (`contents: write`) and, for Azure OIDC, `id-token: write`.
+Pushes from this workflow use `GITHUB_TOKEN`, which does not start the Static Web Apps workflow. After a snapshot commit, the job dispatches **Azure Static Web Apps** on `main` so `https://lavallet.net/data/insights.json` updates.
+
+The job needs permission to push (`contents: write`), to dispatch the deploy workflow (`actions: write`), and, for Azure OIDC, `id-token: write`.
 
 ### Secrets and Azure permissions Jack still needs to add
 
@@ -109,6 +113,7 @@ Live snapshots cannot run until these exist. Do not commit the values.
    - If the resource is workspace-based, also assign **Monitoring Reader** (or **Log Analytics Reader**) on the backing Log Analytics workspace.
 3. **Application Insights app id**
    - Optional GitHub variable `APPINSIGHTS_APP_ID` (API Access blade). If unset, the workflow looks up the resource named `appi-lavallet-portfolio`, or `APPINSIGHTS_RESOURCE_NAME` if you set that variable.
+   - Optional GitHub variable `LOG_ANALYTICS_WORKSPACE_ID` (the workspace **Workspace ID** GUID). If unset, the workflow reads the workspace linked to `appi-lavallet-portfolio`.
 4. **Clarity Data Export token**
    - In the Clarity project: **Settings → Data Export → Generate new API token**.
    - GitHub secret: `CLARITY_API_TOKEN`.

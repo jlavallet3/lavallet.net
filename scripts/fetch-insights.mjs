@@ -4,9 +4,14 @@
  * Microsoft Clarity. Credentials stay in the environment. The public file
  * contains aggregate counts and averages only.
  *
- * If neither source can be queried, the script exits 0 and leaves any
- * existing snapshot unchanged so the site stays hidden until a real
- * snapshot exists.
+ * Workspace-based Application Insights resources store telemetry in a Log
+ * Analytics workspace, so the primary query path uses that workspace and the
+ * AppPageViews / AppBrowserTimings schema. The Application Insights REST API
+ * remains a fallback.
+ *
+ * If Application Insights cannot supply page views, the script keeps the last
+ * successful page-view snapshot when one exists. It does not publish zeros
+ * from a placeholder or a previous failed fetch.
  */
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -17,24 +22,24 @@ import {
   CLARITY_EXPORT_URL,
   PERIODS,
   aggregateClarity,
-  buildInsightsFile,
+  assembleInsightsSnapshot,
   emptyPeriod,
-  engagementForPeriod,
-  loadTimeQuery,
-  pageViewsQuery,
+  queriesForSchema,
+  sanitizeQueryErrorBody,
   sanitizeTopPages,
   seriesFromRows,
   tableRows,
   toNullableNumber,
   toNumber,
-  topPagesQuery,
-  totalsQuery,
-  mergeClarityDaily,
 } from "./insights-lib.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "public", "data", "insights.json");
 const CONFIG = path.join(ROOT, "src", "data", "insightsConfig.json");
+const LOG_ANALYTICS_ENDPOINTS = [
+  "https://api.loganalytics.azure.com",
+  "https://api.loganalytics.io",
+];
 
 function env(name) {
   return (process.env[name] ?? "").trim();
@@ -69,14 +74,15 @@ async function getAzureToken() {
     body,
   });
   if (!response.ok) {
-    throw new Error(`Azure token request failed with HTTP ${response.status}`);
+    const detail = sanitizeQueryErrorBody(await response.text());
+    throw new Error(`Azure token request failed with HTTP ${response.status}: ${detail}`);
   }
   const payload = await response.json();
   return typeof payload.access_token === "string" ? payload.access_token : null;
 }
 
-async function queryAppInsights(appId, token, query) {
-  const response = await fetch(`https://api.applicationinsights.io/v1/apps/${appId}/query`, {
+async function postQuery(label, url, token, query) {
+  const response = await fetch(url, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -84,20 +90,75 @@ async function queryAppInsights(appId, token, query) {
     },
     body: JSON.stringify({ query }),
   });
+  const text = await response.text();
   if (!response.ok) {
-    throw new Error(`Application Insights query failed with HTTP ${response.status}`);
+    throw new Error(`${label} failed with HTTP ${response.status}: ${sanitizeQueryErrorBody(text)}`);
   }
-  return response.json();
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error(`${label} returned a non-JSON body: ${sanitizeQueryErrorBody(text)}`);
+  }
 }
 
-async function fetchPeriod(appId, token, id, now) {
+function queryAttempts(appId, appInsightsToken) {
+  const attempts = [];
+  const workspaceId = env("LOG_ANALYTICS_WORKSPACE_ID");
+  const workspaceToken = env("LOG_ANALYTICS_TOKEN") || appInsightsToken;
+  if (workspaceId && workspaceToken) {
+    for (const endpoint of LOG_ANALYTICS_ENDPOINTS) {
+      attempts.push({
+        name: `Log Analytics ${endpoint.replace("https://", "")}`,
+        schema: "workspace",
+        query: (query) =>
+          postQuery(
+            `Log Analytics query (${endpoint})`,
+            `${endpoint}/v1/workspaces/${workspaceId}/query`,
+            workspaceToken,
+            query,
+          ),
+      });
+    }
+  }
+  if (appId && appInsightsToken) {
+    attempts.push({
+      name: "Application Insights REST API (classic schema)",
+      schema: "classic",
+      query: (query) =>
+        postQuery(
+          "Application Insights query",
+          `https://api.applicationinsights.io/v1/apps/${appId}/query`,
+          appInsightsToken,
+          query,
+        ),
+    });
+    attempts.push({
+      name: "Application Insights REST API (workspace schema)",
+      schema: "workspace",
+      query: (query) =>
+        postQuery(
+          "Application Insights query",
+          `https://api.applicationinsights.io/v1/apps/${appId}/query`,
+          appInsightsToken,
+          query,
+        ),
+    });
+  }
+  return attempts;
+}
+
+async function fetchPeriod(queryFn, schema, id, now) {
   const spec = PERIODS[id];
+  const queries = queriesForSchema(schema);
   const period = emptyPeriod(spec.days, now);
   const [seriesResult, totalsResult, pagesResult, loadResult] = await Promise.all([
-    queryAppInsights(appId, token, pageViewsQuery(spec.days, spec.bin)),
-    queryAppInsights(appId, token, totalsQuery(spec.days)),
-    queryAppInsights(appId, token, topPagesQuery(spec.days)),
-    queryAppInsights(appId, token, loadTimeQuery(spec.days)).catch(() => null),
+    queryFn(queries.pageViewsQuery(spec.days, spec.bin)),
+    queryFn(queries.totalsQuery(spec.days)),
+    queryFn(queries.topPagesQuery(spec.days)),
+    queryFn(queries.loadTimeQuery(spec.days)).catch((error) => {
+      console.warn(String(error instanceof Error ? error.message : error));
+      return null;
+    }),
   ]);
 
   const totals = tableRows(totalsResult)[0] ?? {};
@@ -109,6 +170,30 @@ async function fetchPeriod(appId, token, id, now) {
   period.series = seriesFromRows(tableRows(seriesResult));
   period.topPages = sanitizeTopPages(tableRows(pagesResult));
   return period;
+}
+
+async function fetchAppInsightsPeriods(appId, token, now) {
+  const attempts = queryAttempts(appId, token);
+  if (!attempts.length) {
+    throw new Error("Application Insights credentials are not available.");
+  }
+
+  const errors = [];
+  for (const attempt of attempts) {
+    try {
+      const periods = {};
+      for (const id of Object.keys(PERIODS)) {
+        periods[id] = await fetchPeriod(attempt.query, attempt.schema, id, now);
+      }
+      console.log(`Application Insights: queried ${attempt.name}.`);
+      return periods;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      errors.push(`${attempt.name}: ${message}`);
+      console.warn(`Application Insights: ${attempt.name}: ${message}`);
+    }
+  }
+  throw new Error(errors.join(" | "));
 }
 
 async function fetchClarity() {
@@ -128,7 +213,8 @@ async function fetchClarity() {
     throw new Error("Clarity Data Export API daily limit reached");
   }
   if (!totalsResponse.ok) {
-    throw new Error(`Clarity export failed with HTTP ${totalsResponse.status}`);
+    const detail = sanitizeQueryErrorBody(await totalsResponse.text());
+    throw new Error(`Clarity export failed with HTTP ${totalsResponse.status}: ${detail}`);
   }
 
   const totals = aggregateClarity(await totalsResponse.json());
@@ -158,11 +244,10 @@ async function main() {
 
   const periods = {};
   let appInsightsOk = false;
-  if (appId && token) {
+  const canQueryAppInsights = Boolean((appId && token) || (env("LOG_ANALYTICS_WORKSPACE_ID") && (env("LOG_ANALYTICS_TOKEN") || token)));
+  if (canQueryAppInsights) {
     try {
-      for (const id of Object.keys(PERIODS)) {
-        periods[id] = await fetchPeriod(appId, token, id, now);
-      }
+      Object.assign(periods, await fetchAppInsightsPeriods(appId, token, now));
       appInsightsOk = true;
     } catch (error) {
       console.warn(`Application Insights: ${error instanceof Error ? error.message : error}`);
@@ -183,39 +268,23 @@ async function main() {
     console.log("CLARITY_API_TOKEN is not set. Skipping Clarity.");
   }
 
-  if (!appInsightsOk && !clarityOk) {
-    console.log("No live insights source succeeded. Leaving the public snapshot unchanged.");
-    return;
-  }
-
-  if (!appInsightsOk) {
-    if (previous?.periods) {
-      Object.assign(periods, previous.periods);
-    } else {
-      console.log("Clarity returned data, but Application Insights page views are required before publishing a snapshot.");
-      return;
-    }
-  }
-
-  const clarityDaily = mergeClarityDaily(previous?.clarityDaily, clarity);
-  for (const id of Object.keys(PERIODS)) {
-    if (!periods[id]) periods[id] = emptyPeriod(PERIODS[id].days, now);
-    periods[id].engagement = engagementForPeriod(clarityDaily, periods[id].start, periods[id].end);
-    if ((!periods[id].topPages || periods[id].topPages.length === 0) && clarity?.topPages?.length) {
-      periods[id].topPages = clarity.topPages;
-    }
-  }
-
-  const file = buildInsightsFile({
+  const assembled = assembleInsightsSnapshot({
+    previous,
     now,
     appInsightsOk,
     clarityOk,
     periods,
-    clarityDaily,
+    clarity,
   });
 
+  if (!assembled.write) {
+    console.log(assembled.reason);
+    if (canQueryAppInsights && !appInsightsOk) process.exitCode = 1;
+    return;
+  }
+
   await mkdir(path.dirname(OUT), { recursive: true });
-  await writeFile(OUT, `${JSON.stringify(file, null, 2)}\n`);
+  await writeFile(OUT, `${JSON.stringify(assembled.file, null, 2)}\n`);
   console.log(`Wrote ${path.relative(ROOT, OUT)} from ${APPINSIGHTS_RESOURCE}.`);
 }
 

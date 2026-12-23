@@ -104,16 +104,16 @@ export function periodBounds(days, now = new Date()) {
   return { start: isoDate(start), end: isoDate(end) };
 }
 
-export function pageViewsQuery(days, bin) {
+export function classicPageViewsQuery(days, bin) {
   return `
 pageViews
 | where timestamp >= ago(${days}d)
-| summarize pageViews=count(), sessions=dcount(session_Id), visitors=dcount(user_Id) by bin(timestamp, ${bin})
+| summarize pageViews=count(), sessions=dcount(session_Id), visitors=dcount(user_Id) by timestamp=bin(timestamp, ${bin})
 | order by timestamp asc
 `.trim();
 }
 
-export function totalsQuery(days) {
+export function classicTotalsQuery(days) {
   return `
 pageViews
 | where timestamp >= ago(${days}d)
@@ -121,7 +121,7 @@ pageViews
 `.trim();
 }
 
-export function topPagesQuery(days) {
+export function classicTopPagesQuery(days) {
   return `
 pageViews
 | where timestamp >= ago(${days}d)
@@ -135,12 +135,73 @@ pageViews
 `.trim();
 }
 
-export function loadTimeQuery(days) {
+export function classicLoadTimeQuery(days) {
   return `
 browserTimings
 | where timestamp >= ago(${days}d)
 | summarize avgLoadMs=avg(totalDuration)
 `.trim();
+}
+
+/** Workspace-based Application Insights stores telemetry in Log Analytics tables. */
+export function pageViewsQuery(days, bin) {
+  return `
+AppPageViews
+| where TimeGenerated >= ago(${days}d)
+| summarize pageViews=count(), sessions=dcount(SessionId), visitors=dcount(UserId) by timestamp=bin(TimeGenerated, ${bin})
+| order by timestamp asc
+`.trim();
+}
+
+export function totalsQuery(days) {
+  return `
+AppPageViews
+| where TimeGenerated >= ago(${days}d)
+| summarize pageViews=count(), sessions=dcount(SessionId), visitors=dcount(UserId)
+`.trim();
+}
+
+export function topPagesQuery(days) {
+  return `
+AppPageViews
+| where TimeGenerated >= ago(${days}d)
+| extend rawUrl = tostring(Url)
+| extend noQuery = tostring(split(rawUrl, "?")[0])
+| extend noHash = tostring(split(noQuery, "#")[0])
+| extend parsed = parse_url(noHash)
+| extend path = iff(isempty(tostring(parsed.Path)), "/", tostring(parsed.Path))
+| summarize views=count() by path
+| top 8 by views desc
+`.trim();
+}
+
+export function loadTimeQuery(days) {
+  return `
+AppBrowserTimings
+| where TimeGenerated >= ago(${days}d)
+| summarize avgLoadMs=avg(TotalDurationMs)
+`.trim();
+}
+
+export function queriesForSchema(schema) {
+  if (schema === "classic") {
+    return {
+      pageViewsQuery: classicPageViewsQuery,
+      totalsQuery: classicTotalsQuery,
+      topPagesQuery: classicTopPagesQuery,
+      loadTimeQuery: classicLoadTimeQuery,
+    };
+  }
+  return { pageViewsQuery, totalsQuery, topPagesQuery, loadTimeQuery };
+}
+
+export function sanitizeQueryErrorBody(body) {
+  const text = String(body ?? "")
+    .replace(/Bearer\s+[A-Za-z0-9._\-]+/gi, "Bearer [redacted]")
+    .replace(/eyJ[A-Za-z0-9._\-]+/g, "[redacted-token]")
+    .trim();
+  if (!text) return "(empty response body)";
+  return text.length > 2000 ? `${text.slice(0, 2000)}…` : text;
 }
 
 export function sanitizeTopPages(rows) {
@@ -159,7 +220,7 @@ export function sanitizeTopPages(rows) {
 export function seriesFromRows(rows) {
   return rows
     .map((row) => {
-      const date = isoDate(row.timestamp);
+      const date = isoDate(row.timestamp ?? row.TimeGenerated);
       if (!date) return null;
       return {
         date,
@@ -267,6 +328,87 @@ export function emptyPeriod(days, now = new Date()) {
     series: [],
     topPages: [],
     engagement: null,
+  };
+}
+
+export function isPlaceholderSnapshot(file) {
+  if (!file || typeof file !== "object") return true;
+  if (file.placeholder === true) return true;
+  return file.generatedAt === "1970-01-01T00:00:00.000Z";
+}
+
+export function hasUsablePageViewSnapshot(file) {
+  if (!file || isPlaceholderSnapshot(file)) return false;
+  if (file.sources?.applicationInsights?.ok !== true) return false;
+  if (!file.periods || typeof file.periods !== "object") return false;
+  return Object.keys(PERIODS).every((id) => {
+    const period = file.periods[id];
+    return period && typeof period === "object" && Number.isFinite(period.pageViews);
+  });
+}
+
+function clonePeriod(period) {
+  return {
+    ...period,
+    series: Array.isArray(period.series) ? period.series.map((point) => ({ ...point })) : [],
+    topPages: Array.isArray(period.topPages) ? period.topPages.map((page) => ({ ...page })) : [],
+    engagement: period.engagement ? { ...period.engagement } : null,
+  };
+}
+
+export function assembleInsightsSnapshot({
+  previous,
+  now = new Date(),
+  appInsightsOk,
+  clarityOk,
+  periods,
+  clarity,
+}) {
+  if (!appInsightsOk && !clarityOk) {
+    return {
+      write: false,
+      reason: "No live insights source succeeded. Leaving the public snapshot unchanged.",
+    };
+  }
+
+  const nextPeriods = {};
+  if (appInsightsOk) {
+    Object.assign(nextPeriods, periods ?? {});
+  } else if (hasUsablePageViewSnapshot(previous)) {
+    for (const id of Object.keys(PERIODS)) {
+      const bounds = periodBounds(PERIODS[id].days, now);
+      nextPeriods[id] = { ...clonePeriod(previous.periods[id]), start: bounds.start, end: bounds.end };
+    }
+  } else {
+    return {
+      write: false,
+      reason:
+        "Application Insights did not return page views, and there is no previous successful page-view snapshot to keep. Leaving the public snapshot unchanged.",
+    };
+  }
+
+  const clarityDaily = mergeClarityDaily(
+    previous?.clarityDaily,
+    clarityOk ? clarity : null,
+    isoDate(now),
+  );
+  for (const id of Object.keys(PERIODS)) {
+    if (!nextPeriods[id]) nextPeriods[id] = emptyPeriod(PERIODS[id].days, now);
+    nextPeriods[id].engagement = engagementForPeriod(clarityDaily, nextPeriods[id].start, nextPeriods[id].end);
+    if ((!nextPeriods[id].topPages || nextPeriods[id].topPages.length === 0) && clarity?.topPages?.length) {
+      nextPeriods[id].topPages = clarity.topPages;
+    }
+  }
+
+  return {
+    write: true,
+    file: buildInsightsFile({
+      now,
+      appInsightsOk,
+      clarityOk,
+      periods: nextPeriods,
+      clarityDaily,
+    }),
   };
 }
 
