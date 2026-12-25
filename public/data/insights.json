@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T06:08:58.896Z",
+  "generatedAt": "2026-12-25T06:08:54.557Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "24h",
@@ -17,12 +17,12 @@
   },
   "periods": {
     "weekly": {
-      "start": "2026-12-18",
-      "end": "2026-12-24",
-      "pageViews": 228,
-      "sessions": 83,
-      "visitors": 61,
-      "avgLoadMs": 1258.6224489795918,
+      "start": "2026-12-19",
+      "end": "2026-12-25",
+      "pageViews": 235,
+      "sessions": 87,
+      "visitors": 64,
+      "avgLoadMs": 1269.4455445544554,
       "series": [
         {
           "date": "2026-12-18",
@@ -63,14 +63,20 @@
         {
           "date": "2026-12-24",
           "label": "Dec 24",
-          "pageViews": 18,
-          "sessions": 5
+          "pageViews": 23,
+          "sessions": 8
+        },
+        {
+          "date": "2026-12-25",
+          "label": "Dec 25",
+          "pageViews": 2,
+          "sessions": 1
         }
       ],
       "topPages": [
         {
           "path": "/",
-          "views": 220
+          "views": 227
         },
         {
           "path": "/).",
@@ -360,20 +366,20 @@
         }
       ],
       "engagement": {
-        "avgScrollDepth": 72.785,
+        "avgScrollDepth": 60,
         "avgEngagementSeconds": null,
         "rageClickRate": 0,
         "deadClickRate": 0,
-        "daysCovered": 2
+        "daysCovered": 3
       }
     },
     "monthly": {
-      "start": "2026-11-25",
-      "end": "2026-12-24",
-      "pageViews": 228,
-      "sessions": 83,
-      "visitors": 61,
-      "avgLoadMs": 1258.6224489795918,
+      "start": "2026-11-26",
+      "end": "2026-12-25",
+      "pageViews": 235,
+      "sessions": 87,
+      "visitors": 64,
+      "avgLoadMs": 1269.4455445544554,
       "series": [
         {
           "date": "2026-12-18",
@@ -414,14 +420,20 @@
         {
           "date": "2026-12-24",
           "label": "Dec 24",
-          "pageViews": 18,
-          "sessions": 5
+          "pageViews": 23,
+          "sessions": 8
+        },
+        {
+          "date": "2026-12-25",
+          "label": "Dec 25",
+          "pageViews": 2,
+          "sessions": 1
         }
       ],
       "topPages": [
         {
           "path": "/",
-          "views": 220
+          "views": 227
         },
         {
           "path": "/).",
@@ -711,20 +723,20 @@
         }
       ],
       "engagement": {
-        "avgScrollDepth": 72.785,
+        "avgScrollDepth": 60,
         "avgEngagementSeconds": null,
         "rageClickRate": 0,
         "deadClickRate": 0,
-        "daysCovered": 2
+        "daysCovered": 3
       }
     },
     "yearly": {
-      "start": "2025-12-25",
-      "end": "2026-12-24",
-      "pageViews": 228,
-      "sessions": 83,
-      "visitors": 61,
-      "avgLoadMs": 1258.6224489795918,
+      "start": "2025-12-26",
+      "end": "2026-12-25",
+      "pageViews": 235,
+      "sessions": 87,
+      "visitors": 64,
+      "avgLoadMs": 1269.4455445544554,
       "series": [
         {
           "date": "2026-12-14",
@@ -735,14 +747,14 @@
         {
           "date": "2026-12-21",
           "label": "Dec 21",
-          "pageViews": 106,
-          "sessions": 41
+          "pageViews": 113,
+          "sessions": 45
         }
       ],
       "topPages": [
         {
           "path": "/",
-          "views": 220
+          "views": 227
         },
         {
           "path": "/).",
@@ -1032,11 +1044,11 @@
         }
       ],
       "engagement": {
-        "avgScrollDepth": 72.785,
+        "avgScrollDepth": 60,
         "avgEngagementSeconds": null,
         "rageClickRate": 0,
         "deadClickRate": 0,
-        "daysCovered": 2
+        "daysCovered": 3
       }
     }
   },
@@ -1055,6 +1067,15 @@
       "sessions": 14,
       "pageViews": 0,
       "avgScrollDepth": 64.26,
+      "avgEngagementSeconds": null,
+      "rageClickRate": 0,
+      "deadClickRate": 0
+    },
+    {
+      "date": "2026-12-25",
+      "sessions": 13,
+      "pageViews": 0,
+      "avgScrollDepth": 34.43,
       "avgEngagementSeconds": null,
       "rageClickRate": 0,
       "deadClickRate": 0
