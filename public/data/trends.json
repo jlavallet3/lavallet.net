@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T12:07:25.938Z",
+  "generatedAt": "2026-12-27T00:15:15.678Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "12h",
@@ -55,10 +55,10 @@
     {
       "id": "open-models",
       "name": "Open models",
-      "score": 50,
-      "metric": 812,
+      "score": 48,
+      "metric": 745,
       "unit": "mean trend score",
-      "detail": "Mean Hugging Face trending score 812 · lead meta-models/Muse-Glimmer-1.5-30B",
+      "detail": "Mean Hugging Face trending score 745 · lead meta-models/Muse-Glimmer-1.5-30B",
       "delta": -2,
       "deltaBasis": "previous-run"
     },
@@ -66,9 +66,9 @@
       "id": "llm-agents",
       "name": "LLM & agent repos",
       "score": 76,
-      "metric": 222026,
+      "metric": 222205,
       "unit": "median stars",
-      "detail": "Median stars 222,026 · affaan-m/ECC",
+      "detail": "Median stars 222,205 · affaan-m/ECC",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -76,9 +76,9 @@
       "id": "dotnet",
       "name": ".NET ecosystem",
       "score": 63,
-      "metric": 21448,
+      "metric": 21450,
       "unit": "median stars",
-      "detail": "Median stars 21,448 · dotnet/aspnetcore",
+      "detail": "Median stars 21,450 · dotnet/aspnetcore",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -86,9 +86,9 @@
       "id": "fastapi",
       "name": "FastAPI & Python APIs",
       "score": 81,
-      "metric": 105712,
+      "metric": 105749,
       "unit": "median stars",
-      "detail": "Stars 105,712 · fastapi/fastapi",
+      "detail": "Stars 105,749 · fastapi/fastapi",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -105,11 +105,11 @@
     {
       "id": "hn-ai",
       "name": "HN AI front page",
-      "score": 75,
-      "metric": 3219,
+      "score": 74,
+      "metric": 3095,
       "unit": "front-page points",
-      "detail": "10 matching stories · 3,219 points",
-      "delta": 5,
+      "detail": "8 matching stories · 3,095 points",
+      "delta": -1,
       "deltaBasis": "previous-run"
     }
   ],
@@ -309,10 +309,81 @@
           "foundry": 73,
           "openModels": 50
         }
+      },
+      {
+        "label": "Dec 27",
+        "date": "2026-12-27",
+        "live": true,
+        "values": {
+          "dotnet": 63,
+          "fastapi": 81,
+          "foundry": 73,
+          "openModels": 48
+        }
       }
     ]
   },
   "stories": [
+    {
+      "id": "hn-51068225",
+      "title": "US bill would require identity checks to download certain AI models",
+      "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-26T23:38:35.000Z",
+      "score": 5,
+      "detail": "5 points"
+    },
+    {
+      "id": "hn-51067754",
+      "title": "Can AI Do Your Taxes? Not Quite Yet",
+      "url": "https://blog.colelabs.dev/posts/irs-solving-part1/",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-26T22:49:13.000Z",
+      "score": 11,
+      "detail": "11 points"
+    },
+    {
+      "id": "hn-51066902",
+      "title": "How Coding with AI Made Me a Dumber Software Engineer",
+      "url": "https://www.youtube.com/watch?v=WHIRZWgNsHo",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-26T21:27:34.000Z",
+      "score": 12,
+      "detail": "12 points"
+    },
+    {
+      "id": "hn-51066020",
+      "title": "zLLM: CPU, GPU and NVMe acceleration primitives for local LLMs (Apache-2.0",
+      "url": "https://github.com/MuhammadSadiyev/zllm",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-26T20:11:08.000Z",
+      "score": 7,
+      "detail": "7 points"
+    },
+    {
+      "id": "hn-51063812",
+      "title": "Ask HN: How are you hoping to build a business in the AI era?",
+      "url": "https://news.ycombinator.com/item?id=51063812",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-26T17:23:59.000Z",
+      "score": 161,
+      "detail": "161 points"
+    },
+    {
+      "id": "hn-51062875",
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-26T16:19:19.000Z",
+      "score": 724,
+      "detail": "724 points"
+    },
     {
       "id": "hn-51058031",
       "title": "Abandonment of safe medical advice by LLMs under patient resistance",
@@ -320,68 +391,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-26T06:21:09.000Z",
-      "score": 80,
-      "detail": "80 points"
-    },
-    {
-      "id": "hn-51056347",
-      "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
-      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-26T01:55:21.000Z",
-      "score": 89,
-      "detail": "89 points"
-    },
-    {
-      "id": "hn-51054983",
-      "title": "Evil Attractor States in LLMs",
-      "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-25T23:17:07.000Z",
-      "score": 215,
-      "detail": "215 points"
-    },
-    {
-      "id": "hn-51053188",
-      "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
-      "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-25T19:58:31.000Z",
-      "score": 408,
-      "detail": "408 points"
-    },
-    {
-      "id": "hn-51051727",
-      "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
-      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2026-12-25T17:35:19.000Z",
-      "score": 72,
-      "detail": "72 points"
-    },
-    {
-      "id": "hn-51050915",
-      "title": "Show HN: \"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
-      "url": "https://github.com/cr0sh/leo-public",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-25T16:15:17.000Z",
-      "score": 40,
-      "detail": "40 points"
-    },
-    {
-      "id": "hn-51050528",
-      "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
-      "url": "https://news.ycombinator.com/item?id=51050528",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-25T15:34:21.000Z",
-      "score": 321,
-      "detail": "321 points"
+      "score": 178,
+      "detail": "178 points"
     },
     {
       "id": "hn-51027595",
@@ -390,8 +401,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-23T19:17:45.000Z",
-      "score": 1951,
-      "detail": "1951 points"
+      "score": 1997,
+      "detail": "1997 points"
     },
     {
       "id": "rss-2c2361f",
@@ -470,8 +481,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-16T13:29:19.000Z",
-      "score": 2799,
-      "detail": "image-text-to-text · 2,799 likes · trend 932"
+      "score": 2851,
+      "detail": "image-text-to-text · 2,851 likes · trend 809"
     },
     {
       "id": "rss-f4ca8c0b",
@@ -499,7 +510,7 @@
       {
         "name": "affaan-m/ECC",
         "url": "https://github.com/affaan-m/ECC",
-        "stars": 329295,
+        "stars": 329755,
         "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor…",
         "language": "JavaScript",
         "bucket": "llm"
@@ -507,7 +518,7 @@
       {
         "name": "NousResearch/hermes-agent",
         "url": "https://github.com/NousResearch/hermes-agent",
-        "stars": 276337,
+        "stars": 276457,
         "description": "The agent that grows with you",
         "language": "Python",
         "bucket": "llm"
@@ -515,7 +526,7 @@
       {
         "name": "fastapi/fastapi",
         "url": "https://github.com/fastapi/fastapi",
-        "stars": 105712,
+        "stars": 105749,
         "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
         "language": "Python",
         "bucket": "fastapi"
@@ -523,7 +534,7 @@
       {
         "name": "dotnet/aspnetcore",
         "url": "https://github.com/dotnet/aspnetcore",
-        "stars": 38611,
+        "stars": 38616,
         "description": "ASP.NET Core is a cross-platform .NET framework for building modern cloud-based web applications on Windows, Mac, or Linux.",
         "language": "C#",
         "bucket": "dotnet"
@@ -531,7 +542,7 @@
       {
         "name": "dotnet/maui",
         "url": "https://github.com/dotnet/maui",
-        "stars": 23328,
+        "stars": 23329,
         "description": ".NET MAUI is the .NET Multi-platform App UI, a framework for building native device applications spanning mobile, tablet, and desktop.",
         "language": "C#",
         "bucket": "dotnet"
@@ -539,7 +550,7 @@
       {
         "name": "Azure/azure-quickstart-templates",
         "url": "https://github.com/Azure/azure-quickstart-templates",
-        "stars": 14930,
+        "stars": 14929,
         "description": "Azure Quickstart Templates",
         "language": "Bicep",
         "bucket": "azure"
@@ -558,49 +569,49 @@
         "id": "meta-models/Muse-Glimmer-1.5-30B",
         "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
         "pipeline": "image-text-to-text",
-        "likes": 1966,
+        "likes": 2032,
         "downloads": 74938,
-        "trendingScore": 1128
+        "trendingScore": 941
       },
       {
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "pipeline": "image-text-to-text",
-        "likes": 2799,
+        "likes": 2851,
         "downloads": 49818,
-        "trendingScore": 932
+        "trendingScore": 809
       },
       {
         "id": "zai-org/GLM-5.4",
         "url": "https://huggingface.co/zai-org/GLM-5.4",
         "pipeline": "text-generation",
-        "likes": 886,
+        "likes": 949,
         "downloads": 11852,
-        "trendingScore": 773
-      },
-      {
-        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "pipeline": "image-text-to-text",
-        "likes": 5136,
-        "downloads": 222338,
-        "trendingScore": 687
+        "trendingScore": 807
       },
       {
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "pipeline": "image-text-to-text",
-        "likes": 11766,
+        "likes": 11840,
         "downloads": 552260,
-        "trendingScore": 686
+        "trendingScore": 657
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "pipeline": "image-text-to-text",
+        "likes": 5212,
+        "downloads": 222338,
+        "trendingScore": 645
       },
       {
         "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
         "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
         "pipeline": "text-generation",
-        "likes": 1104,
+        "likes": 1149,
         "downloads": 20602,
-        "trendingScore": 668
+        "trendingScore": 609
       }
     ]
   },
@@ -679,10 +690,10 @@
   "synthesis": {
     "note": "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
     "bullets": [
-      "FastAPI & Python APIs leads this snapshot at index 81. Stars 105,712 · fastapi/fastapi.",
-      "Highest Hugging Face trend in the pull: meta-models/Muse-Glimmer-1.5-30B (1,966 likes, trend 1128).",
-      "Heaviest public repo in the sample: affaan-m/ECC (329,295 stars).",
-      "Latest story in the mix: “Abandonment of safe medical advice by LLMs under patient resistance” (Hacker News)."
+      "FastAPI & Python APIs leads this snapshot at index 81. Stars 105,749 · fastapi/fastapi.",
+      "Highest Hugging Face trend in the pull: meta-models/Muse-Glimmer-1.5-30B (2,032 likes, trend 941).",
+      "Heaviest public repo in the sample: affaan-m/ECC (329,755 stars).",
+      "Latest story in the mix: “US bill would require identity checks to download certain AI models” (Hacker News)."
     ]
   }
 }
