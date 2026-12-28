@@ -1,12 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T12:07:58.321Z",
+  "generatedAt": "2026-12-28T00:15:21.666Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "12h",
     "script": "scripts/fetch-trends.mjs"
   },
-  "warnings": [],
+  "warnings": [
+    "GitHub search (llm) failed: 403 https://api.github.com/search/repositories?q=topic%3Allm%20stars%3A%3E15000&sort=stars&order=desc&per_page=6 {\"message\":\"API rate limit exceeded for 172.134.220.20. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation f",
+    "GitHub search (fastapi) failed: 403 https://api.github.com/search/repositories?q=topic%3Afastapi%20language%3APython%20stars%3A%3E5000&sort=stars&order=desc&per_page=6 {\"message\":\"API rate limit exceeded for 172.134.220.20. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation f",
+    "GitHub search (dotnet) failed: 403 https://api.github.com/search/repositories?q=org%3Adotnet%20stars%3A%3E3000&sort=stars&order=desc&per_page=6 {\"message\":\"API rate limit exceeded for 172.134.220.20. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation f",
+    "GitHub search (azure) failed: 403 https://api.github.com/search/repositories?q=org%3AAzure%20stars%3A%3E800&sort=stars&order=desc&per_page=6 {\"message\":\"API rate limit exceeded for 172.134.220.20. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation f",
+    "Reused the previous momentum index because this run was short on signals."
+  ],
   "sources": [
     {
       "id": "hackernews",
@@ -18,7 +24,7 @@
       "id": "github",
       "label": "GitHub",
       "url": "https://github.com/explore",
-      "ok": true
+      "ok": false
     },
     {
       "id": "huggingface",
@@ -320,10 +326,51 @@
           "foundry": 73,
           "openModels": 47
         }
+      },
+      {
+        "label": "Dec 28",
+        "date": "2026-12-28",
+        "live": true,
+        "values": {
+          "dotnet": 63,
+          "fastapi": 81,
+          "foundry": 73,
+          "openModels": 47
+        }
       }
     ]
   },
   "stories": [
+    {
+      "id": "hn-51077249",
+      "title": "AI debt insurance cost surges to record level",
+      "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-27T19:28:49.000Z",
+      "score": 156,
+      "detail": "156 points"
+    },
+    {
+      "id": "hn-51074534",
+      "title": "Dedicated Cryptanalysis Safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-27T15:01:07.000Z",
+      "score": 166,
+      "detail": "166 points"
+    },
+    {
+      "id": "hn-51073598",
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-27T13:29:24.000Z",
+      "score": 339,
+      "detail": "339 points"
+    },
     {
       "id": "hn-51072023",
       "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
@@ -331,8 +378,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-27T09:16:39.000Z",
-      "score": 136,
-      "detail": "136 points"
+      "score": 496,
+      "detail": "496 points"
     },
     {
       "id": "hn-51070459",
@@ -341,18 +388,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-27T04:46:00.000Z",
-      "score": 62,
-      "detail": "62 points"
-    },
-    {
-      "id": "hn-51066020",
-      "title": "zLLM: CPU, GPU and NVMe acceleration primitives for local LLMs (Apache-2.0",
-      "url": "https://github.com/MuhammadSadiyev/zllm",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-26T20:11:08.000Z",
-      "score": 26,
-      "detail": "26 points"
+      "score": 140,
+      "detail": "140 points"
     },
     {
       "id": "hn-51063812",
@@ -361,8 +398,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-26T17:23:59.000Z",
-      "score": 194,
-      "detail": "194 points"
+      "score": 214,
+      "detail": "214 points"
     },
     {
       "id": "hn-51062875",
@@ -371,18 +408,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-26T16:19:19.000Z",
-      "score": 1068,
-      "detail": "1068 points"
-    },
-    {
-      "id": "hn-51058031",
-      "title": "Abandonment of safe medical advice by LLMs under patient resistance",
-      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-26T06:21:09.000Z",
-      "score": 213,
-      "detail": "213 points"
+      "score": 1169,
+      "detail": "1169 points"
     },
     {
       "id": "hn-51027595",
@@ -391,8 +418,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2026-12-23T19:17:45.000Z",
-      "score": 2003,
-      "detail": "2003 points"
+      "score": 2004,
+      "detail": "2004 points"
     },
     {
       "id": "rss-2c2361f",
@@ -471,8 +498,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-16T13:29:19.000Z",
-      "score": 2887,
-      "detail": "image-text-to-text · 2,887 likes · trend 754"
+      "score": 2961,
+      "detail": "image-text-to-text · 2,961 likes · trend 697"
     },
     {
       "id": "rss-f4ca8c0b",
@@ -491,16 +518,6 @@
       "source": "Microsoft Foundry Blog",
       "tag": "Microsoft / Azure AI",
       "publishedAt": "2026-12-15T17:00:08.000Z",
-      "score": null,
-      "detail": null
-    },
-    {
-      "id": "rss-e98dd2ff",
-      "title": "Foundry Local, ONNX Runtime, and Olive repository update",
-      "url": "https://devblogs.microsoft.com/foundry/foundry-local-repository-update/",
-      "source": "Microsoft Foundry Blog",
-      "tag": "Microsoft / Azure AI",
-      "publishedAt": "2026-12-15T02:05:21.000Z",
       "score": null,
       "detail": null
     }
@@ -566,52 +583,52 @@
     ],
     "models": [
       {
-        "id": "meta-models/Muse-Glimmer-1.5-30B",
-        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-        "pipeline": "image-text-to-text",
-        "likes": 2092,
-        "downloads": 74938,
-        "trendingScore": 869
-      },
-      {
         "id": "zai-org/GLM-5.4",
         "url": "https://huggingface.co/zai-org/GLM-5.4",
         "pipeline": "text-generation",
-        "likes": 999,
-        "downloads": 11852,
-        "trendingScore": 833
+        "likes": 1063,
+        "downloads": 14124,
+        "trendingScore": 873
+      },
+      {
+        "id": "meta-models/Muse-Glimmer-1.5-30B",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+        "pipeline": "image-text-to-text",
+        "likes": 2169,
+        "downloads": 83905,
+        "trendingScore": 796
       },
       {
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
         "pipeline": "image-text-to-text",
-        "likes": 2887,
-        "downloads": 49818,
-        "trendingScore": 754
+        "likes": 2961,
+        "downloads": 52407,
+        "trendingScore": 697
       },
       {
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "pipeline": "image-text-to-text",
-        "likes": 11889,
-        "downloads": 552260,
-        "trendingScore": 619
+        "likes": 11972,
+        "downloads": 567520,
+        "trendingScore": 609
       },
       {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "pipeline": "image-text-to-text",
-        "likes": 5255,
-        "downloads": 222338,
-        "trendingScore": 605
+        "likes": 5318,
+        "downloads": 235891,
+        "trendingScore": 561
       },
       {
-        "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "id": "FermionResearch/Neutrino-2",
+        "url": "https://huggingface.co/FermionResearch/Neutrino-2",
         "pipeline": "text-generation",
-        "likes": 1182,
-        "downloads": 20602,
-        "trendingScore": 577
+        "likes": 625,
+        "downloads": 12050,
+        "trendingScore": 521
       }
     ]
   },
@@ -691,9 +708,9 @@
     "note": "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
     "bullets": [
       "FastAPI & Python APIs leads this snapshot at index 81. Stars 105,778 · fastapi/fastapi.",
-      "Highest Hugging Face trend in the pull: meta-models/Muse-Glimmer-1.5-30B (2,092 likes, trend 869).",
+      "Highest Hugging Face trend in the pull: zai-org/GLM-5.4 (1,063 likes, trend 873).",
       "Heaviest public repo in the sample: affaan-m/ECC (330,053 stars).",
-      "Latest story in the mix: “Japan's word of the year is 'gyurareru', a term for losing your job to AI” (Hacker News)."
+      "Latest story in the mix: “AI debt insurance cost surges to record level” (Hacker News)."
     ]
   }
 }
