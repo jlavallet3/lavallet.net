@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T06:08:16.626Z",
+  "generatedAt": "2026-12-28T06:12:10.664Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "24h",
@@ -17,24 +17,18 @@
   },
   "periods": {
     "weekly": {
-      "start": "2026-12-21",
-      "end": "2026-12-27",
-      "pageViews": 179,
-      "sessions": 73,
-      "visitors": 56,
-      "avgLoadMs": 1381.5294117647059,
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "pageViews": 136,
+      "sessions": 59,
+      "visitors": 48,
+      "avgLoadMs": 1592.359375,
       "series": [
-        {
-          "date": "2026-12-20",
-          "label": "Dec 20",
-          "pageViews": 39,
-          "sessions": 13
-        },
         {
           "date": "2026-12-21",
           "label": "Dec 21",
-          "pageViews": 22,
-          "sessions": 10
+          "pageViews": 10,
+          "sessions": 5
         },
         {
           "date": "2026-12-22",
@@ -69,14 +63,20 @@
         {
           "date": "2026-12-27",
           "label": "Dec 27",
-          "pageViews": 2,
-          "sessions": 1
+          "pageViews": 6,
+          "sessions": 3
+        },
+        {
+          "date": "2026-12-28",
+          "label": "Dec 28",
+          "pageViews": 4,
+          "sessions": 2
         }
       ],
       "topPages": [
         {
           "path": "/",
-          "views": 171
+          "views": 128
         },
         {
           "path": "/).",
@@ -94,10 +94,6 @@
         },
         {
           "path": "/clicks/sections/insights/open",
-          "clicks": 3
-        },
-        {
-          "path": "/clicks/github",
           "clicks": 3
         },
         {
@@ -130,6 +126,10 @@
         },
         {
           "path": "/clicks/sections/about/close",
+          "clicks": 1
+        },
+        {
+          "path": "/clicks/github",
           "clicks": 1
         },
         {
@@ -366,20 +366,20 @@
         }
       ],
       "engagement": {
-        "avgScrollDepth": 46.58,
+        "avgScrollDepth": 42.846666666666664,
         "avgEngagementSeconds": null,
         "rageClickRate": 0,
         "deadClickRate": 0,
-        "daysCovered": 5
+        "daysCovered": 6
       }
     },
     "monthly": {
-      "start": "2026-11-28",
-      "end": "2026-12-27",
-      "pageViews": 262,
-      "sessions": 102,
-      "visitors": 78,
-      "avgLoadMs": 1367.58407079646,
+      "start": "2026-11-29",
+      "end": "2026-12-28",
+      "pageViews": 270,
+      "sessions": 106,
+      "visitors": 81,
+      "avgLoadMs": 1365.888888888889,
       "series": [
         {
           "date": "2026-12-18",
@@ -438,14 +438,20 @@
         {
           "date": "2026-12-27",
           "label": "Dec 27",
-          "pageViews": 2,
-          "sessions": 1
+          "pageViews": 6,
+          "sessions": 3
+        },
+        {
+          "date": "2026-12-28",
+          "label": "Dec 28",
+          "pageViews": 4,
+          "sessions": 2
         }
       ],
       "topPages": [
         {
           "path": "/",
-          "views": 254
+          "views": 262
         },
         {
           "path": "/).",
@@ -735,20 +741,20 @@
         }
       ],
       "engagement": {
-        "avgScrollDepth": 46.58,
+        "avgScrollDepth": 42.846666666666664,
         "avgEngagementSeconds": null,
         "rageClickRate": 0,
         "deadClickRate": 0,
-        "daysCovered": 5
+        "daysCovered": 6
       }
     },
     "yearly": {
-      "start": "2025-12-28",
-      "end": "2026-12-27",
-      "pageViews": 262,
-      "sessions": 102,
-      "visitors": 78,
-      "avgLoadMs": 1367.58407079646,
+      "start": "2025-12-29",
+      "end": "2026-12-28",
+      "pageViews": 270,
+      "sessions": 106,
+      "visitors": 81,
+      "avgLoadMs": 1365.888888888889,
       "series": [
         {
           "date": "2026-12-14",
@@ -759,14 +765,20 @@
         {
           "date": "2026-12-21",
           "label": "Dec 21",
-          "pageViews": 140,
-          "sessions": 60
+          "pageViews": 144,
+          "sessions": 62
+        },
+        {
+          "date": "2026-12-28",
+          "label": "Dec 28",
+          "pageViews": 4,
+          "sessions": 2
         }
       ],
       "topPages": [
         {
           "path": "/",
-          "views": 254
+          "views": 262
         },
         {
           "path": "/).",
@@ -1056,11 +1068,11 @@
         }
       ],
       "engagement": {
-        "avgScrollDepth": 46.58,
+        "avgScrollDepth": 42.846666666666664,
         "avgEngagementSeconds": null,
         "rageClickRate": 0,
         "deadClickRate": 0,
-        "daysCovered": 5
+        "daysCovered": 6
       }
     }
   },
@@ -1106,6 +1118,15 @@
       "sessions": 10,
       "pageViews": 0,
       "avgScrollDepth": 25.3,
+      "avgEngagementSeconds": null,
+      "rageClickRate": 0,
+      "deadClickRate": 0
+    },
+    {
+      "date": "2026-12-28",
+      "sessions": 11,
+      "pageViews": 0,
+      "avgScrollDepth": 24.18,
       "avgEngagementSeconds": null,
       "rageClickRate": 0,
       "deadClickRate": 0
