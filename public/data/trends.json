@@ -1,12 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T12:08:22.003Z",
+  "generatedAt": "2026-12-29T00:15:07.511Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "12h",
     "script": "scripts/fetch-trends.mjs"
   },
-  "warnings": [],
+  "warnings": [
+    "GitHub search (llm) failed: 403 https://api.github.com/search/repositories?q=topic%3Allm%20stars%3A%3E15000&sort=stars&order=desc&per_page=6 {\"message\":\"API rate limit exceeded for 172.182.224.167. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation ",
+    "GitHub search (fastapi) failed: 403 https://api.github.com/search/repositories?q=topic%3Afastapi%20language%3APython%20stars%3A%3E5000&sort=stars&order=desc&per_page=6 {\"message\":\"API rate limit exceeded for 172.182.224.167. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation ",
+    "GitHub search (dotnet) failed: 403 https://api.github.com/search/repositories?q=org%3Adotnet%20stars%3A%3E3000&sort=stars&order=desc&per_page=6 {\"message\":\"API rate limit exceeded for 172.182.224.167. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation ",
+    "GitHub search (azure) failed: 403 https://api.github.com/search/repositories?q=org%3AAzure%20stars%3A%3E800&sort=stars&order=desc&per_page=6 {\"message\":\"API rate limit exceeded for 172.182.224.167. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation ",
+    "Reused the previous momentum index because this run was short on signals."
+  ],
   "sources": [
     {
       "id": "hackernews",
@@ -18,7 +24,7 @@
       "id": "github",
       "label": "GitHub",
       "url": "https://github.com/explore",
-      "ok": true
+      "ok": false
     },
     {
       "id": "huggingface",
@@ -331,10 +337,81 @@
           "foundry": 73,
           "openModels": 46
         }
+      },
+      {
+        "label": "Dec 29",
+        "date": "2026-12-29",
+        "live": true,
+        "values": {
+          "dotnet": 63,
+          "fastapi": 81,
+          "foundry": 73,
+          "openModels": 46
+        }
       }
     ]
   },
   "stories": [
+    {
+      "id": "hn-51093899",
+      "title": "Fraude – Anthropic Wall of Shame",
+      "url": "https://edison-land.github.io/fraude/?lang=en",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-28T20:39:57.000Z",
+      "score": 292,
+      "detail": "292 points"
+    },
+    {
+      "id": "hn-51093851",
+      "title": "Check if Claude's trojan ran on your device",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-28T20:36:56.000Z",
+      "score": 548,
+      "detail": "548 points"
+    },
+    {
+      "id": "hn-51093131",
+      "title": "The Mind of a DeepSeek Engineer",
+      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-28T19:51:59.000Z",
+      "score": 226,
+      "detail": "226 points"
+    },
+    {
+      "id": "hn-51086720",
+      "title": "FastAPI now supports MCP (powered by FastMCP)",
+      "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-28T12:43:26.000Z",
+      "score": 193,
+      "detail": "193 points"
+    },
+    {
+      "id": "hn-51086663",
+      "title": "SomebodyGPT – Humans Replace AI",
+      "url": "https://somebodygpt.com/",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-28T12:39:41.000Z",
+      "score": 374,
+      "detail": "374 points"
+    },
+    {
+      "id": "hn-51086611",
+      "title": "Anthropic is stealing researchers' work and banning their accounts?",
+      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-28T12:36:17.000Z",
+      "score": 1761,
+      "detail": "1761 points"
+    },
     {
       "id": "hn-51080837",
       "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
@@ -342,18 +419,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-28T02:32:15.000Z",
-      "score": 1650,
-      "detail": "1650 points"
-    },
-    {
-      "id": "hn-51079804",
-      "title": "AI in 2050: Three obsessions and a utopia",
-      "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2026-12-28T00:19:36.000Z",
-      "score": 147,
-      "detail": "147 points"
+      "score": 2843,
+      "detail": "2843 points"
     },
     {
       "id": "hn-51079241",
@@ -362,58 +429,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-27T23:05:55.000Z",
-      "score": 462,
-      "detail": "462 points"
-    },
-    {
-      "id": "hn-51077249",
-      "title": "AI debt insurance cost surges to record level",
-      "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2026-12-27T19:28:49.000Z",
-      "score": 226,
-      "detail": "226 points"
-    },
-    {
-      "id": "hn-51073598",
-      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2026-12-27T13:29:24.000Z",
-      "score": 412,
-      "detail": "412 points"
-    },
-    {
-      "id": "hn-51072023",
-      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-      "url": "https://www.nippon.com/en/articles/-/58275",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2026-12-27T09:16:39.000Z",
-      "score": 552,
-      "detail": "552 points"
-    },
-    {
-      "id": "hn-51070459",
-      "title": "Intel GPU D270: Software Ready for Evolving AI Models",
-      "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-27T04:46:00.000Z",
-      "score": 145,
-      "detail": "145 points"
-    },
-    {
-      "id": "hn-51062875",
-      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-26T16:19:19.000Z",
-      "score": 1184,
-      "detail": "1184 points"
+      "score": 585,
+      "detail": "585 points"
     },
     {
       "id": "rss-2c2361f",
@@ -482,8 +499,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-17T03:48:21.000Z",
-      "score": 849,
-      "detail": "automatic-speech-recognition · 849 likes · trend 659"
+      "score": 1106,
+      "detail": "automatic-speech-recognition · 1,106 likes · trend 863"
     },
     {
       "id": "rss-c47eac9e",
@@ -580,49 +597,49 @@
         "id": "zai-org/GLM-5.4",
         "url": "https://huggingface.co/zai-org/GLM-5.4",
         "pipeline": "text-generation",
-        "likes": 1129,
-        "downloads": 14124,
-        "trendingScore": 916
-      },
-      {
-        "id": "meta-models/Muse-Glimmer-1.5-30B",
-        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-        "pipeline": "image-text-to-text",
-        "likes": 2232,
-        "downloads": 83905,
-        "trendingScore": 730
+        "likes": 1201,
+        "downloads": 16497,
+        "trendingScore": 953
       },
       {
         "id": "TelegramMessenger/TinyASR",
         "url": "https://huggingface.co/TelegramMessenger/TinyASR",
         "pipeline": "automatic-speech-recognition",
-        "likes": 849,
+        "likes": 1106,
         "downloads": 0,
-        "trendingScore": 659
+        "trendingScore": 863
       },
       {
-        "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-        "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "id": "meta-models/Muse-Glimmer-1.5-30B",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
         "pipeline": "image-text-to-text",
-        "likes": 3003,
-        "downloads": 52407,
-        "trendingScore": 655
+        "likes": 2284,
+        "downloads": 90848,
+        "trendingScore": 679
       },
       {
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "pipeline": "image-text-to-text",
-        "likes": 12042,
-        "downloads": 567520,
-        "trendingScore": 604
+        "likes": 12141,
+        "downloads": 582664,
+        "trendingScore": 592
+      },
+      {
+        "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "pipeline": "image-text-to-text",
+        "likes": 3068,
+        "downloads": 55069,
+        "trendingScore": 590
       },
       {
         "id": "FermionResearch/Neutrino-2",
         "url": "https://huggingface.co/FermionResearch/Neutrino-2",
         "pipeline": "text-generation",
-        "likes": 661,
-        "downloads": 12050,
-        "trendingScore": 549
+        "likes": 708,
+        "downloads": 14797,
+        "trendingScore": 574
       }
     ]
   },
@@ -702,9 +719,9 @@
     "note": "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
     "bullets": [
       "HN AI front page leads this snapshot at index 84. 10 matching stories · 4,933 points.",
-      "Highest Hugging Face trend in the pull: zai-org/GLM-5.4 (1,129 likes, trend 916).",
+      "Highest Hugging Face trend in the pull: zai-org/GLM-5.4 (1,201 likes, trend 953).",
       "Heaviest public repo in the sample: affaan-m/ECC (330,716 stars).",
-      "Latest story in the mix: “Anthropic engineer confirms putting a trojan in Claude Desktop” (Hacker News)."
+      "Latest story in the mix: “Fraude – Anthropic Wall of Shame” (Hacker News)."
     ]
   }
 }
