@@ -140,9 +140,21 @@ export function ProjectsSection() {
   );
 }
 
+function statusChipClass(status: ProjectStatus): string {
+  switch (status) {
+    case "Live":
+      return "chip chip-live";
+    case "Preview":
+      return "chip chip-preview";
+    case "In Progress":
+      return "chip chip-progress";
+    case "Planned":
+      return "chip";
+  }
+}
+
 function StatusBadge({ status }: { status: ProjectStatus }) {
-  const tone = status === "Live" ? "chip chip-live" : status === "In Progress" ? "chip chip-progress" : "chip";
-  return <span className={`${tone} shrink-0 whitespace-nowrap`}>{status}</span>;
+  return <span className={`${statusChipClass(status)} shrink-0 whitespace-nowrap`}>{status}</span>;
 }
 
 function ArchitectureDialog({ project, onClose }: { project: Project; onClose: () => void }) {
