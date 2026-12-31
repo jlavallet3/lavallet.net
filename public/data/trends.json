@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T00:13:45.936Z",
+  "generatedAt": "2026-12-31T12:08:09.097Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "12h",
@@ -55,10 +55,10 @@
     {
       "id": "open-models",
       "name": "Open models",
-      "score": 53,
-      "metric": 917,
+      "score": 54,
+      "metric": 975,
       "unit": "mean trend score",
-      "detail": "Mean Hugging Face trending score 917 · lead TelegramMessenger/TinyASR",
+      "detail": "Mean Hugging Face trending score 975 · lead TelegramMessenger/TinyASR",
       "delta": 1,
       "deltaBasis": "previous-run"
     },
@@ -66,9 +66,9 @@
       "id": "llm-agents",
       "name": "LLM & agent repos",
       "score": 76,
-      "metric": 224519,
+      "metric": 224943,
       "unit": "median stars",
-      "detail": "Median stars 224,519 · affaan-m/ECC",
+      "detail": "Median stars 224,943 · affaan-m/ECC",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -76,9 +76,9 @@
       "id": "dotnet",
       "name": ".NET ecosystem",
       "score": 63,
-      "metric": 21454,
+      "metric": 21456,
       "unit": "median stars",
-      "detail": "Median stars 21,454 · dotnet/aspnetcore",
+      "detail": "Median stars 21,456 · dotnet/aspnetcore",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -86,9 +86,9 @@
       "id": "fastapi",
       "name": "FastAPI & Python APIs",
       "score": 81,
-      "metric": 105955,
+      "metric": 105972,
       "unit": "median stars",
-      "detail": "Stars 105,955 · fastapi/fastapi",
+      "detail": "Stars 105,972 · fastapi/fastapi",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -105,11 +105,11 @@
     {
       "id": "hn-ai",
       "name": "HN AI front page",
-      "score": 74,
-      "metric": 3060,
+      "score": 75,
+      "metric": 3183,
       "unit": "front-page points",
-      "detail": "10 matching stories · 3,060 points",
-      "delta": -14,
+      "detail": "9 matching stories · 3,183 points",
+      "delta": 1,
       "deltaBasis": "previous-run"
     }
   ],
@@ -340,41 +340,71 @@
           "dotnet": 63,
           "fastapi": 81,
           "foundry": 73,
-          "openModels": 53
+          "openModels": 54
         }
       }
     ]
   },
   "stories": [
     {
-      "id": "hn-51125001",
-      "title": "AI is taking away my vacation",
-      "url": "https://mikolajbiernat.com/blog/ai-is-taking-away-my-vacation",
+      "id": "hn-51130327",
+      "title": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
+      "url": "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite",
       "source": "Hacker News",
       "tag": "Dev Tools",
-      "publishedAt": "2026-12-30T21:55:23.000Z",
-      "score": 21,
-      "detail": "21 points"
+      "publishedAt": "2026-12-31T09:16:33.000Z",
+      "score": 188,
+      "detail": "188 points"
     },
     {
-      "id": "hn-51123829",
-      "title": "AI Memorized the Internet. That's Not Intelligence. – Yann LeCun [video]",
-      "url": "https://www.youtube.com/watch?v=HjKRaty1dU4",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2026-12-30T20:20:51.000Z",
-      "score": 37,
-      "detail": "37 points"
-    },
-    {
-      "id": "hn-51122781",
-      "title": "The 'No Claude' license hit 25,000 GitHub stars in 10 days, updated",
-      "url": "https://thenewstack.io/no-claude-license-mitnc/",
+      "id": "hn-51130170",
+      "title": "Claude Sift Beacon Evidence",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
       "source": "Hacker News",
       "tag": "Models & Agents",
-      "publishedAt": "2026-12-30T19:10:42.000Z",
-      "score": 31,
-      "detail": "31 points"
+      "publishedAt": "2026-12-31T08:50:46.000Z",
+      "score": 428,
+      "detail": "428 points"
+    },
+    {
+      "id": "hn-51129875",
+      "title": "California outlaws free AI tools that won't tag your pictures",
+      "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2026-12-31T08:00:01.000Z",
+      "score": 114,
+      "detail": "114 points"
+    },
+    {
+      "id": "hn-51129192",
+      "title": "Anthropic Claude Desktop Privacy Class Action",
+      "url": "https://www.hallattorneys.com/anthropic",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-31T06:05:19.000Z",
+      "score": 43,
+      "detail": "43 points"
+    },
+    {
+      "id": "hn-51128612",
+      "title": "Request Your Claude Data",
+      "url": "https://declauding.org/",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-31T04:22:03.000Z",
+      "score": 270,
+      "detail": "270 points"
+    },
+    {
+      "id": "hn-51127182",
+      "title": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2026-12-31T01:14:32.000Z",
+      "score": 547,
+      "detail": "547 points"
     },
     {
       "id": "hn-51121955",
@@ -383,8 +413,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-30T18:09:34.000Z",
-      "score": 421,
-      "detail": "421 points"
+      "score": 532,
+      "detail": "532 points"
     },
     {
       "id": "hn-51120884",
@@ -393,38 +423,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-30T16:38:29.000Z",
-      "score": 663,
-      "detail": "663 points"
-    },
-    {
-      "id": "hn-51115249",
-      "title": "Beating Neural Nets with Code",
-      "url": "https://trinkle23897.github.io/beating-neural-nets/",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2026-12-30T06:35:19.000Z",
-      "score": 313,
-      "detail": "313 points"
-    },
-    {
-      "id": "hn-51114459",
-      "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
-      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-30T04:39:27.000Z",
-      "score": 1356,
-      "detail": "1356 points"
-    },
-    {
-      "id": "hn-51102137",
-      "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-      "url": "https://github.com/colombo-77/trapman",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-29T11:30:35.000Z",
-      "score": 189,
-      "detail": "189 points"
+      "score": 1053,
+      "detail": "1053 points"
     },
     {
       "id": "hf-22688e7c",
@@ -433,8 +433,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-28T07:14:29.000Z",
-      "score": 724,
-      "detail": "any-to-any · 724 likes · trend 614"
+      "score": 884,
+      "detail": "any-to-any · 884 likes · trend 731"
     },
     {
       "id": "hf-c7f7320c",
@@ -443,8 +443,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-23T13:48:21.000Z",
-      "score": 1165,
-      "detail": "text-generation · 1,165 likes · trend 696"
+      "score": 1210,
+      "detail": "text-generation · 1,210 likes · trend 658"
     },
     {
       "id": "rss-2c2361f",
@@ -513,8 +513,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-17T03:48:21.000Z",
-      "score": 3064,
-      "detail": "automatic-speech-recognition · 3,064 likes · trend 2496"
+      "score": 3468,
+      "detail": "automatic-speech-recognition · 3,468 likes · trend 2838"
     },
     {
       "id": "rss-c47eac9e",
@@ -532,7 +532,7 @@
       {
         "name": "affaan-m/ECC",
         "url": "https://github.com/affaan-m/ECC",
-        "stars": 332250,
+        "stars": 332472,
         "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor…",
         "language": "JavaScript",
         "bucket": "llm"
@@ -540,7 +540,7 @@
       {
         "name": "NousResearch/hermes-agent",
         "url": "https://github.com/NousResearch/hermes-agent",
-        "stars": 278210,
+        "stars": 278481,
         "description": "The agent that grows with you",
         "language": "Python",
         "bucket": "llm"
@@ -548,7 +548,7 @@
       {
         "name": "fastapi/fastapi",
         "url": "https://github.com/fastapi/fastapi",
-        "stars": 105955,
+        "stars": 105972,
         "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
         "language": "Python",
         "bucket": "fastapi"
@@ -556,7 +556,7 @@
       {
         "name": "dotnet/aspnetcore",
         "url": "https://github.com/dotnet/aspnetcore",
-        "stars": 38608,
+        "stars": 38610,
         "description": "ASP.NET Core is a cross-platform .NET framework for building modern cloud-based web applications on Windows, Mac, or Linux.",
         "language": "C#",
         "bucket": "dotnet"
@@ -580,7 +580,7 @@
       {
         "name": "Azure/Azure-Sentinel",
         "url": "https://github.com/Azure/Azure-Sentinel",
-        "stars": 6311,
+        "stars": 6313,
         "description": "Cloud-native SIEM for intelligent security analytics for your entire enterprise.",
         "language": "HTML",
         "bucket": "azure"
@@ -591,131 +591,131 @@
         "id": "TelegramMessenger/TinyASR",
         "url": "https://huggingface.co/TelegramMessenger/TinyASR",
         "pipeline": "automatic-speech-recognition",
-        "likes": 3064,
+        "likes": 3468,
         "downloads": 0,
-        "trendingScore": 2496
-      },
-      {
-        "id": "FermionResearch/Neutrino-2",
-        "url": "https://huggingface.co/FermionResearch/Neutrino-2",
-        "pipeline": "text-generation",
-        "likes": 1165,
-        "downloads": 19361,
-        "trendingScore": 696
+        "trendingScore": 2838
       },
       {
         "id": "openbmb/MiniCPM-o-5_5",
         "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
         "pipeline": "any-to-any",
-        "likes": 724,
+        "likes": 884,
         "downloads": 702,
-        "trendingScore": 614
+        "trendingScore": 731
       },
       {
-        "id": "zai-org/GLM-5.4",
-        "url": "https://huggingface.co/zai-org/GLM-5.4",
+        "id": "FermionResearch/Neutrino-2",
+        "url": "https://huggingface.co/FermionResearch/Neutrino-2",
         "pipeline": "text-generation",
-        "likes": 1423,
-        "downloads": 23342,
-        "trendingScore": 576
+        "likes": 1210,
+        "downloads": 19361,
+        "trendingScore": 658
       },
       {
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "pipeline": "image-text-to-text",
-        "likes": 12487,
+        "likes": 12587,
         "downloads": 620206,
-        "trendingScore": 566
+        "trendingScore": 572
       },
       {
         "id": "meta-models/Muse-Glimmer-1.5-30B",
         "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
         "pipeline": "image-text-to-text",
-        "likes": 2529,
+        "likes": 2585,
         "downloads": 106653,
-        "trendingScore": 555
+        "trendingScore": 535
+      },
+      {
+        "id": "sand-ai/MAGI-2",
+        "url": "https://huggingface.co/sand-ai/MAGI-2",
+        "pipeline": "text-to-video",
+        "likes": 661,
+        "downloads": 1113,
+        "trendingScore": 518
       }
     ]
   },
   "modelPopularity": {
     "source": "openrouter",
-    "windowStart": "2026-11-30",
-    "windowEnd": "2026-12-29",
-    "sourceUrl": "https://openrouter.ai/api/v1/datasets/exports/rankings-daily/2026-12-30.csv",
+    "windowStart": "2026-12-01",
+    "windowEnd": "2026-12-30",
+    "sourceUrl": "https://openrouter.ai/api/v1/datasets/exports/rankings-daily/2026-12-31.csv",
     "models": [
       {
         "id": "deepseek/deepseek-v4.1-flash-20261214",
         "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
         "author": "deepseek",
         "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-        "tokens": 263986783566142,
-        "share": 0.22407433248432623
+        "tokens": 284541500225194,
+        "share": 0.2401124679495718
       },
       {
         "id": "deepseek/deepseek-v4.1-flash-20261017",
         "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
         "author": "deepseek",
         "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-        "tokens": 257594900809040,
-        "share": 0.21864884548544072
+        "tokens": 243870919608357,
+        "share": 0.20579229504993482
       },
       {
         "id": "deepseek/deepseek-v4.1-flash-20260910",
         "name": "DeepSeek: DeepSeek V4.1 Flash",
         "author": "deepseek",
         "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
-        "tokens": 50479720355923,
-        "share": 0.04284763612006687
+        "tokens": 49646523721898,
+        "share": 0.041894589458998
       },
       {
         "id": "z-ai/glm-5.3-flash-20260826",
         "name": "Z.ai: GLM 5.3 Flash",
         "author": "z-ai",
         "url": "https://openrouter.ai/z-ai/glm-5.3-flash",
-        "tokens": 44529353140690,
-        "share": 0.03779691144446625
+        "tokens": 43945643172401,
+        "share": 0.03708385887262628
       },
       {
         "id": "anthropic/claude-opus-5.5-20260921",
         "name": "Anthropic: Claude Opus 5.5",
         "author": "anthropic",
         "url": "https://openrouter.ai/anthropic/claude-opus-5.5",
-        "tokens": 35963805878002,
-        "share": 0.030526398658477193
+        "tokens": 35456295038060,
+        "share": 0.029920059109827302
       },
       {
         "id": "openai/gpt-6-luna-20260922",
         "name": "OpenAI: GPT-6 Luna",
         "author": "openai",
         "url": "https://openrouter.ai/openai/gpt-6-luna",
-        "tokens": 34021539792094,
-        "share": 0.028877785910416124
-      },
-      {
-        "id": "tencent/hy4-flash-20261116",
-        "name": "Tencent: Hy4 flash",
-        "author": "tencent",
-        "url": "https://openrouter.ai/tencent/hy4-flash",
-        "tokens": 27918431697224,
-        "share": 0.023697413416142964
+        "tokens": 33835594764899,
+        "share": 0.02855241909215941
       },
       {
         "id": "moonshotai/kimi-k3.1-pro-20261023",
         "name": "MoonshotAI: Kimi K3.1 Pro",
         "author": "moonshotai",
         "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-        "tokens": 25092473869645,
-        "share": 0.021298715249175957
+        "tokens": 25443538316828,
+        "share": 0.02147071964471962
+      },
+      {
+        "id": "tencent/hy4.1-flash-20261224",
+        "name": "Tencent: Hy4.1 flash",
+        "author": "tencent",
+        "url": "https://openrouter.ai/tencent/hy4.1-flash",
+        "tokens": 25373304844459,
+        "share": 0.021411452605044064
       }
     ]
   },
   "synthesis": {
     "note": "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
     "bullets": [
-      "FastAPI & Python APIs leads this snapshot at index 81. Stars 105,955 · fastapi/fastapi.",
-      "Highest Hugging Face trend in the pull: TelegramMessenger/TinyASR (3,064 likes, trend 2496).",
-      "Heaviest public repo in the sample: affaan-m/ECC (332,250 stars).",
-      "Latest story in the mix: “AI is taking away my vacation” (Hacker News)."
+      "FastAPI & Python APIs leads this snapshot at index 81. Stars 105,972 · fastapi/fastapi.",
+      "Highest Hugging Face trend in the pull: TelegramMessenger/TinyASR (3,468 likes, trend 2838).",
+      "Heaviest public repo in the sample: affaan-m/ECC (332,472 stars).",
+      "Latest story in the mix: “Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate” (Hacker News)."
     ]
   }
 }
