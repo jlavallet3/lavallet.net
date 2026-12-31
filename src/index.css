@@ -94,6 +94,25 @@ body {
   line-height: 1.55;
 }
 
+/* Dark theme: nebula sits behind the page and stays put while content scrolls. */
+.dark body {
+  background-color: #090b10;
+  background-image: none;
+}
+
+.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #090b10;
+  background-image: url("/background-nebula.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 section[id] {
   scroll-margin-top: 5.25rem;
 }
