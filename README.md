@@ -49,7 +49,7 @@ Theme defaults to dark. The navbar toggle stores the choice in `localStorage` un
 ### Edit copy without a redesign
 
 - Contact links: `src/data/site.ts` (`linkedin`, `email`). LinkedIn is a placeholder until `linkedin` contains `/in/`.
-- Project cards: `src/data/projects.ts`. Set `status` to `"Live"`, `"In Progress"`, or `"Planned"`, and set `liveUrl` / `repoUrl`. Empty URLs show **Coming soon**.
+- Project cards: `src/data/projects.ts`. Set `status` to `"Live"`, `"Preview"`, `"In Progress"`, or `"Planned"`, and set `liveUrl` / `repoUrl`. Empty URLs show **Coming soon**.
 
 ## Trends pipeline
 

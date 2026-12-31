@@ -1,4 +1,4 @@
-export type ProjectStatus = "Live" | "In Progress" | "Planned";
+export type ProjectStatus = "Live" | "Preview" | "In Progress" | "Planned";
 
 export interface CostLine {
   piece: string;
@@ -26,7 +26,7 @@ export interface Project {
 }
 
 /**
- * Flip `status` to "Live" and set `liveUrl` / `repoUrl` when a demo ships.
+ * Flip `status` to "Preview" or "Live" and set `liveUrl` / `repoUrl` when a demo ships.
  * Empty URLs render as "Coming soon".
  */
 export const projects: Project[] = [
@@ -37,42 +37,41 @@ export const projects: Project[] = [
       "A weekly meal plan and grocery list one household actually cooks from, generated from the pantry and the family's constraints.",
     demoMode:
       "One click opens a pre-seeded sample kitchen — preferences, pantry counts, and a saved week — in a separate household row. Planning, editing, and regenerating stay in that row. The real kitchen is never read or written.",
-    status: "In Progress",
-    stack: ["FastAPI", "Azure Container Apps", "Azure SQL", "Microsoft Foundry"],
-    liveUrl: null,
-    repoUrl: null,
+    status: "Preview",
+    stack: ["FastAPI", "React", "SQLite", "Azure Container Apps"],
+    liveUrl: "https://meals.lavallet.net",
+    repoUrl: "https://github.com/jlavallet3/meal-planner",
     architecture: {
       summary:
-        "A planner the household uses each week. FastAPI on Container Apps keeps the real kitchen in Azure SQL. Microsoft Foundry drafts the week as structured JSON, and the API validates that JSON before it is stored. Demo Mode is a second household, seeded once, so a guest can run the same screens.",
+        "A planner the household uses each week. FastAPI on Container Apps serves the React client and keeps the kitchen in SQLite. Demo Mode is a second household, seeded once, so a guest can run the same screens. Azure SQL and Microsoft Foundry are later slices.",
       flow: [
         {
           title: "Household client",
-          detail: "A small web client for preferences, pantry counts, and the saved week. It never holds a model key.",
+          detail: "A React client for preferences, pantry counts, the saved week, and the grocery list. It never holds a model key.",
         },
         {
           title: "FastAPI on Container Apps",
           detail: "Consumption profile, scale to zero. Routes for pantry, plans, and grocery lines.",
         },
         {
-          title: "Azure SQL",
-          detail: "Households, constraints, recipes, pantry items, meal plans, and grocery lines.",
+          title: "SQLite",
+          detail: "Households, constraints, recipes, pantry items, meal plans, and grocery lines. Azure SQL can replace this later behind the same data-access boundary.",
         },
         {
-          title: "Microsoft Foundry",
-          detail: "One grounded call returns a 7-day plan plus a merged grocery list matching a JSON schema.",
+          title: "Planner rules",
+          detail: "Dietary toggles, pantry subtraction, and aisle grouping produce the grocery list. Microsoft Foundry stays off in this preview.",
         },
       ],
       foundry:
-        "Foundry is the planner, not a chat box. It reads the household rows the API selects and returns JSON the API can reject.",
+        "Foundry is off in this preview. The planner already works without it. A later slice can add structured suggestions the API can reject.",
       grounding:
-        "Grounded in saved preferences, pantry quantities, and a short household brief. The model does not invent the inventory.",
+        "Grounded in saved preferences, pantry quantities, dietary toggles, and the saved week. The grocery list does not invent inventory.",
       cost: [
         { piece: "Container Apps", tier: "Consumption free grant, scale to zero" },
-        { piece: "Azure SQL", tier: "Free monthly allowance" },
-        { piece: "Foundry", tier: "One cached plan per household per week" },
+        { piece: "SQLite", tier: "Stored in the container for this preview" },
       ],
       costNote:
-        "Hosting and the database are aimed at Azure free allowances. Foundry tokens are the metered piece, kept small by generating a week at a time and storing the result.",
+        "Hosting is aimed at the Azure Container Apps free grant. SQLite lives in the replica, so a restart reseeds Demo Mode. Azure SQL and Foundry are future work.",
     },
   },
   {

@@ -17,6 +17,7 @@
   --copper: #9a4e28;
   --glow-copper: rgba(154, 78, 40, 0.14);
   --good: #176b43;
+  --preview: #0b6f78;
   --bad: #8f342c;
   --shadow: 0 18px 50px rgba(48, 36, 18, 0.08);
   --chart-1: #08596b;
@@ -45,6 +46,7 @@
   --copper: #f0b08a;
   --glow-copper: rgba(240, 176, 138, 0.12);
   --good: #9ee0be;
+  --preview: #7ee0d0;
   --bad: #ffc2ba;
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
   --chart-1: #8adff0;
@@ -316,6 +318,11 @@ a.chip:hover {
 .chip-progress {
   color: var(--copper);
   border-color: color-mix(in srgb, var(--copper) 55%, var(--line));
+}
+
+.chip-preview {
+  color: var(--preview);
+  border-color: color-mix(in srgb, var(--preview) 50%, var(--line));
 }
 
 .seg {
