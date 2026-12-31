@@ -94,9 +94,11 @@ body {
   line-height: 1.55;
 }
 
-/* Dark theme: nebula sits behind the page and stays put while content scrolls. */
+/* Dark theme: nebula is a fixed backdrop. The scrolling page stays transparent
+   so the image remains visible behind the content the whole time. */
+html.dark,
 .dark body {
-  background-color: #090b10;
+  background-color: transparent;
   background-image: none;
 }
 
@@ -104,13 +106,18 @@ body {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background-color: #090b10;
   background-image: url("/background-nebula.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+.dark #root {
+  position: relative;
+  z-index: 1;
 }
 
 section[id] {
