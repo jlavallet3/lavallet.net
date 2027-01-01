@@ -202,7 +202,7 @@ export function SectionHeadingBar({
       >
         <span className="min-w-0">
           <span className="kicker">{kicker}</span>
-          <span className="section-heading-title mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-5xl">
+          <span className="section-heading-title mt-3 max-w-3xl font-display text-[2rem] font-semibold leading-[1.15] tracking-tight md:text-[2.5rem] md:leading-none">
             {title}
           </span>
         </span>
