@@ -261,14 +261,19 @@ test.describe("lavallet.net regression", () => {
   test("exposes well-formed credential links and internal anchors", async ({ page }) => {
     const errors = collectPageErrors(page);
     await page.goto("/");
-    await expandSection(page, "About & credentials");
 
+    const hero = page.locator("#top");
     for (const credential of CREDENTIALS) {
-      const link = page.getByRole("link", { name: new RegExp(`^${credential.id}`) });
+      const link = hero.getByRole("link", { name: new RegExp(`^${credential.id}`) });
       await expect(link).toHaveAttribute("href", credential.href);
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", /noopener/);
     }
+
+    await expandSection(page, "About & credentials");
+    await expect(page.locator("#about").getByRole("link", { name: /^AI-901|^AI-103|^AI-500/ })).toHaveCount(0);
+    await expect(page.locator("#about")).toContainText("Enterprise architect and Microsoft certified AI developer.");
+    await expect(page.locator("#about")).not.toContainText("[in progress]");
 
     const anchors = page.locator('a[href^="#"]');
     const count = await anchors.count();

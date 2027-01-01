@@ -1,12 +1,19 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { mockValidTrendsFetch, renderApp } from "../test/renderApp";
+import { CERTIFICATIONS } from "./CertLink";
 
 const HERO_PARAGRAPHS = [
   "Enterprise .NET is the foundation of my work. For more than 25 years, I have built products and custom software using C#, JavaScript, Java, and a range of libraries and SDKs. I have worked with both small and large teams, and I enjoy mentoring, facilitating collaboration, and leading teams toward success. I also enjoy working with business leaders and stakeholders to turn ideas and requirements into products and solutions.",
-  "I am committed to continuous learning. I hold various certifications with my latest focusing on AI. I am currently building React and FastAPI web applications hosted in Microsoft Azure, using SQLite, Azure SQL, and Cosmos DB as the applications evolve. Each application either has or will have AI features that connect to agents hosted in Microsoft Foundry.",
+  "I am committed to continuous learning. I hold various certifications with my latest focusing on AI (AI-901, AI-103, and AI-500 [in progress]). I am currently building React and FastAPI web applications hosted in Microsoft Azure, using SQLite, Azure SQL, and Cosmos DB as the applications evolve. Each application either has or will have AI features that connect to agents hosted in Microsoft Foundry.",
   "I develop with Grok Bot, Grok Build (Cursor), VS Code, GitHub Copilot, and Visual Studio. GitHub and Azure bring delivery together, from backlog and pipelines to staging and production.",
 ] as const;
+
+function visibleCopy(node: Element) {
+  const clone = node.cloneNode(true) as HTMLElement;
+  clone.querySelectorAll(".sr-only").forEach((hidden) => hidden.remove());
+  return clone.textContent?.replace(/\s+/g, " ").trim();
+}
 
 describe("hero introduction", () => {
   beforeEach(() => {
@@ -20,16 +27,40 @@ describe("hero introduction", () => {
     expect(hero).not.toBeNull();
 
     const introNodes = Array.from(hero!.querySelectorAll("p.text-muted"));
-    const intro = introNodes.map((node) => node.textContent?.replace(/\s+/g, " ").trim());
+    const intro = introNodes.map((node) => visibleCopy(node));
     expect(intro).toEqual([...HERO_PARAGRAPHS]);
     expect(introNodes[0]?.parentElement).toHaveClass("space-y-8");
     expect(introNodes[1]?.parentElement).toBe(introNodes[0]?.parentElement);
     expect(introNodes[2]?.parentElement).toBe(introNodes[0]?.parentElement);
 
-    for (const copy of HERO_PARAGRAPHS) {
-      expect(screen.getByText(copy)).toBeInTheDocument();
-    }
+    expect(screen.getByText(HERO_PARAGRAPHS[0])).toBeInTheDocument();
+    expect(screen.getByText(HERO_PARAGRAPHS[2])).toBeInTheDocument();
+    expect(
+      screen.getByText((_, node) => node?.tagName === "P" && visibleCopy(node) === HERO_PARAGRAPHS[1]),
+    ).toBeInTheDocument();
 
     expect(screen.queryByText(/My current focus is building Python and FastAPI services/i)).not.toBeInTheDocument();
+  });
+
+  it("links the hero certification listing and removes it from About", () => {
+    renderApp();
+
+    const hero = document.getElementById("top");
+    const about = document.getElementById("about");
+    expect(hero).not.toBeNull();
+    expect(about).not.toBeNull();
+
+    for (const credential of CERTIFICATIONS) {
+      const link = within(hero as HTMLElement).getByRole("link", { name: new RegExp(`^${credential.id}`) });
+      expect(link).toHaveAttribute("href", credential.href);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      expect(within(about as HTMLElement).queryByRole("link", { name: new RegExp(`^${credential.id}`) })).not.toBeInTheDocument();
+    }
+
+    expect(about).toHaveTextContent(
+      "Enterprise architect and Microsoft certified AI developer. The engineering background is enterprise .NET with current work in Azure cloud architecture, Python, FastAPI, and Microsoft Foundry.",
+    );
+    expect(about).not.toHaveTextContent("[in progress]");
   });
 });

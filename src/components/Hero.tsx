@@ -1,6 +1,7 @@
 import { site } from "../data/site";
 import { trackClick } from "../lib/analytics";
 import { formatTimestamp } from "../lib/format";
+import { CERTIFICATIONS, CertLink } from "./CertLink";
 
 const QUICK_LINKS = [
   { href: site.github, label: "GitHub", external: true },
@@ -28,10 +29,13 @@ export function Hero({ generatedAt }: { generatedAt: string | null }) {
             enjoy working with business leaders and stakeholders to turn ideas and requirements into products and solutions.
           </p>
           <p className="text-lg leading-relaxed text-muted">
-            I am committed to continuous learning. I hold various certifications with my latest focusing on AI. I am
-            currently building React and FastAPI web applications hosted in Microsoft Azure, using SQLite, Azure SQL, and
-            Cosmos DB as the applications evolve. Each application either has or will have AI features that connect to
-            agents hosted in Microsoft Foundry.
+            I am committed to continuous learning. I hold various certifications with my latest focusing on AI (
+            <CertLink {...CERTIFICATIONS[0]} />, <CertLink {...CERTIFICATIONS[1]} />, and{" "}
+            <span className="whitespace-nowrap">
+              <CertLink {...CERTIFICATIONS[2]} /> [in progress]
+            </span>). I am currently building React and FastAPI web applications hosted in Microsoft Azure, using SQLite,
+            Azure SQL, and Cosmos DB as the applications evolve. Each application either has or will have AI features
+            that connect to agents hosted in Microsoft Foundry.
           </p>
           <p className="text-lg leading-relaxed text-muted">
             I develop with Grok Bot, Grok Build (Cursor), VS Code, GitHub Copilot, and Visual Studio. GitHub and Azure
