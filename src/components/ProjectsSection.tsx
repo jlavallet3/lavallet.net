@@ -22,7 +22,7 @@ export function ProjectsSection() {
       aria-labelledby="work-heading"
     >
       <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>
-        <SectionHeadingBar sectionId="work" kicker="02 — Work" title="Project showcase" />
+        <SectionHeadingBar sectionId="work" kicker="02 — Work" title="Project showcase" updated />
         <SectionPanel sectionId="work">
         <p className="mt-4 max-w-2xl text-muted">
           Four apps the family can actually use. Each one keeps household data in its own store, and each one has a

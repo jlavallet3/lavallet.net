@@ -1,7 +1,9 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
-import { mockValidTrendsFetch, renderApp } from "../test/renderApp";
+import { fixtureInsights } from "../test/insightsFixture";
+import { mockTrendsFetch, mockValidTrendsFetch, renderApp } from "../test/renderApp";
+import { jsonResponse, validTrends } from "../test/trendsFixture";
 
 const SECTIONS = [
   { id: "trends", title: /AI & developer trends/i, content: /Two ways to feed this page/i },
@@ -46,6 +48,34 @@ describe("collapsible sections", () => {
       expect(icon).toHaveAttribute("aria-hidden", "true");
       expect(icon?.tagName.toLowerCase()).toBe("svg");
     }
+  });
+
+  it("marks trends and project showcase headings as Updated and leaves the other headings unmarked", () => {
+    renderApp();
+
+    for (const title of [/AI & developer trends/i, /Project showcase/i]) {
+      const pill = headingButton(title).querySelector(".section-heading-updated");
+      expect(pill).toHaveTextContent("Updated");
+      expect(pill).toHaveClass("chip", "chip-preview");
+    }
+
+    for (const title of [/How lavallet.net is put together/i, /About & credentials/i]) {
+      expect(headingButton(title).querySelector(".section-heading-updated")).toBeNull();
+      expect(headingButton(title)).not.toHaveTextContent("Updated");
+    }
+  });
+
+  it("marks the Website Insights heading as Updated when that section is shown", async () => {
+    mockTrendsFetch(jsonResponse(validTrends), jsonResponse(fixtureInsights));
+    renderApp();
+
+    await waitFor(() => {
+      expect(headingButton(/Website Insights/i)).toBeInTheDocument();
+    });
+
+    const pill = headingButton(/Website Insights/i).querySelector(".section-heading-updated");
+    expect(pill).toHaveTextContent("Updated");
+    expect(pill).toHaveClass("chip", "chip-preview");
   });
 
   it("expands and collapses a section from the clickable heading bar", async () => {
