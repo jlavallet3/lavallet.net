@@ -344,6 +344,16 @@ footer.border-t {
   box-shadow: var(--shadow);
 }
 
+.panel-preview {
+  border-color: color-mix(in srgb, var(--preview) 62%, var(--line));
+  box-shadow: inset 3px 0 0 var(--preview), var(--shadow);
+}
+
+.panel-complete {
+  border-color: color-mix(in srgb, var(--good) 62%, var(--line));
+  box-shadow: inset 3px 0 0 var(--good), var(--shadow);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

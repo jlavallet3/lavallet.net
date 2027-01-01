@@ -1,5 +1,6 @@
 import { credentials, site } from "../data/site";
 import { trackClick } from "../lib/analytics";
+import { CERTIFICATIONS, CertLink } from "./CertLink";
 import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
 
 export function AboutSection({ sectionNumber = "04" }: { sectionNumber?: "04" | "05" }) {
@@ -17,16 +18,17 @@ export function AboutSection({ sectionNumber = "04" }: { sectionNumber?: "04" | 
         <SectionPanel sectionId="about">
       <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div>
-          <p className="mt-0 text-lg text-muted">
-            Enterprise architect and Microsoft certified AI developer. The engineering background is enterprise .NET with
-            current work in Azure cloud architecture, Python, FastAPI, and Microsoft Foundry.
-          </p>
-          <p className="mt-4 text-muted">
-            Day to day that means development in Grok Bot, Grok Build / Cursor, VS Code, or 
-            Visual Studio and project management in GitHub: issues, pipelines, and the systems 
-            they ship. This site is the public map of that practice — the trends pipeline, the 
-            platform diagram, and the apps queued behind it.
-          </p>
+          <p className="mt-0 text-lg text-muted">Bio placeholder.</p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-muted">
+            {CERTIFICATIONS.map((credential) => (
+              <li key={credential.id}>
+                <CertLink id={credential.id} href={credential.href} label={credential.name} />
+                {"inProgress" in credential && credential.inProgress ? " [in progress]" : null}
+              </li>
+            ))}
+            <li>Certification placeholder</li>
+            <li>Certification placeholder</li>
+          </ul>
           <div className="mt-6 flex flex-wrap gap-2">
             <a
               className="btn btn-solid"

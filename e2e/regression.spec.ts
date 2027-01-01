@@ -11,14 +11,17 @@ const SECTION_HEADINGS = [
 const CREDENTIALS = [
   {
     id: "AI-901",
+    name: "Microsoft Certified: Azure AI Fundamentals",
     href: "https://learn.microsoft.com/api/credentials/share/en-us/JackLavallet-7287/AA54C61BE11A3E3B?sharingId=580C8C4A607409DA",
   },
   {
     id: "AI-103",
+    name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
     href: "https://learn.microsoft.com/api/credentials/share/en-us/JackLavallet-7287/A6D2C3FE4C97B75F?sharingId=580C8C4A607409DA",
   },
   {
     id: "AI-500",
+    name: "Microsoft Certified: Multi-Agent AI Solutions Expert",
     href: "https://learn.microsoft.com/en-us/credentials/certifications/multi-agent-ai-solutions-expert/",
   },
 ] as const;
@@ -234,7 +237,7 @@ test.describe("lavallet.net regression", () => {
     await expect(heading(page, "Project showcase")).toHaveAttribute("aria-expanded", "true");
     await expect(page).toHaveURL(/#work$/);
 
-    await page.getByRole("link", { name: "Live Trends" }).click();
+    await page.locator("#top").getByRole("link", { name: "Trends" }).click();
     await expect(heading(page, "AI & developer trends")).toHaveAttribute("aria-expanded", "true");
     await expect(page).toHaveURL(/#trends$/);
 
@@ -244,8 +247,17 @@ test.describe("lavallet.net regression", () => {
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" }).click();
     await expect(heading(page, "About & credentials")).toHaveAttribute("aria-expanded", "true");
 
-    await page.getByRole("link", { name: "Projects" }).click();
+    await page.locator("#top").getByRole("link", { name: "Work" }).click();
     await expect(heading(page, "Project showcase")).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#top a.btn")).toHaveText([
+      "Trends",
+      "Work",
+      "Architecture",
+      "Insights",
+      "About",
+      "GitHub",
+      "LinkedIn",
+    ]);
 
     expect(errors).toEqual([]);
   });
@@ -342,9 +354,17 @@ test.describe("lavallet.net regression", () => {
     }
 
     await expandSection(page, "About & credentials");
-    await expect(page.locator("#about").getByRole("link", { name: /^AI-901|^AI-103|^AI-500/ })).toHaveCount(0);
-    await expect(page.locator("#about")).toContainText("Enterprise architect and Microsoft certified AI developer.");
-    await expect(page.locator("#about")).not.toContainText("[in progress]");
+    await expect(page.locator("#about")).toContainText("Bio placeholder.");
+    await expect(page.locator("#about")).toContainText("Microsoft Certified: Azure AI Fundamentals");
+    await expect(page.locator("#about")).toContainText("Microsoft Certified: Azure AI Apps and Agents Developer Associate");
+    await expect(page.locator("#about")).toContainText("Microsoft Certified: Multi-Agent AI Solutions Expert");
+    await expect(page.locator("#about")).toContainText("[in progress]");
+    await expect(page.locator("#about").getByText("Certification placeholder")).toHaveCount(2);
+    for (const credential of CREDENTIALS) {
+      const link = page.locator("#about").getByRole("link", { name: new RegExp(credential.name) });
+      await expect(link).toHaveAttribute("href", credential.href);
+    }
+    await expect(page.locator("#about")).not.toContainText("Enterprise architect and Microsoft certified AI developer.");
 
     const anchors = page.locator('a[href^="#"]');
     const count = await anchors.count();

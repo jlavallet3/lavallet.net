@@ -9,7 +9,7 @@ const SECTIONS = [
   { id: "trends", title: /AI & developer trends/i, content: /Two ways to feed this page/i },
   { id: "work", title: /Project showcase/i, content: /Four apps the family can actually use/i },
   { id: "platform", title: /How lavallet.net is put together/i, content: /A free static host for the portfolio/i },
-  { id: "about", title: /About & credentials/i, content: /Enterprise architect and Microsoft certified AI developer/i },
+  { id: "about", title: /About & credentials/i, content: /Bio placeholder/i },
 ] as const;
 
 function headingButton(title: RegExp) {
@@ -118,7 +118,7 @@ describe("collapsible sections", () => {
     expect(headingButton(/How lavallet.net is put together/i)).toHaveAttribute("aria-expanded", "true");
     expect(window.location.hash).toBe("#platform");
 
-    await user.click(screen.getByRole("link", { name: "Live Trends" }));
+    await user.click(within(document.getElementById("top") as HTMLElement).getByRole("link", { name: "Trends" }));
     expect(headingButton(/AI & developer trends/i)).toHaveAttribute("aria-expanded", "true");
     expect(window.location.hash).toBe("#trends");
   });

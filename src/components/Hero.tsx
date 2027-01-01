@@ -3,14 +3,17 @@ import { trackClick } from "../lib/analytics";
 import { formatTimestamp } from "../lib/format";
 import { CERTIFICATIONS, CertLink } from "./CertLink";
 
-const QUICK_LINKS = [
-  { href: site.github, label: "GitHub", external: true },
-  { href: "#work", label: "Projects", external: false },
-  { href: "#trends", label: "Live Trends", external: false },
-  { href: "#platform", label: "Architecture", external: false },
-];
+const SECTION_LINKS = [
+  { href: "#trends", label: "Trends" },
+  { href: "#work", label: "Work" },
+  { href: "#platform", label: "Architecture" },
+  { href: "#insights", label: "Insights" },
+  { href: "#about", label: "About" },
+] as const;
 
-export function Hero({ generatedAt }: { generatedAt: string | null }) {
+export function Hero({ generatedAt, showInsights = false }: { generatedAt: string | null; showInsights?: boolean }) {
+  const linkedin = site.linkedin.includes("/in/") ? site.linkedin : "https://www.linkedin.com/";
+  const sectionLinks = showInsights ? SECTION_LINKS : SECTION_LINKS.filter((link) => link.href !== "#insights");
   return (
     <section
       id="top"
@@ -49,26 +52,33 @@ export function Hero({ generatedAt }: { generatedAt: string | null }) {
             </p>
           </div>
           <div className="mt-8 flex flex-wrap gap-2">
-            {QUICK_LINKS.map((link) =>
-              link.external ? (
-                <a
-                  key={link.label}
-                  className="btn btn-solid"
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() =>
-                    trackClick("/clicks/github", "portfolio_cta_clicked", { label: link.label, target: link.href })
-                  }
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <a key={link.label} className="btn" href={link.href}>
-                  {link.label}
-                </a>
-              ),
-            )}
+            {sectionLinks.map((link) => (
+              <a key={link.label} className="btn" href={link.href}>
+                {link.label}
+              </a>
+            ))}
+            <a
+              className="btn btn-solid"
+              href={site.github}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() =>
+                trackClick("/clicks/github", "portfolio_cta_clicked", { label: "GitHub", target: site.github })
+              }
+            >
+              GitHub
+            </a>
+            <a
+              className="btn"
+              href={linkedin}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() =>
+                trackClick("/clicks/linkedin", "portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })
+              }
+            >
+              LinkedIn
+            </a>
           </div>
         </div>
       </div>

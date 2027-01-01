@@ -17,6 +17,7 @@ describe("project showcase cards", () => {
     const mealPlanner = within(card as HTMLElement);
 
     expect(mealPlanner.getByText("Preview")).toHaveClass("chip-preview");
+    expect(card).toHaveClass("panel-preview");
     expect(mealPlanner.getByText("FastAPI")).toBeInTheDocument();
     expect(mealPlanner.getByText("React")).toBeInTheDocument();
     expect(mealPlanner.getByText("SQLite")).toBeInTheDocument();
@@ -41,6 +42,8 @@ describe("project showcase cards", () => {
     const warranty = within(card as HTMLElement);
 
     expect(warranty.getByText("Planned")).toBeInTheDocument();
+    expect(card).not.toHaveClass("panel-preview");
+    expect(card).not.toHaveClass("panel-complete");
     expect(warranty.getByRole("button", { name: "Live Demo · Coming soon" })).toBeDisabled();
     expect(warranty.getByRole("button", { name: "GitHub · Coming soon" })).toBeDisabled();
   });

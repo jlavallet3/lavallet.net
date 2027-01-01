@@ -53,6 +53,10 @@ describe("Website Insights section", () => {
     expect(screen.queryByText("04 — About")).not.toBeInTheDocument();
     const navLinks = within(screen.getByRole("navigation", { name: "Primary" })).getAllByRole("link");
     expect(navLinks.map((link) => link.textContent)).toEqual(["Trends", "Work", "Architecture", "Insights", "About"]);
+    expect(within(document.getElementById("top") as HTMLElement).getByRole("link", { name: "Insights" })).toHaveAttribute(
+      "href",
+      "#insights",
+    );
     expect(heading.querySelector(".section-heading-icon")).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByRole("navigation", { name: "Primary" })).toHaveTextContent("Insights");
     await user.click(heading);

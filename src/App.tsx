@@ -79,7 +79,7 @@ function Shell() {
       <SectionCollapseProvider>
         <Navbar showInsights={showInsights} />
         <main id="content">
-          <Hero generatedAt={trends?.generatedAt ?? null} />
+          <Hero generatedAt={trends?.generatedAt ?? null} showInsights={showInsights} />
           <TrendsSection trends={trends} loading={loading} error={error} onTrends={setTrends} />
           <ProjectsSection />
           <PlatformSection />

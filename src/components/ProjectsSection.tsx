@@ -33,7 +33,7 @@ export function ProjectsSection() {
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {projects.map((project) => (
-            <article key={project.slug} className="panel flex flex-col p-5">
+            <article key={project.slug} className={`panel flex flex-col p-5 ${cardHighlightClass(project.status)}`}>
               <div className="flex items-start justify-between gap-3">
                 <h3 className="min-w-0 font-display text-2xl font-semibold tracking-tight">{project.name}</h3>
                 <StatusBadge status={project.status} />
@@ -138,6 +138,18 @@ export function ProjectsSection() {
       </dialog>
     </section>
   );
+}
+
+function cardHighlightClass(status: ProjectStatus): string {
+  switch (status) {
+    case "Preview":
+      return "panel-preview";
+    case "Live":
+    case "In Progress":
+      return "panel-complete";
+    case "Planned":
+      return "";
+  }
 }
 
 function statusChipClass(status: ProjectStatus): string {

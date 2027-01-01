@@ -67,7 +67,7 @@ describe("hero introduction", () => {
     expect(runtime).not.toHaveTextContent("Container Apps · SQL · Cosmos");
   });
 
-  it("links the hero certification listing and removes it from About", () => {
+  it("links the hero certification listing and lists the same certifications in About", () => {
     renderApp();
 
     const hero = document.getElementById("top");
@@ -80,12 +80,40 @@ describe("hero introduction", () => {
       expect(link).toHaveAttribute("href", credential.href);
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
-      expect(within(about as HTMLElement).queryByRole("link", { name: new RegExp(`^${credential.id}`) })).not.toBeInTheDocument();
+      const aboutLink = within(about as HTMLElement).getByRole("link", {
+        name: new RegExp(credential.name),
+        hidden: true,
+      });
+      expect(aboutLink).toHaveAttribute("href", credential.href);
+      expect(aboutLink).toHaveAttribute("target", "_blank");
     }
 
-    expect(about).toHaveTextContent(
-      "Enterprise architect and Microsoft certified AI developer. The engineering background is enterprise .NET with current work in Azure cloud architecture, Python, FastAPI, and Microsoft Foundry.",
-    );
-    expect(about).not.toHaveTextContent("[in progress]");
+    expect(about).toHaveTextContent("Bio placeholder.");
+    expect(about).toHaveTextContent("Microsoft Certified: Multi-Agent AI Solutions Expert");
+    expect(about).toHaveTextContent("[in progress]");
+    expect(within(about as HTMLElement).getAllByText("Certification placeholder")).toHaveLength(2);
+    expect(about).not.toHaveTextContent("Enterprise architect and Microsoft certified AI developer.");
+    expect(about).not.toHaveTextContent("Day to day that means development");
+    expect(about).toHaveTextContent("Microsoft Agent Framework");
+    expect(within(about as HTMLElement).getByText("SQLite · SQL Server - Azure SQL · Cosmos DB")).toBeInTheDocument();
+    expect(within(about as HTMLElement).queryByText("SQL Server - Azure SQL · Cosmos DB")).not.toBeInTheDocument();
+  });
+
+  it("replaces the hero jump buttons and keeps GitHub and LinkedIn profile links", () => {
+    renderApp();
+
+    const hero = within(document.getElementById("top") as HTMLElement);
+    expect(
+      Array.from(document.querySelectorAll("#top a.btn")).map((link) => link.textContent),
+    ).toEqual(["Trends", "Work", "Architecture", "About", "GitHub", "LinkedIn"]);
+    expect(hero.getByRole("link", { name: "Trends" })).toHaveAttribute("href", "#trends");
+    expect(hero.getByRole("link", { name: "Work" })).toHaveAttribute("href", "#work");
+    expect(hero.getByRole("link", { name: "Architecture" })).toHaveAttribute("href", "#platform");
+    expect(hero.getByRole("link", { name: "About" })).toHaveAttribute("href", "#about");
+    expect(hero.queryByRole("link", { name: "Insights" })).not.toBeInTheDocument();
+    expect(hero.queryByRole("link", { name: "Projects" })).not.toBeInTheDocument();
+    expect(hero.queryByRole("link", { name: "Live Trends" })).not.toBeInTheDocument();
+    expect(hero.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", site.github);
+    expect(hero.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", site.linkedin);
   });
 });
