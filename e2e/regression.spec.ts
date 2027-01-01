@@ -226,6 +226,38 @@ test.describe("lavallet.net regression", () => {
     expect(errors).toEqual([]);
   });
 
+  test("swaps the fixed page backdrop with the theme", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await page.goto("/");
+
+    const backdrop = () =>
+      page.evaluate(() => {
+        const style = getComputedStyle(document.body, "::before");
+        return {
+          image: style.backgroundImage,
+          position: style.position,
+          size: style.backgroundSize,
+        };
+      });
+
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await expect.poll(async () => (await backdrop()).image).toContain("background-nebula.png");
+    await expect.poll(async () => (await backdrop()).position).toBe("fixed");
+    await expect.poll(async () => (await backdrop()).size).toBe("cover");
+
+    await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await expect(page.locator("html")).toHaveClass(/light/);
+    await expect.poll(async () => (await backdrop()).image).toMatch(/background-light-diagram/);
+    await expect.poll(async () => (await backdrop()).position).toBe("fixed");
+    await expect.poll(async () => (await backdrop()).size).toBe("cover");
+
+    await page.getByRole("button", { name: "Switch to dark theme" }).click();
+    await expect.poll(async () => (await backdrop()).image).toContain("background-nebula.png");
+    await expect.poll(async () => (await backdrop()).position).toBe("fixed");
+
+    expect(errors).toEqual([]);
+  });
+
   test("exposes well-formed credential links and internal anchors", async ({ page }) => {
     const errors = collectPageErrors(page);
     await page.goto("/");
