@@ -29,6 +29,8 @@
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --sans: "Source Sans 3", "Segoe UI", sans-serif;
   --display: Outfit, "Source Sans 3", sans-serif;
+  --site-header-height: 3.8125rem;
+  --section-scroll-gap: 0.75rem;
 }
 
 .dark {
@@ -152,8 +154,49 @@ html.light,
   z-index: 1;
 }
 
-section[id] {
-  scroll-margin-top: 5.25rem;
+section[id],
+.section-heading {
+  scroll-margin-top: calc(var(--site-header-height) + var(--section-scroll-gap));
+}
+
+.hero-flow {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-copy {
+  order: 1;
+}
+
+.hero-actions {
+  order: 2;
+}
+
+.hero-runtime {
+  order: 3;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .hero-flow {
+    display: block;
+  }
+
+  .hero-copy,
+  .hero-actions,
+  .hero-runtime {
+    order: unset;
+  }
+
+  .hero-runtime {
+    float: right;
+    width: min(22.5rem, 36%);
+    margin: 0 0 1.5rem 2rem;
+  }
+
+  .hero-actions {
+    clear: both;
+  }
 }
 
 .section-shell {
@@ -344,6 +387,16 @@ footer.border-t {
   box-shadow: var(--shadow);
 }
 
+.panel-preview {
+  border-color: color-mix(in srgb, var(--preview) 62%, var(--line));
+  box-shadow: inset 3px 0 0 var(--preview), var(--shadow);
+}
+
+.panel-complete {
+  border-color: color-mix(in srgb, var(--good) 62%, var(--line));
+  box-shadow: inset 3px 0 0 var(--good), var(--shadow);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -417,6 +470,13 @@ a.chip:hover {
 .chip-preview {
   color: var(--preview);
   border-color: color-mix(in srgb, var(--preview) 50%, var(--line));
+}
+
+.chip-inline {
+  padding: 0.02rem 0.42rem;
+  font-size: 0.68rem;
+  line-height: 1.15;
+  vertical-align: 0.08em;
 }
 
 .seg {

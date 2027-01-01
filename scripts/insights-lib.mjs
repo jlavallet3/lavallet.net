@@ -24,6 +24,9 @@ const CERT_IDS = {
   "ai-901": "/clicks/certifications/ai-901",
   "ai-103": "/clicks/certifications/ai-103",
   "ai-500": "/clicks/certifications/ai-500",
+  googleaiessentials: "/clicks/certifications/google-ai-essentials",
+  pythonfordotnetdevelopers: "/clicks/certifications/python-for-dotnet-developers",
+  otheritlegacycertifications: "/clicks/certifications/other-it-legacy-certifications",
 };
 export const CLARITY_EXPORT_URL = "https://www.clarity.ms/export-data/api/v1/project-live-insights";
 export const PERIODS = {

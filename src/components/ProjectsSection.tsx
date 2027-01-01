@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { projects, type Project, type ProjectStatus } from "../data/projects";
 import { trackClick } from "../lib/analytics";
 import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
+import { StatusChip } from "./StatusChip";
 
 export function ProjectsSection() {
   const [active, setActive] = useState<Project | null>(null);
@@ -24,7 +25,7 @@ export function ProjectsSection() {
       <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>
         <SectionHeadingBar sectionId="work" kicker="02 — Work" title="Project showcase" updated />
         <SectionPanel sectionId="work">
-        <p className="mt-4 max-w-2xl text-muted">
+        <p className="mt-4 text-muted">
           Four apps the family can actually use. Each one keeps household data in its own store, and each one has a
           one-click Demo Mode: pre-seeded sample data, isolated from the real rows, so every feature can be tried
           without touching personal data. Status and links live in{" "}
@@ -33,10 +34,10 @@ export function ProjectsSection() {
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {projects.map((project) => (
-            <article key={project.slug} className="panel flex flex-col p-5">
+            <article key={project.slug} className={`panel flex flex-col p-5 ${cardHighlightClass(project.status)}`}>
               <div className="flex items-start justify-between gap-3">
                 <h3 className="min-w-0 font-display text-2xl font-semibold tracking-tight">{project.name}</h3>
-                <StatusBadge status={project.status} />
+                <StatusChip status={project.status} />
               </div>
               <p className="mt-3 text-muted">{project.summary}</p>
               <p className="mt-3 rounded-xl border border-line px-3 py-2 text-sm text-muted">
@@ -140,21 +141,16 @@ export function ProjectsSection() {
   );
 }
 
-function statusChipClass(status: ProjectStatus): string {
+function cardHighlightClass(status: ProjectStatus): string {
   switch (status) {
-    case "Live":
-      return "chip chip-live";
     case "Preview":
-      return "chip chip-preview";
+      return "panel-preview";
+    case "Live":
     case "In Progress":
-      return "chip chip-progress";
+      return "panel-complete";
     case "Planned":
-      return "chip";
+      return "";
   }
-}
-
-function StatusBadge({ status }: { status: ProjectStatus }) {
-  return <span className={`${statusChipClass(status)} shrink-0 whitespace-nowrap`}>{status}</span>;
 }
 
 function ArchitectureDialog({ project, onClose }: { project: Project; onClose: () => void }) {

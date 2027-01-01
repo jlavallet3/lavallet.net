@@ -1,8 +1,8 @@
 # lavallet.net
 
-Portfolio hub for Jack Lavallet — Microsoft certified AI developer and .NET / Azure cloud architect.
+Portfolio hub for Jack Lavallet — Microsoft Certified in AI and .NET / Azure cloud architect.
 
-The site is a static React app (Vite, TypeScript, Tailwind). It is meant to deploy on **Azure Static Web Apps (Free)** from GitHub Actions. Charts and the news list read `public/data/trends.json`, which a scheduled workflow refreshes from free public endpoints. A second scheduled workflow can refresh `public/data/insights.json` from Application Insights and Microsoft Clarity. Until that snapshot exists and clears the traffic thresholds, the Website Insights section stays hidden.
+The site is a static React app (Vite, TypeScript, Tailwind). It is meant to deploy on **Azure Static Web Apps (Free)** from GitHub Actions. Charts and the news list read `public/data/trends.json`, which a scheduled workflow refreshes from free public endpoints. A second scheduled workflow can refresh `public/data/insights.json` from Application Insights and Microsoft Clarity. Until that snapshot exists, the Website Insights section stays hidden. When a snapshot exists but a period is below its traffic threshold, the section stays visible and that period shows zeros with no charts.
 
 ## Local development
 
@@ -40,7 +40,7 @@ npm run build
 npm run test:e2e
 ```
 
-`npm test` covers collapsed-by-default sections, heading and hash expand/collapse, the AI Trends carousel, the theme toggle, `trends.json` fallback handling, and Website Insights threshold hiding, missing-snapshot fallback, and period switching. `npm run test:e2e` boots `vite preview`, walks the same visitor journeys, checks credential and anchor links, confirms Insights stays hidden without a live snapshot, and fails on console errors or uncaught page exceptions.
+`npm test` covers collapsed-by-default sections, heading and hash expand/collapse, the AI Trends carousel, the theme toggle, `trends.json` fallback handling, and Website Insights zeros for periods below the traffic threshold, missing-snapshot fallback, and period switching. `npm run test:e2e` boots `vite preview`, walks the same visitor journeys, checks credential and anchor links, confirms Insights stays hidden without a snapshot and shows zeros when a snapshot has no reportable traffic, and fails on console errors or uncaught page exceptions.
 
 GitHub Actions runs typechecking, `npm test`, and Playwright on every pull request and on pushes to `main` ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). The Azure Static Web Apps workflow still typechecks, builds, and deploys independently.
 
@@ -73,18 +73,18 @@ The job needs permission to push. This file sets `contents: write`. If `main` is
 
 ## Website Insights pipeline
 
-The public **Website Insights** section reads `public/data/insights.json`. The committed file starts as a placeholder with empty periods and no traffic numbers. The section and its navbar link stay hidden until a real snapshot exists and at least one period meets its minimum page-view threshold.
+The public **Website Insights** section reads `public/data/insights.json`. The committed file starts as a placeholder with empty periods and no traffic numbers. The section, its navbar link, and the hero Insights button stay hidden until a snapshot exists. A period below its minimum page-view threshold stays listed and shows zeros with no charts.
 
 [`src/data/insightsConfig.json`](src/data/insightsConfig.json) is the master control:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `enabled` | `true` | Set to `false` to hide the whole section and skip the scheduled fetch. |
-| `thresholds.weekly` | `10` | Hide the Weekly tab when that period has fewer page views. |
-| `thresholds.monthly` | `25` | Hide the Monthly tab when that period has fewer page views. |
-| `thresholds.yearly` | `50` | Hide the Yearly tab when that period has fewer page views. |
+| `thresholds.weekly` | `10` | Show zeros and omit charts for Weekly when that period has fewer page views. |
+| `thresholds.monthly` | `25` | Show zeros and omit charts for Monthly when that period has fewer page views. |
+| `thresholds.yearly` | `50` | Show zeros and omit charts for Yearly when that period has fewer page views. |
 
-If every period is below threshold, or `enabled` is `false`, the section and the Insights nav link are omitted.
+If `enabled` is `false`, the section, the Insights nav link, and the hero Insights button are omitted. Traffic below a threshold does not hide them.
 
 `scripts/fetch-insights.mjs` queries:
 

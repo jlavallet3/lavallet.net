@@ -2,7 +2,7 @@ export const site = {
   name: "Jack Lavallet",
   domain: "lavallet.net",
   url: "https://lavallet.net",
-  positioning: "Enterprise Architect · Microsoft Certified AI Developer · .NET & Azure Cloud",
+  positioning: "Enterprise Architect · Technical Leader · Microsoft Certified in AI · C#, Python, .NET & Azure Cloud",
   github: "https://github.com/jlavallet3",
   githubHandle: "jlavallet3",
   /**
@@ -15,12 +15,13 @@ export const site = {
 } as const;
 
 export const credentials = [
-  "Microsoft Certified AI Developer",
+  "Microsoft Certified in AI",
   ".NET / Azure Cloud Architecture",
   "C# · ASP.NET Core & .NET Framework",
   "Entity Framework",
   "Python · FastAPI",
   "Microsoft Foundry",
-  "SQL Server - Azure SQL · Cosmos\u00a0DB",
+  "Microsoft Agent Framework",
+  "SQLite · SQL Server · Azure SQL · Cosmos DB",
   "GitHub · Azure DevOps · Atlassian",
 ] as const;

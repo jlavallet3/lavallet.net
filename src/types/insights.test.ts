@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { insightsConfig } from "../data/insightsConfig";
 import { fixtureInsights, lowTrafficInsights, placeholderInsights } from "../test/insightsFixture";
-import { isInsightsFile, shouldShowInsights, visibleInsightPeriods } from "./insights";
+import {
+  insightPeriodHasReportableTraffic,
+  isInsightsFile,
+  shouldShowInsights,
+  visibleInsightPeriods,
+} from "./insights";
 
 describe("isInsightsFile", () => {
   it("accepts a complete schemaVersion 1 document", () => {
@@ -27,13 +32,18 @@ describe("isInsightsFile", () => {
 });
 
 describe("visibleInsightPeriods", () => {
-  it("hides periods below the configured page-view thresholds", () => {
-    expect(visibleInsightPeriods(fixtureInsights, insightsConfig)).toEqual(["weekly", "monthly"]);
+  it("keeps every period listed, including periods below the traffic threshold", () => {
+    expect(visibleInsightPeriods(fixtureInsights, insightsConfig)).toEqual(["weekly", "monthly", "yearly"]);
+    expect(insightPeriodHasReportableTraffic(fixtureInsights.periods.weekly, insightsConfig.thresholds.weekly)).toBe(true);
+    expect(insightPeriodHasReportableTraffic(fixtureInsights.periods.yearly, insightsConfig.thresholds.yearly)).toBe(false);
   });
 
-  it("hides the whole section when every period is below threshold", () => {
-    expect(visibleInsightPeriods(lowTrafficInsights, insightsConfig)).toEqual([]);
-    expect(shouldShowInsights(lowTrafficInsights, insightsConfig)).toBe(false);
+  it("keeps the section available when every period is below threshold", () => {
+    expect(visibleInsightPeriods(lowTrafficInsights, insightsConfig)).toEqual(["weekly", "monthly", "yearly"]);
+    expect(shouldShowInsights(lowTrafficInsights, insightsConfig)).toBe(true);
+    expect(insightPeriodHasReportableTraffic(lowTrafficInsights.periods.weekly, insightsConfig.thresholds.weekly)).toBe(
+      false,
+    );
   });
 
   it("hides the whole section when the master toggle is off", () => {
@@ -44,8 +54,8 @@ describe("visibleInsightPeriods", () => {
     expect(shouldShowInsights(null, insightsConfig)).toBe(false);
   });
 
-  it("keeps a placeholder snapshot hidden", () => {
+  it("keeps a placeholder snapshot visible", () => {
     expect(isInsightsFile(placeholderInsights)).toBe(true);
-    expect(shouldShowInsights(isInsightsFile(placeholderInsights) ? placeholderInsights : null, insightsConfig)).toBe(false);
+    expect(shouldShowInsights(isInsightsFile(placeholderInsights) ? placeholderInsights : null, insightsConfig)).toBe(true);
   });
 });

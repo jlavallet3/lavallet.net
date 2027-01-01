@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fixtureInsights } from "../test/insightsFixture";
 import { mockTrendsFetch, mockValidTrendsFetch, renderApp } from "../test/renderApp";
 import { jsonResponse, validTrends } from "../test/trendsFixture";
@@ -9,7 +9,7 @@ const SECTIONS = [
   { id: "trends", title: /AI & developer trends/i, content: /Two ways to feed this page/i },
   { id: "work", title: /Project showcase/i, content: /Four apps the family can actually use/i },
   { id: "platform", title: /How lavallet.net is put together/i, content: /A free static host for the portfolio/i },
-  { id: "about", title: /About & credentials/i, content: /Enterprise architect and Microsoft certified AI developer/i },
+  { id: "about", title: /About & credentials/i, content: /I grew up between two influences/i },
 ] as const;
 
 function headingButton(title: RegExp) {
@@ -36,6 +36,14 @@ describe("collapsible sections", () => {
     await waitFor(() => {
       expect(screen.getByText(/Last updated/i)).toBeInTheDocument();
     });
+
+    expect(screen.getByText("01 — Trends")).toBeInTheDocument();
+    expect(screen.getByText("02 — Work")).toBeInTheDocument();
+    expect(screen.getByText("03 — Architecture")).toBeInTheDocument();
+    expect(screen.getByText("04 — About")).toBeInTheDocument();
+    expect(screen.queryByText("05 — About")).not.toBeInTheDocument();
+    expect(screen.queryByText("01 — Signal")).not.toBeInTheDocument();
+    expect(screen.queryByText("03 — Platform")).not.toBeInTheDocument();
   });
 
   it("shows a decorative Font Awesome icon beside each section heading", () => {
@@ -102,6 +110,34 @@ describe("collapsible sections", () => {
     expect(screen.getByText(/Four apps the family can actually use/i)).toBeInTheDocument();
   });
 
+  it("scrolls a section header into view on expand but not on collapse or initial load", async () => {
+    const user = userEvent.setup();
+    const scrollIntoView = vi.mocked(HTMLElement.prototype.scrollIntoView);
+    renderApp();
+
+    expect(scrollIntoView).not.toHaveBeenCalled();
+
+    const trends = headingButton(/AI & developer trends/i);
+    await user.click(trends);
+    expect(trends).toHaveAttribute("aria-expanded", "true");
+    expect(trends).toHaveFocus();
+
+    await waitFor(() => {
+      expect(scrollIntoView).toHaveBeenCalled();
+    });
+    expect(scrollIntoView.mock.contexts).toContain(document.getElementById("trends-heading"));
+    expect(scrollIntoView).toHaveBeenCalledWith({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    scrollIntoView.mockClear();
+    await user.click(trends);
+    expect(trends).toHaveAttribute("aria-expanded", "false");
+    await new Promise((resolve) => window.setTimeout(resolve, 400));
+    expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+
   it("auto-expands a collapsed section from navbar and hero jump links", async () => {
     const user = userEvent.setup();
     renderApp();
@@ -110,7 +146,7 @@ describe("collapsible sections", () => {
     expect(headingButton(/How lavallet.net is put together/i)).toHaveAttribute("aria-expanded", "true");
     expect(window.location.hash).toBe("#platform");
 
-    await user.click(screen.getByRole("link", { name: "Live Trends" }));
+    await user.click(within(document.getElementById("top") as HTMLElement).getByRole("link", { name: "Trends" }));
     expect(headingButton(/AI & developer trends/i)).toHaveAttribute("aria-expanded", "true");
     expect(window.location.hash).toBe("#trends");
   });

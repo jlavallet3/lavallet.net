@@ -79,7 +79,7 @@ function prefersReducedMotion(): boolean {
 }
 
 function scrollToSection(id: string): void {
-  const target = document.getElementById(id);
+  const target = document.getElementById(`${id}-heading`) ?? document.getElementById(id);
   if (!target) return;
   target.scrollIntoView({
     behavior: prefersReducedMotion() ? "auto" : "smooth",
@@ -107,7 +107,9 @@ export function SectionCollapseProvider({ children }: { children: ReactNode }) {
   );
 
   const toggle = useCallback((id: CollapsibleSectionId) => {
+    const willExpand = !expandedRef.current[id];
     setExpanded((current) => ({ ...current, [id]: !current[id] }));
+    if (willExpand) pendingScrollId.current = id;
   }, []);
 
   useEffect(() => {
@@ -156,12 +158,21 @@ export function SectionCollapseProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const id = pendingScrollId.current;
     if (!id || !expanded[id]) return;
+    let cancelled = false;
     const delay = prefersReducedMotion() ? 0 : 320;
     const timer = window.setTimeout(() => {
-      pendingScrollId.current = null;
-      scrollToSection(id);
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          if (cancelled) return;
+          pendingScrollId.current = null;
+          scrollToSection(id);
+        });
+      });
     }, delay);
-    return () => window.clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, [expanded]);
 
   const value = useMemo<SectionCollapseContextValue>(

@@ -4,7 +4,12 @@ import { insightsConfig, type InsightPeriodId } from "../data/insightsConfig";
 import { trackClick } from "../lib/analytics";
 import { formatCount, formatTimestamp } from "../lib/format";
 import { useTheme } from "../theme/ThemeProvider";
-import { type InsightsFile, visibleInsightPeriods } from "../types/insights";
+import {
+  type InsightPeriod,
+  type InsightsFile,
+  insightPeriodHasReportableTraffic,
+  visibleInsightPeriods,
+} from "../types/insights";
 import { InsightsTopClicksChart, InsightsTopPagesChart, InsightsTrafficChart } from "./InsightsCharts";
 import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
 
@@ -41,8 +46,9 @@ export function InsightsSection({ insights }: { insights: InsightsFile | null })
 
   if (!insights || !periods.length || !periodId) return null;
 
-  const period = insights.periods[periodId];
-  if (!period) return null;
+  const snapshot = insights.periods[periodId];
+  const reportable = insightPeriodHasReportableTraffic(snapshot, insightsConfig.thresholds[periodId]);
+  const period = reportable && snapshot ? snapshot : emptyInsightPeriod(snapshot);
 
   return (
     <section
@@ -51,9 +57,9 @@ export function InsightsSection({ insights }: { insights: InsightsFile | null })
       aria-labelledby="insights-heading"
     >
       <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>
-        <SectionHeadingBar sectionId="insights" kicker="05 — Insights" title="Website Insights" updated />
+        <SectionHeadingBar sectionId="insights" kicker="04 — Insights" title="Website Insights" updated />
         <SectionPanel sectionId="insights">
-          <p className="mt-4 max-w-2xl text-muted">
+          <p className="mt-4 text-muted">
             Aggregated, privacy-safe counts from Application Insights and Microsoft Clarity. No IP addresses, user
             ids, session replays, or URLs with query strings.
           </p>
@@ -90,40 +96,44 @@ export function InsightsSection({ insights }: { insights: InsightsFile | null })
               <Stat label="Avg load time" value={formatLoad(period.avgLoadMs)} />
             </dl>
 
-            <div className={`mt-8 grid gap-6 ${shouldShowTopPages(period.topPages) ? "lg:grid-cols-2" : ""}`}>
-              <div className="panel p-4 md:p-5">
-                <h3 className="font-display text-xl font-semibold tracking-tight">Page views</h3>
-                <p className="mt-1 text-sm text-muted">Application Insights counts for this period.</p>
-                <div className="mt-4">
-                  <InsightsTrafficChart key={`${theme}-${periodId}-traffic`} period={period} />
+            {reportable ? (
+              <>
+                <div className={`mt-8 grid gap-6 ${shouldShowTopPages(period.topPages) ? "lg:grid-cols-2" : ""}`}>
+                  <div className="panel p-4 md:p-5">
+                    <h3 className="font-display text-xl font-semibold tracking-tight">Page views</h3>
+                    <p className="mt-1 text-sm text-muted">Application Insights counts for this period.</p>
+                    <div className="mt-4">
+                      <InsightsTrafficChart key={`${theme}-${periodId}-traffic`} period={period} />
+                    </div>
+                  </div>
+                  {shouldShowTopPages(period.topPages) ? (
+                    <div className="panel p-4 md:p-5">
+                      <h3 className="font-display text-xl font-semibold tracking-tight">Top pages</h3>
+                      <p className="mt-1 text-sm text-muted">Paths only. Query strings are removed before publishing.</p>
+                      <div className="mt-4">
+                        <InsightsTopPagesChart key={`${theme}-${periodId}-pages`} period={period} />
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
-              </div>
-              {shouldShowTopPages(period.topPages) ? (
-                <div className="panel p-4 md:p-5">
-                  <h3 className="font-display text-xl font-semibold tracking-tight">Top pages</h3>
-                  <p className="mt-1 text-sm text-muted">Paths only. Query strings are removed before publishing.</p>
+
+                <div className="panel mt-6 p-4 md:p-5">
+                  <h3 className="font-display text-xl font-semibold tracking-tight">Top clicks</h3>
+                  <p className="mt-1 text-sm text-muted">
+                    Action clicks from Application Insights custom events. Page-view totals are unchanged. Every catalog
+                    action is listed, including actions with no clicks in this period.
+                  </p>
                   <div className="mt-4">
-                    <InsightsTopPagesChart key={`${theme}-${periodId}-pages`} period={period} />
+                    <InsightsTopClicksChart
+                      key={`${theme}-${periodId}-clicks`}
+                      rows={completeTopClicks(period.topClicks)}
+                    />
                   </div>
                 </div>
-              ) : null}
-            </div>
+              </>
+            ) : null}
 
-            <div className="panel mt-6 p-4 md:p-5">
-              <h3 className="font-display text-xl font-semibold tracking-tight">Top clicks</h3>
-              <p className="mt-1 text-sm text-muted">
-                Action clicks from Application Insights custom events. Page-view totals are unchanged. Every catalog
-                action is listed, including actions with no clicks in this period.
-              </p>
-              <div className="mt-4">
-                <InsightsTopClicksChart
-                  key={`${theme}-${periodId}-clicks`}
-                  rows={completeTopClicks(period.topClicks)}
-                />
-              </div>
-            </div>
-
-            {period.engagement ? (
+            {reportable && period.engagement ? (
               <div className="mt-6">
                 <h3 className="font-display text-xl font-semibold tracking-tight">Engagement highlights</h3>
                 <p className="mt-1 text-sm text-muted">
@@ -144,6 +154,20 @@ export function InsightsSection({ insights }: { insights: InsightsFile | null })
       </div>
     </section>
   );
+}
+
+function emptyInsightPeriod(period: InsightPeriod | undefined): InsightPeriod {
+  return {
+    start: period?.start ?? "",
+    end: period?.end ?? "",
+    pageViews: 0,
+    sessions: 0,
+    visitors: 0,
+    avgLoadMs: null,
+    series: [],
+    topPages: [],
+    engagement: null,
+  };
 }
 
 function Stat({ label, value }: { label: string; value: string }) {

@@ -11,15 +11,33 @@ const SECTION_HEADINGS = [
 const CREDENTIALS = [
   {
     id: "AI-901",
+    name: "Microsoft Certified: Azure AI Fundamentals",
     href: "https://learn.microsoft.com/api/credentials/share/en-us/JackLavallet-7287/AA54C61BE11A3E3B?sharingId=580C8C4A607409DA",
   },
   {
     id: "AI-103",
+    name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
     href: "https://learn.microsoft.com/api/credentials/share/en-us/JackLavallet-7287/A6D2C3FE4C97B75F?sharingId=580C8C4A607409DA",
   },
   {
     id: "AI-500",
+    name: "Microsoft Certified: Multi-Agent AI Solutions Expert",
     href: "https://learn.microsoft.com/en-us/credentials/certifications/multi-agent-ai-solutions-expert/",
+  },
+] as const;
+
+const OTHER_CREDENTIALS = [
+  {
+    name: "Google AI Essentials",
+    href: "https://www.coursera.org/account/accomplishments/specialization/8YTCCMMZABD2?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=s12n",
+  },
+  {
+    name: "Python for .NET Developers",
+    href: "https://training.talkpython.fm/certificates/shared/6a624d2a342a2a29da8a2504",
+  },
+  {
+    name: "Other IT related or legacy certifications",
+    href: "https://www.linkedin.com/in/jlavallet/details/certifications/",
   },
 ] as const;
 
@@ -38,10 +56,6 @@ function heading(page: Page, title: string) {
   return page.locator(".section-heading-bar", { hasText: title });
 }
 
-async function headingPageTop(locator: ReturnType<Page["locator"]>) {
-  return locator.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-}
-
 async function expandSection(page: Page, title: string) {
   const button = heading(page, title);
   if ((await button.getAttribute("aria-expanded")) !== "true") {
@@ -55,12 +69,94 @@ test.describe("lavallet.net regression", () => {
     const errors = collectPageErrors(page);
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Jack Lavallet" })).toBeVisible();
+    await expect(
+      page.getByText("Enterprise Architect · Technical Leader · Microsoft Certified in AI · C#, Python, .NET & Azure Cloud"),
+    ).toBeVisible();
+    await expect(page.getByText("01 — Trends")).toBeVisible();
+    await expect(page.getByText("02 — Work")).toBeVisible();
+    await expect(page.getByText("03 — Architecture")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Website Insights" })).toBeVisible();
+    await expect(page.getByText("04 — Insights")).toBeVisible();
+    await expect(page.getByText("05 — About")).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link")).toHaveText([
+      "Trends",
+      "Work",
+      "Architecture",
+      "Insights",
+      "About",
+    ]);
     await expandSection(page, "AI & developer trends");
     await expect(page.locator("#trends").getByText(/Last updated/i)).toBeVisible();
     expect(errors).toEqual([]);
   });
 
-  test("omits Website Insights until a real snapshot clears the traffic thresholds", async ({ page }) => {
+  test("floats the Runtime panel beside the hero copy on desktop and stacks it on mobile", async ({ page }) => {
+    const errors = collectPageErrors(page);
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const firstParagraph = page.locator("#top p.text-muted").first();
+    const runtime = page.getByRole("complementary", { name: "Platform snapshot" });
+    await expect(firstParagraph).toBeVisible();
+    await expect(runtime).toBeVisible();
+    await expect(runtime).toContainText("trends.json · every 12h");
+    await expect(runtime).toContainText("insights.json · every 24h");
+
+    const desktop = await page.evaluate(() => {
+      const subtitle = document.querySelector("#top .hero-subtitle");
+      const paragraph = document.querySelector("#top p.text-muted");
+      const panel = document.querySelector('aside[aria-label="Platform snapshot"]');
+      const buttons = document.querySelector("#top .hero-actions");
+      const name = document.querySelector("#top h1");
+      if (!subtitle || !paragraph || !panel || !buttons || !name) {
+        throw new Error("Hero alignment targets are missing");
+      }
+      const subtitleBox = subtitle.getBoundingClientRect();
+      const panelBox = panel.getBoundingClientRect();
+      return {
+        subtitleWidth: subtitleBox.width,
+        subtitleHeight: subtitleBox.height,
+        subtitleLineHeight: Number.parseFloat(getComputedStyle(subtitle).lineHeight),
+        heroWidth: document.querySelector("#top")!.getBoundingClientRect().width - 40,
+        paragraphTop: paragraph.getBoundingClientRect().top,
+        panelTop: panelBox.top,
+        panelLeft: panelBox.left,
+        panelBottom: panelBox.bottom,
+        nameTop: name.getBoundingClientRect().top,
+        buttonsTop: buttons.getBoundingClientRect().top,
+        floatValue: getComputedStyle(panel).float,
+      };
+    });
+    expect(desktop.floatValue).toBe("right");
+    expect(desktop.subtitleWidth).toBeGreaterThan(desktop.heroWidth - 2);
+    expect(desktop.subtitleHeight).toBeLessThanOrEqual(desktop.subtitleLineHeight + 2);
+    expect(Math.abs(desktop.panelTop - desktop.paragraphTop)).toBeLessThanOrEqual(2);
+    expect(desktop.panelTop).toBeGreaterThan(desktop.nameTop + 40);
+    expect(desktop.buttonsTop).toBeGreaterThanOrEqual(desktop.panelBottom - 1);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobile = await page.evaluate(() => {
+      const paragraph = document.querySelector("#top p.text-muted");
+      const panel = document.querySelector('aside[aria-label="Platform snapshot"]');
+      const buttons = document.querySelector("#top .btn");
+      if (!paragraph || !panel || !buttons) throw new Error("Hero alignment targets are missing");
+      return {
+        paragraphTop: paragraph.getBoundingClientRect().top,
+        panelTop: panel.getBoundingClientRect().top,
+        buttonsBottom: buttons.getBoundingClientRect().bottom,
+        panelLeft: panel.getBoundingClientRect().left,
+        paragraphLeft: paragraph.getBoundingClientRect().left,
+        floatValue: getComputedStyle(panel).float,
+      };
+    });
+    expect(mobile.floatValue).toBe("none");
+    expect(mobile.panelTop).toBeGreaterThan(mobile.buttonsBottom);
+    expect(Math.abs(mobile.panelLeft - mobile.paragraphLeft)).toBeLessThanOrEqual(1);
+    expect(mobile.panelTop).toBeGreaterThan(mobile.paragraphTop);
+    expect(errors).toEqual([]);
+  });
+
+  test("keeps Website Insights visible with zeros when a snapshot has no reportable traffic", async ({ page }) => {
     const errors = collectPageErrors(page);
     await page.route("**/data/insights.json", async (route) => {
       await route.fulfill({
@@ -70,8 +166,15 @@ test.describe("lavallet.net regression", () => {
       });
     });
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Website Insights" })).toHaveCount(0);
-    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Website Insights" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" })).toBeVisible();
+    await expect(page.locator("#top").getByRole("link", { name: "Insights" })).toBeVisible();
+    await expect(page.getByText("04 — Insights")).toBeVisible();
+    await expect(page.getByText("05 — About")).toBeVisible();
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" }).click();
+    await expect(page.locator("#insights-period-panel").getByText("0", { exact: true })).toHaveCount(3);
+    await expect(page.getByRole("heading", { name: "Page views" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Top clicks" })).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 
@@ -89,8 +192,13 @@ test.describe("lavallet.net regression", () => {
     await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" })).toBeVisible();
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" }).click();
     await expect(heading(page, "Website Insights")).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByText("04 — Insights")).toBeVisible();
+    await expect(page.getByText("05 — About")).toBeVisible();
+    const insightsBox = await page.locator("#insights").boundingBox();
+    const aboutBox = await page.locator("#about").boundingBox();
+    expect(insightsBox && aboutBox && insightsBox.y < aboutBox.y).toBeTruthy();
     await expect(page.getByRole("tab", { name: /Weekly/i })).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tab", { name: /Yearly/i })).toHaveCount(0);
+    await expect(page.getByRole("tab", { name: /Yearly/i })).toBeVisible();
     await expect(page.getByText("42", { exact: true })).toBeVisible();
 
     await expect(page.getByRole("heading", { name: "Top pages" })).toBeVisible();
@@ -102,10 +210,18 @@ test.describe("lavallet.net regression", () => {
     await expect(page.getByText("80", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Top pages" })).toHaveCount(0);
     await expect(page.getByRole("list", { name: "Top clicks" }).getByText("/clicks/sports-tracker/repo: 0")).toBeVisible();
+
+    await page.getByRole("tab", { name: /Yearly/i }).click();
+    await expect(page.getByRole("tab", { name: /Yearly/i })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#insights-period-panel").getByText("0", { exact: true })).toHaveCount(3);
+    await expect(page.getByRole("heading", { name: "Page views" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Top clicks" })).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 
-  test("keeps the heading in place and does not paint a full-width rule when expanding", async ({ page }) => {
+  test("scrolls an expanded section header below the sticky bar and does not paint a full-width rule", async ({
+    page,
+  }) => {
     const errors = collectPageErrors(page);
     await page.goto("/");
 
@@ -114,22 +230,66 @@ test.describe("lavallet.net regression", () => {
     const trendsHeading = page.locator("#trends-heading");
     const workHeading = page.locator("#work-heading");
 
-    const trendsTopBefore = await headingPageTop(trendsHeading);
     await trendsButton.click();
     await expect(trendsButton).toHaveAttribute("aria-expanded", "true");
-    await expect.poll(async () => headingPageTop(trendsHeading)).toBeCloseTo(trendsTopBefore, 0);
+    await expect
+      .poll(async () => {
+        const headerBottom = await page.locator("header").evaluate((el) => el.getBoundingClientRect().bottom);
+        const headingTop = await trendsHeading.evaluate((el) => el.getBoundingClientRect().top);
+        return headingTop - headerBottom;
+      })
+      .toBeGreaterThanOrEqual(4);
+    await expect
+      .poll(async () => trendsHeading.evaluate((el) => el.getBoundingClientRect().top))
+      .toBeLessThan(120);
     await expect(page.locator("#work")).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
 
     await trendsButton.click();
     await expect(trendsButton).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("#trends-section-panel")).toHaveCSS("grid-template-rows", "0px");
 
-    const workTopBefore = await headingPageTop(workHeading);
     await workButton.click();
     await expect(workButton).toHaveAttribute("aria-expanded", "true");
-    await expect.poll(async () => headingPageTop(workHeading)).toBeCloseTo(workTopBefore, 0);
+    await expect
+      .poll(async () => {
+        const headerBottom = await page.locator("header").evaluate((el) => el.getBoundingClientRect().bottom);
+        const headingTop = await workHeading.evaluate((el) => el.getBoundingClientRect().top);
+        return headingTop - headerBottom;
+      })
+      .toBeGreaterThanOrEqual(4);
     await expect(page.locator("#work")).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
     await expect(page.locator("#platform")).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+
+    expect(errors).toEqual([]);
+  });
+
+  test("positions an expanded Insights header below the sticky bar on desktop and mobile", async ({ page }) => {
+    const errors = collectPageErrors(page);
+
+    for (const viewport of [
+      { width: 1280, height: 900 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
+      const insightsButton = heading(page, "Website Insights");
+      await insightsButton.click();
+      await expect(insightsButton).toHaveAttribute("aria-expanded", "true");
+      await expect
+        .poll(async () => {
+          const headerBottom = await page.locator("header").evaluate((el) => el.getBoundingClientRect().bottom);
+          const headingTop = await page.locator("#insights-heading").evaluate((el) => el.getBoundingClientRect().top);
+          return headingTop - headerBottom;
+        })
+        .toBeGreaterThanOrEqual(4);
+      await expect
+        .poll(async () => {
+          const headerBottom = await page.locator("header").evaluate((el) => el.getBoundingClientRect().bottom);
+          const headingTop = await page.locator("#insights-heading").evaluate((el) => el.getBoundingClientRect().top);
+          return headingTop - headerBottom;
+        })
+        .toBeLessThan(28);
+    }
 
     expect(errors).toEqual([]);
   });
@@ -163,7 +323,7 @@ test.describe("lavallet.net regression", () => {
     await expect(heading(page, "Project showcase")).toHaveAttribute("aria-expanded", "true");
     await expect(page).toHaveURL(/#work$/);
 
-    await page.getByRole("link", { name: "Live Trends" }).click();
+    await page.locator("#top").getByRole("link", { name: "Trends" }).click();
     await expect(heading(page, "AI & developer trends")).toHaveAttribute("aria-expanded", "true");
     await expect(page).toHaveURL(/#trends$/);
 
@@ -173,8 +333,26 @@ test.describe("lavallet.net regression", () => {
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" }).click();
     await expect(heading(page, "About & credentials")).toHaveAttribute("aria-expanded", "true");
 
-    await page.getByRole("link", { name: "Projects" }).click();
+    await page.locator("#top").getByRole("link", { name: "Work" }).click();
     await expect(heading(page, "Project showcase")).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#top a.btn")).toHaveText([
+      "Trends",
+      "Work",
+      "Architecture",
+      "Insights",
+      "About",
+      "GitHub",
+      "LinkedIn",
+    ]);
+    const githubPill = page.locator("#top").getByRole("link", { name: "GitHub (opens in a new tab)" });
+    const linkedinPill = page.locator("#top").getByRole("link", { name: "LinkedIn (opens in a new tab)" });
+    await expect(githubPill).toHaveClass(/btn-solid/);
+    await expect(linkedinPill).toHaveClass(/btn-solid/);
+    await expect(githubPill).toHaveAttribute("target", "_blank");
+    await expect(linkedinPill).toHaveAttribute("target", "_blank");
+    await expect(githubPill).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(linkedinPill).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(linkedinPill).toHaveAttribute("href", "https://www.linkedin.com/in/jlavallet/");
 
     expect(errors).toEqual([]);
   });
@@ -261,14 +439,53 @@ test.describe("lavallet.net regression", () => {
   test("exposes well-formed credential links and internal anchors", async ({ page }) => {
     const errors = collectPageErrors(page);
     await page.goto("/");
-    await expandSection(page, "About & credentials");
 
+    const hero = page.locator("#top");
     for (const credential of CREDENTIALS) {
-      const link = page.getByRole("link", { name: new RegExp(`^${credential.id}`) });
+      const link = hero.getByRole("link", { name: new RegExp(`^${credential.id}`) });
       await expect(link).toHaveAttribute("href", credential.href);
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", /noopener/);
     }
+
+    await expect(hero.getByText("In progress")).toBeVisible();
+    await expect(hero.getByText("In progress")).toHaveClass(/chip-progress/);
+    await expect(hero).not.toContainText("[in progress]");
+
+    await expandSection(page, "About & credentials");
+    await expect(page.locator("#about")).not.toContainText("Bio placeholder.");
+    await expect(page.locator("#about p.text-lg.text-muted")).toHaveText([
+      "I grew up between two influences: a mechanical engineer father and a teacher mother. I spent countless days in my dad's shop learning how things work, how to fix them, and how to picture a solution before starting. I started college in architecture, but a spinal cord injury at 18 changed my path. I rebuilt my life, switched to computer engineering, and got to watch the World Wide Web be born. I built my career on it, and AI will be the next paradigm shift I get to be part of. It's an exciting time.",
+      "People I've worked with would tell you I'm happiest learning something new and then helping others put it to work. I love to teach, collaborate, and encourage, and I try to lead by example. I'm quick to spot the edge cases and unhappy paths, but I don't let them stall a good solution. I try to live by the golden rule. I believe that respect is earned, that you give it to get it, and that you lead from the front.",
+      "Outside of work, I'm a husband, a dad of four, and a grandfather of one; watching my family grow humbles me. My oldest is about to graduate as a third-generation Auburn engineering major, and her siblings are headed toward nursing, the Air Force, and the finish line at the next cross-country meet. I'm an Auburn football season ticket holder (basketball tickets are still on the wish list), and I've spent plenty of time on 3D printing, CAD/CAM, camping, and travel. My Christian faith has carried me, especially through rebuilding after my injury – it led me to teach an adult Bible study for more than ten years – and I lean on it now in this season of health recovery and career transition.",
+    ]);
+    await expect(page.locator("#about").getByRole("heading", { level: 3, name: "Professional Certifications" })).toBeVisible();
+    await expect(page.locator("#about")).toContainText("Microsoft Certified: Azure AI Fundamentals");
+    await expect(page.locator("#about")).toContainText("Microsoft Certified: Azure AI Apps and Agents Developer Associate");
+    await expect(page.locator("#about")).toContainText("Microsoft Certified: Multi-Agent AI Solutions Expert");
+    await expect(page.locator("#about").getByText("In progress")).toBeVisible();
+    await expect(page.locator("#about").getByText("In progress")).toHaveClass(/chip-progress/);
+    await expect(page.locator("#about")).not.toContainText("[in progress]");
+    await expect(page.locator("#about").getByText("Certification placeholder")).toHaveCount(0);
+    await expect(page.locator("#about").locator("ul.list-disc > li")).toHaveText([
+      /Microsoft Certified: Multi-Agent AI Solutions Expert[\s\S]*In progress/,
+      /Microsoft Certified: Azure AI Apps and Agents Developer Associate/,
+      /Microsoft Certified: Azure AI Fundamentals/,
+      /Google AI Essentials/,
+      /Python for \.NET Developers/,
+      /Other IT related or legacy certifications/,
+    ]);
+    for (const credential of CREDENTIALS) {
+      const link = page.locator("#about").getByRole("link", { name: new RegExp(credential.name) });
+      await expect(link).toHaveAttribute("href", credential.href);
+    }
+    for (const credential of OTHER_CREDENTIALS) {
+      const link = page.locator("#about").getByRole("link", { name: credential.name });
+      await expect(link).toHaveAttribute("href", credential.href);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /noopener/);
+    }
+    await expect(page.locator("#about")).not.toContainText("Enterprise architect and Microsoft certified AI developer.");
 
     const anchors = page.locator('a[href^="#"]');
     const count = await anchors.count();
