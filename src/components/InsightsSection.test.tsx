@@ -48,6 +48,7 @@ describe("Website Insights section", () => {
     renderApp();
 
     const heading = await screen.findByRole("button", { name: /Website Insights/i });
+    expect(heading.querySelector(".section-heading-icon")).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByRole("navigation", { name: "Primary" })).toHaveTextContent("Insights");
     await user.click(heading);
 

@@ -36,6 +36,18 @@ describe("collapsible sections", () => {
     });
   });
 
+  it("shows a decorative Font Awesome icon beside each section heading", () => {
+    renderApp();
+
+    for (const section of SECTIONS) {
+      const button = headingButton(section.title);
+      const icon = button.querySelector(".section-heading-icon");
+      expect(icon).toBeTruthy();
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+      expect(icon?.tagName.toLowerCase()).toBe("svg");
+    }
+  });
+
   it("expands and collapses a section from the clickable heading bar", async () => {
     const user = userEvent.setup();
     renderApp();
