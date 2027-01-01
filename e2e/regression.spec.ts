@@ -127,7 +127,7 @@ test.describe("lavallet.net regression", () => {
     expect(errors).toEqual([]);
   });
 
-  test("omits Website Insights until a real snapshot clears the traffic thresholds", async ({ page }) => {
+  test("keeps Website Insights visible with zeros when a snapshot has no reportable traffic", async ({ page }) => {
     const errors = collectPageErrors(page);
     await page.route("**/data/insights.json", async (route) => {
       await route.fulfill({
@@ -137,10 +137,15 @@ test.describe("lavallet.net regression", () => {
       });
     });
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Website Insights" })).toHaveCount(0);
-    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" })).toHaveCount(0);
-    await expect(page.getByText("04 — About")).toBeVisible();
-    await expect(page.getByText("05 — About")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Website Insights" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" })).toBeVisible();
+    await expect(page.locator("#top").getByRole("link", { name: "Insights" })).toBeVisible();
+    await expect(page.getByText("04 — Insights")).toBeVisible();
+    await expect(page.getByText("05 — About")).toBeVisible();
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" }).click();
+    await expect(page.locator("#insights-period-panel").getByText("0", { exact: true })).toHaveCount(3);
+    await expect(page.getByRole("heading", { name: "Page views" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Top clicks" })).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 
@@ -164,7 +169,7 @@ test.describe("lavallet.net regression", () => {
     const aboutBox = await page.locator("#about").boundingBox();
     expect(insightsBox && aboutBox && insightsBox.y < aboutBox.y).toBeTruthy();
     await expect(page.getByRole("tab", { name: /Weekly/i })).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tab", { name: /Yearly/i })).toHaveCount(0);
+    await expect(page.getByRole("tab", { name: /Yearly/i })).toBeVisible();
     await expect(page.getByText("42", { exact: true })).toBeVisible();
 
     await expect(page.getByRole("heading", { name: "Top pages" })).toBeVisible();
@@ -176,6 +181,12 @@ test.describe("lavallet.net regression", () => {
     await expect(page.getByText("80", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Top pages" })).toHaveCount(0);
     await expect(page.getByRole("list", { name: "Top clicks" }).getByText("/clicks/sports-tracker/repo: 0")).toBeVisible();
+
+    await page.getByRole("tab", { name: /Yearly/i }).click();
+    await expect(page.getByRole("tab", { name: /Yearly/i })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#insights-period-panel").getByText("0", { exact: true })).toHaveCount(3);
+    await expect(page.getByRole("heading", { name: "Page views" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Top clicks" })).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 

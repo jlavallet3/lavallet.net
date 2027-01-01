@@ -134,19 +134,21 @@ export function isInsightsFile(value: unknown): value is InsightsFile {
   });
 }
 
+export function shouldShowInsights(file: InsightsFile | null, config: InsightsConfig): boolean {
+  return config.enabled && file !== null;
+}
+
 export function visibleInsightPeriods(
   file: InsightsFile | null,
   config: InsightsConfig,
 ): InsightPeriodId[] {
-  if (!config.enabled || !file) return [];
-  return INSIGHT_PERIODS.filter((id) => {
-    const period = file.periods[id];
-    if (!period) return false;
-    const minimum = config.thresholds[id];
-    return period.pageViews >= minimum;
-  });
+  if (!shouldShowInsights(file, config)) return [];
+  return [...INSIGHT_PERIODS];
 }
 
-export function shouldShowInsights(file: InsightsFile | null, config: InsightsConfig): boolean {
-  return visibleInsightPeriods(file, config).length > 0;
+export function insightPeriodHasReportableTraffic(
+  period: InsightPeriod | undefined,
+  minimum: number,
+): boolean {
+  return Boolean(period && period.pageViews >= minimum);
 }
