@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { projects, type Project, type ProjectStatus } from "../data/projects";
 import { trackClick } from "../lib/analytics";
 import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
+import { StatusChip } from "./StatusChip";
 
 export function ProjectsSection() {
   const [active, setActive] = useState<Project | null>(null);
@@ -36,7 +37,7 @@ export function ProjectsSection() {
             <article key={project.slug} className={`panel flex flex-col p-5 ${cardHighlightClass(project.status)}`}>
               <div className="flex items-start justify-between gap-3">
                 <h3 className="min-w-0 font-display text-2xl font-semibold tracking-tight">{project.name}</h3>
-                <StatusBadge status={project.status} />
+                <StatusChip status={project.status} />
               </div>
               <p className="mt-3 text-muted">{project.summary}</p>
               <p className="mt-3 rounded-xl border border-line px-3 py-2 text-sm text-muted">
@@ -150,23 +151,6 @@ function cardHighlightClass(status: ProjectStatus): string {
     case "Planned":
       return "";
   }
-}
-
-function statusChipClass(status: ProjectStatus): string {
-  switch (status) {
-    case "Live":
-      return "chip chip-live";
-    case "Preview":
-      return "chip chip-preview";
-    case "In Progress":
-      return "chip chip-progress";
-    case "Planned":
-      return "chip";
-  }
-}
-
-function StatusBadge({ status }: { status: ProjectStatus }) {
-  return <span className={`${statusChipClass(status)} shrink-0 whitespace-nowrap`}>{status}</span>;
 }
 
 function ArchitectureDialog({ project, onClose }: { project: Project; onClose: () => void }) {

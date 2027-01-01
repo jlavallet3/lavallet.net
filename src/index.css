@@ -429,6 +429,13 @@ a.chip:hover {
   border-color: color-mix(in srgb, var(--preview) 50%, var(--line));
 }
 
+.chip-inline {
+  padding: 0.02rem 0.42rem;
+  font-size: 0.68rem;
+  line-height: 1.15;
+  vertical-align: 0.08em;
+}
+
 .seg {
   display: grid;
   grid-template-columns: 1fr;

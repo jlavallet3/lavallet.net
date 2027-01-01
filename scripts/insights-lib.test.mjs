@@ -230,6 +230,28 @@ describe("top click mapping", () => {
         target: "https://www.linkedin.com/in/jlavallet/",
       }),
     ).toBe("/clicks/linkedin");
+    expect(
+      clickPathFromEvent({
+        eventName: "portfolio_cta_clicked",
+        label: "google-ai-essentials",
+        target:
+          "https://www.coursera.org/account/accomplishments/specialization/8YTCCMMZABD2?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=s12n",
+      }),
+    ).toBe("/clicks/certifications/google-ai-essentials");
+    expect(
+      clickPathFromEvent({
+        eventName: "portfolio_cta_clicked",
+        label: "python-for-dotnet-developers",
+        target: "https://training.talkpython.fm/certificates/shared/6a624d2a342a2a29da8a2504",
+      }),
+    ).toBe("/clicks/certifications/python-for-dotnet-developers");
+    expect(
+      clickPathFromEvent({
+        eventName: "portfolio_cta_clicked",
+        label: "other-it-legacy-certifications",
+        target: "https://www.linkedin.com/in/jlavallet/details/certifications/",
+      }),
+    ).toBe("/clicks/certifications/other-it-legacy-certifications");
     expect(clickPathFromEvent({ eventName: "project_architecture_opened", projectId: "meal-planner" })).toBe(
       "/clicks/meal-planner/architecture",
     );

@@ -1,7 +1,8 @@
 import { credentials, site } from "../data/site";
 import { trackClick } from "../lib/analytics";
-import { CERTIFICATIONS, CertLink } from "./CertLink";
+import { CERTIFICATIONS, CertLink, OTHER_CERTIFICATIONS } from "./CertLink";
 import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
+import { StatusChip } from "./StatusChip";
 
 export function AboutSection({ sectionNumber = "04" }: { sectionNumber?: "04" | "05" }) {
   const linkedin = site.linkedin.includes("/in/") ? site.linkedin : "https://www.linkedin.com/";
@@ -23,11 +24,19 @@ export function AboutSection({ sectionNumber = "04" }: { sectionNumber?: "04" | 
             {[...CERTIFICATIONS].reverse().map((credential) => (
               <li key={credential.id}>
                 <CertLink id={credential.id} href={credential.href} label={credential.name} />
-                {"inProgress" in credential && credential.inProgress ? " [in progress]" : null}
+                {"inProgress" in credential && credential.inProgress ? (
+                  <>
+                    {" "}
+                    <StatusChip status="In progress" inline />
+                  </>
+                ) : null}
               </li>
             ))}
-            <li>Certification placeholder</li>
-            <li>Certification placeholder</li>
+            {OTHER_CERTIFICATIONS.map((credential) => (
+              <li key={credential.id}>
+                <CertLink id={credential.id} href={credential.href} label={credential.name} />
+              </li>
+            ))}
           </ul>
           <div className="mt-6 flex flex-wrap gap-2">
             <a

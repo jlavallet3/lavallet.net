@@ -2,11 +2,11 @@ import { screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { mockValidTrendsFetch, renderApp } from "../test/renderApp";
 import { site } from "../data/site";
-import { CERTIFICATIONS } from "./CertLink";
+import { CERTIFICATIONS, OTHER_CERTIFICATIONS } from "./CertLink";
 
 const HERO_PARAGRAPHS = [
   "Enterprise .NET is the foundation of my work. For more than 25 years, I have built products and custom software using C#, JavaScript, Java, and a range of libraries and SDKs. I have worked with both small and large teams, and I enjoy mentoring, facilitating collaboration, and leading teams toward success. I also enjoy working with business leaders and stakeholders to turn ideas and requirements into products and solutions.",
-  "I am committed to continuous learning. I hold various certifications with my latest focusing on AI (AI-901, AI-103, and AI-500 [in progress]). I am currently building React and FastAPI web applications hosted in Microsoft Azure, using SQLite, Azure SQL, and Cosmos DB as the applications evolve. Each application either has or will have AI features that connect to agents hosted in Microsoft Foundry.",
+  "I am committed to continuous learning. I hold various certifications with my latest focusing on AI (AI-901, AI-103, and AI-500 In progress). I am currently building React and FastAPI web applications hosted in Microsoft Azure, using SQLite, Azure SQL, and Cosmos DB as the applications evolve. Each application either has or will have AI features that connect to agents hosted in Microsoft Foundry.",
   "I develop with Grok Bot, Grok Build (Cursor), VS Code, GitHub Copilot, and Visual Studio. GitHub and Azure bring delivery together, from backlog and pipelines to staging and production.",
 ] as const;
 
@@ -100,8 +100,28 @@ describe("hero introduction", () => {
       "Microsoft Certified: Azure AI Fundamentals",
     ]);
     expect(about).toHaveTextContent("Microsoft Certified: Multi-Agent AI Solutions Expert");
-    expect(about).toHaveTextContent("[in progress]");
-    expect(within(about as HTMLElement).getAllByText("Certification placeholder")).toHaveLength(2);
+    expect(about).not.toHaveTextContent("[in progress]");
+    expect(hero).not.toHaveTextContent("[in progress]");
+    const heroProgress = within(hero as HTMLElement).getByText("In progress");
+    expect(heroProgress).toHaveClass("chip", "chip-progress", "chip-inline");
+    const aboutProgress = within(about as HTMLElement).getByText("In progress");
+    expect(aboutProgress).toHaveClass("chip", "chip-progress", "chip-inline");
+    expect(within(about as HTMLElement).queryByText("Certification placeholder")).not.toBeInTheDocument();
+    expect(
+      within(about as HTMLElement)
+        .getAllByRole("link", { hidden: true })
+        .map((link) => link.textContent?.replace(/\s*\(opens in a new tab\)\s*$/, "").trim())
+        .filter((label) => OTHER_CERTIFICATIONS.some((credential) => credential.name === label)),
+    ).toEqual(OTHER_CERTIFICATIONS.map((credential) => credential.name));
+    for (const credential of OTHER_CERTIFICATIONS) {
+      const aboutLink = within(about as HTMLElement).getByRole("link", {
+        name: new RegExp(credential.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+        hidden: true,
+      });
+      expect(aboutLink).toHaveAttribute("href", credential.href);
+      expect(aboutLink).toHaveAttribute("target", "_blank");
+      expect(aboutLink).toHaveAttribute("rel", "noopener noreferrer");
+    }
     expect(about).not.toHaveTextContent("Enterprise architect and Microsoft certified AI developer.");
     expect(about).not.toHaveTextContent("Day to day that means development");
     expect(about).toHaveTextContent("Microsoft Agent Framework");

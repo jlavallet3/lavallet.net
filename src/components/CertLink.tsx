@@ -19,6 +19,24 @@ export const CERTIFICATIONS = [
   },
 ] as const;
 
+export const OTHER_CERTIFICATIONS = [
+  {
+    id: "google-ai-essentials",
+    name: "Google AI Essentials",
+    href: "https://www.coursera.org/account/accomplishments/specialization/8YTCCMMZABD2?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=s12n",
+  },
+  {
+    id: "python-for-dotnet-developers",
+    name: "Python for .NET Developers",
+    href: "https://training.talkpython.fm/certificates/shared/6a624d2a342a2a29da8a2504",
+  },
+  {
+    id: "other-it-legacy-certifications",
+    name: "Other IT related or legacy certifications",
+    href: "https://www.linkedin.com/in/jlavallet/details/certifications/",
+  },
+] as const;
+
 export function CertLink({ id, href, label = id }: { id: string; href: string; label?: string }) {
   return (
     <a

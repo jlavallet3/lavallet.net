@@ -26,6 +26,21 @@ const CREDENTIALS = [
   },
 ] as const;
 
+const OTHER_CREDENTIALS = [
+  {
+    name: "Google AI Essentials",
+    href: "https://www.coursera.org/account/accomplishments/specialization/8YTCCMMZABD2?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=s12n",
+  },
+  {
+    name: "Python for .NET Developers",
+    href: "https://training.talkpython.fm/certificates/shared/6a624d2a342a2a29da8a2504",
+  },
+  {
+    name: "Other IT related or legacy certifications",
+    href: "https://www.linkedin.com/in/jlavallet/details/certifications/",
+  },
+] as const;
+
 function collectPageErrors(page: Page) {
   const errors: string[] = [];
   page.on("console", (message) => {
@@ -364,16 +379,36 @@ test.describe("lavallet.net regression", () => {
       await expect(link).toHaveAttribute("rel", /noopener/);
     }
 
+    await expect(hero.getByText("In progress")).toBeVisible();
+    await expect(hero.getByText("In progress")).toHaveClass(/chip-progress/);
+    await expect(hero).not.toContainText("[in progress]");
+
     await expandSection(page, "About & credentials");
     await expect(page.locator("#about")).toContainText("Bio placeholder.");
     await expect(page.locator("#about")).toContainText("Microsoft Certified: Azure AI Fundamentals");
     await expect(page.locator("#about")).toContainText("Microsoft Certified: Azure AI Apps and Agents Developer Associate");
     await expect(page.locator("#about")).toContainText("Microsoft Certified: Multi-Agent AI Solutions Expert");
-    await expect(page.locator("#about")).toContainText("[in progress]");
-    await expect(page.locator("#about").getByText("Certification placeholder")).toHaveCount(2);
+    await expect(page.locator("#about").getByText("In progress")).toBeVisible();
+    await expect(page.locator("#about").getByText("In progress")).toHaveClass(/chip-progress/);
+    await expect(page.locator("#about")).not.toContainText("[in progress]");
+    await expect(page.locator("#about").getByText("Certification placeholder")).toHaveCount(0);
+    await expect(page.locator("#about").locator("ul.list-disc > li")).toHaveText([
+      /Microsoft Certified: Multi-Agent AI Solutions Expert[\s\S]*In progress/,
+      /Microsoft Certified: Azure AI Apps and Agents Developer Associate/,
+      /Microsoft Certified: Azure AI Fundamentals/,
+      /Google AI Essentials/,
+      /Python for \.NET Developers/,
+      /Other IT related or legacy certifications/,
+    ]);
     for (const credential of CREDENTIALS) {
       const link = page.locator("#about").getByRole("link", { name: new RegExp(credential.name) });
       await expect(link).toHaveAttribute("href", credential.href);
+    }
+    for (const credential of OTHER_CREDENTIALS) {
+      const link = page.locator("#about").getByRole("link", { name: credential.name });
+      await expect(link).toHaveAttribute("href", credential.href);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /noopener/);
     }
     await expect(page.locator("#about")).not.toContainText("Enterprise architect and Microsoft certified AI developer.");
 

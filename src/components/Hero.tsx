@@ -2,6 +2,7 @@ import { site } from "../data/site";
 import { trackClick } from "../lib/analytics";
 import { formatTimestamp } from "../lib/format";
 import { CERTIFICATIONS, CertLink } from "./CertLink";
+import { StatusChip } from "./StatusChip";
 
 const SECTION_LINKS = [
   { href: "#trends", label: "Trends" },
@@ -41,7 +42,7 @@ export function Hero({ generatedAt, showInsights = false }: { generatedAt: strin
               I am committed to continuous learning. I hold various certifications with my latest focusing on AI (
               <CertLink {...CERTIFICATIONS[0]} />, <CertLink {...CERTIFICATIONS[1]} />, and{" "}
               <span className="whitespace-nowrap">
-                <CertLink {...CERTIFICATIONS[2]} /> [in progress]
+                <CertLink {...CERTIFICATIONS[2]} /> <StatusChip status="In progress" inline />
               </span>). I am currently building React and FastAPI web applications hosted in Microsoft Azure, using SQLite,
               Azure SQL, and Cosmos DB as the applications evolve. Each application either has or will have AI features
               that connect to agents hosted in Microsoft Foundry.
