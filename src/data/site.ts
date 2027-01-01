@@ -22,6 +22,6 @@ export const credentials = [
   "Python · FastAPI",
   "Microsoft Foundry",
   "Microsoft Agent Framework",
-  "SQLite · SQL Server - Azure SQL · Cosmos\u00a0DB",
+  "SQLite · SQL Server · Azure SQL · Cosmos DB",
   "GitHub · Azure DevOps · Atlassian",
 ] as const;

@@ -98,7 +98,7 @@ describe("hero introduction", () => {
     expect(
       within(about as HTMLElement).getByText((_, node) => {
         const text = node?.textContent?.replace(/\s+/g, " ").trim();
-        return node?.tagName === "LI" && text === "SQLite · SQL Server - Azure SQL · Cosmos DB";
+        return node?.tagName === "LI" && text === "SQLite · SQL Server · Azure SQL · Cosmos DB";
       }),
     ).toBeInTheDocument();
     expect(within(about as HTMLElement).queryByText("SQL Server - Azure SQL · Cosmos DB")).not.toBeInTheDocument();

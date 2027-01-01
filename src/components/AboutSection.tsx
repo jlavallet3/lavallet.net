@@ -87,8 +87,11 @@ function SqlCredentialLabel({ label }: { label: string }) {
   const parts = label.split(" · ");
   return parts.map((part, index) => (
     <span key={part}>
-      {index > 0 ? " · " : null}
-      <span className="whitespace-nowrap">{part}</span>
+      <span className="whitespace-nowrap">
+        {part}
+        {index < parts.length - 1 ? " ·" : null}
+      </span>
+      {index < parts.length - 1 ? " " : null}
     </span>
   ));
 }
