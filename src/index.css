@@ -217,11 +217,20 @@ main:not(:has(#insights)):has(#about.is-collapsed) + footer.border-t {
 
 .section-collapse.is-collapsed {
   grid-template-rows: 0fr;
+  /* Inner overflow:hidden clips painting, but nested overflow still extends
+     the document. Paint containment keeps scroll height on visible content. */
+  contain: paint;
 }
 
 .section-collapse-inner {
   min-height: 0;
   overflow: hidden;
+}
+
+/* The top-clicks list scrolls inside the panel. Its offscreen rows must not
+   extend the page scroll height while Insights is expanded. */
+.top-clicks {
+  contain: paint;
 }
 
 @media (min-width: 768px) {
