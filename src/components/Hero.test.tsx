@@ -31,7 +31,7 @@ describe("hero introduction", () => {
     const introNodes = Array.from(hero!.querySelectorAll("p.text-muted"));
     const intro = introNodes.map((node) => visibleCopy(node));
     expect(intro).toEqual([...HERO_PARAGRAPHS]);
-    expect(introNodes[0]?.parentElement).toHaveClass("space-y-8");
+    expect(introNodes[0]?.parentElement).toHaveClass("hero-copy", "space-y-8");
     expect(introNodes[1]?.parentElement).toBe(introNodes[0]?.parentElement);
     expect(introNodes[2]?.parentElement).toBe(introNodes[0]?.parentElement);
 
@@ -49,12 +49,15 @@ describe("hero introduction", () => {
 
     const hero = document.getElementById("top");
     const runtime = screen.getByRole("complementary", { name: "Platform snapshot" });
+    const subtitle = hero?.querySelector(".hero-subtitle");
     const firstParagraph = hero?.querySelector("p.text-muted");
-    expect(hero).toHaveClass("md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)]", "md:grid-rows-[auto_auto]");
-    expect(firstParagraph?.parentElement).toHaveClass("mt-5");
-    expect(firstParagraph?.closest(".md\\:grid-rows-subgrid")).not.toBeNull();
-    expect(runtime).toHaveClass("md:row-start-2", "md:mt-5");
-    expect(runtime).not.toHaveClass("md:row-start-1");
+    expect(hero).not.toHaveClass("md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)]");
+    expect(subtitle).toHaveClass("hero-subtitle");
+    expect(subtitle).not.toHaveClass("max-w-2xl");
+    expect(firstParagraph?.parentElement).toHaveClass("hero-copy");
+    expect(firstParagraph?.closest(".hero-flow")).not.toBeNull();
+    expect(runtime).toHaveClass("hero-runtime");
+    expect(runtime?.parentElement).toHaveClass("hero-flow");
     expect(screen.getByText(site.positioning)).toHaveTextContent(
       "Enterprise Architect · Technical Leader · Microsoft Certified AI Developer · C#, Python, .NET & Azure Cloud",
     );
@@ -62,6 +65,7 @@ describe("hero introduction", () => {
 
     expect(runtime).toHaveTextContent("Azure Static Web Apps Free");
     expect(runtime).toHaveTextContent("trends.json · every 12h");
+    expect(runtime).toHaveTextContent("insights.json · every 24h");
     expect(runtime).toHaveTextContent("Static JSON · MCP + Foundry");
     expect(runtime).toHaveTextContent("Container Apps · SQLite · Azure SQL · Cosmos DB");
     expect(runtime).toHaveTextContent("Microsoft Foundry");

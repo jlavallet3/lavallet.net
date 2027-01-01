@@ -156,6 +156,46 @@ section[id] {
   scroll-margin-top: 5.25rem;
 }
 
+.hero-flow {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-copy {
+  order: 1;
+}
+
+.hero-actions {
+  order: 2;
+}
+
+.hero-runtime {
+  order: 3;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .hero-flow {
+    display: block;
+  }
+
+  .hero-copy,
+  .hero-actions,
+  .hero-runtime {
+    order: unset;
+  }
+
+  .hero-runtime {
+    float: right;
+    width: min(22.5rem, 36%);
+    margin: 0 0 1.5rem 2rem;
+  }
+
+  .hero-actions {
+    clear: both;
+  }
+}
+
 .section-shell {
   /* Keep the heading anchored. Collapsed stacks use this same top pad, so
      expanding a section does not drop the title or the content under it. */

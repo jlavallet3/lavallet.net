@@ -94,33 +94,49 @@ test.describe("lavallet.net regression", () => {
     expect(errors).toEqual([]);
   });
 
-  test("aligns the Runtime panel with the first hero paragraph on desktop and stacks it on mobile", async ({ page }) => {
+  test("floats the Runtime panel beside the hero copy on desktop and stacks it on mobile", async ({ page }) => {
     const errors = collectPageErrors(page);
 
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
     const firstParagraph = page.locator("#top p.text-muted").first();
     const runtime = page.getByRole("complementary", { name: "Platform snapshot" });
-    const heading = page.getByRole("heading", { name: "Jack Lavallet" });
     await expect(firstParagraph).toBeVisible();
     await expect(runtime).toBeVisible();
+    await expect(runtime).toContainText("trends.json · every 12h");
+    await expect(runtime).toContainText("insights.json · every 24h");
 
     const desktop = await page.evaluate(() => {
+      const subtitle = document.querySelector("#top .hero-subtitle");
       const paragraph = document.querySelector("#top p.text-muted");
       const panel = document.querySelector('aside[aria-label="Platform snapshot"]');
+      const buttons = document.querySelector("#top .hero-actions");
       const name = document.querySelector("#top h1");
-      if (!paragraph || !panel || !name) throw new Error("Hero alignment targets are missing");
+      if (!subtitle || !paragraph || !panel || !buttons || !name) {
+        throw new Error("Hero alignment targets are missing");
+      }
+      const subtitleBox = subtitle.getBoundingClientRect();
+      const panelBox = panel.getBoundingClientRect();
       return {
+        subtitleWidth: subtitleBox.width,
+        subtitleHeight: subtitleBox.height,
+        subtitleLineHeight: Number.parseFloat(getComputedStyle(subtitle).lineHeight),
+        heroWidth: document.querySelector("#top")!.getBoundingClientRect().width - 40,
         paragraphTop: paragraph.getBoundingClientRect().top,
-        panelTop: panel.getBoundingClientRect().top,
+        panelTop: panelBox.top,
+        panelLeft: panelBox.left,
+        panelBottom: panelBox.bottom,
         nameTop: name.getBoundingClientRect().top,
-        panelLeft: panel.getBoundingClientRect().left,
-        paragraphRight: paragraph.getBoundingClientRect().right,
+        buttonsTop: buttons.getBoundingClientRect().top,
+        floatValue: getComputedStyle(panel).float,
       };
     });
-    expect(Math.abs(desktop.panelTop - desktop.paragraphTop)).toBeLessThanOrEqual(1);
+    expect(desktop.floatValue).toBe("right");
+    expect(desktop.subtitleWidth).toBeGreaterThan(desktop.heroWidth - 2);
+    expect(desktop.subtitleHeight).toBeLessThanOrEqual(desktop.subtitleLineHeight + 2);
+    expect(Math.abs(desktop.panelTop - desktop.paragraphTop)).toBeLessThanOrEqual(2);
     expect(desktop.panelTop).toBeGreaterThan(desktop.nameTop + 40);
-    expect(desktop.panelLeft).toBeGreaterThan(desktop.paragraphRight);
+    expect(desktop.buttonsTop).toBeGreaterThanOrEqual(desktop.panelBottom - 1);
 
     await page.setViewportSize({ width: 390, height: 844 });
     const mobile = await page.evaluate(() => {
@@ -134,8 +150,10 @@ test.describe("lavallet.net regression", () => {
         buttonsBottom: buttons.getBoundingClientRect().bottom,
         panelLeft: panel.getBoundingClientRect().left,
         paragraphLeft: paragraph.getBoundingClientRect().left,
+        floatValue: getComputedStyle(panel).float,
       };
     });
+    expect(mobile.floatValue).toBe("none");
     expect(mobile.panelTop).toBeGreaterThan(mobile.buttonsBottom);
     expect(Math.abs(mobile.panelLeft - mobile.paragraphLeft)).toBeLessThanOrEqual(1);
     expect(mobile.panelTop).toBeGreaterThan(mobile.paragraphTop);
