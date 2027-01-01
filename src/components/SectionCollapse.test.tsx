@@ -36,6 +36,13 @@ describe("collapsible sections", () => {
     await waitFor(() => {
       expect(screen.getByText(/Last updated/i)).toBeInTheDocument();
     });
+
+    expect(screen.getByText("01 — Trends")).toBeInTheDocument();
+    expect(screen.getByText("02 — Work")).toBeInTheDocument();
+    expect(screen.getByText("03 — Architecture")).toBeInTheDocument();
+    expect(screen.getByText("04 — About")).toBeInTheDocument();
+    expect(screen.queryByText("01 — Signal")).not.toBeInTheDocument();
+    expect(screen.queryByText("03 — Platform")).not.toBeInTheDocument();
   });
 
   it("shows a decorative Font Awesome icon beside each section heading", () => {

@@ -12,7 +12,7 @@ const QUICK_LINKS = [
 
 export function Hero({ generatedAt }: { generatedAt: string | null }) {
   return (
-    <section id="top" className="mx-auto grid max-w-6xl items-end gap-10 px-5 pb-8 pt-14 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)] md:pt-20">
+    <section id="top" className="mx-auto grid max-w-6xl items-start gap-10 px-5 pb-8 pt-14 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)] md:pt-20">
       <div>
         <p className="kicker">lavallet.net</p>
         <h1 className="mt-4 font-display text-[clamp(3.1rem,8vw,6.2rem)] font-semibold leading-[0.92] tracking-tight">

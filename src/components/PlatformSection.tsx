@@ -39,7 +39,7 @@ export function PlatformSection() {
       <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>
         <SectionHeadingBar
           sectionId="platform"
-          kicker="03 — Platform"
+          kicker="03 — Architecture"
           title="How lavallet.net is put together"
         />
         <SectionPanel sectionId="platform">

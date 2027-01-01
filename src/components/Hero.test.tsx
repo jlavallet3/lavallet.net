@@ -1,6 +1,7 @@
 import { screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { mockValidTrendsFetch, renderApp } from "../test/renderApp";
+import { site } from "../data/site";
 import { CERTIFICATIONS } from "./CertLink";
 
 const HERO_PARAGRAPHS = [
@@ -40,6 +41,18 @@ describe("hero introduction", () => {
     ).toBeInTheDocument();
 
     expect(screen.queryByText(/My current focus is building Python and FastAPI services/i)).not.toBeInTheDocument();
+  });
+
+  it("shows the updated positioning line and top-aligns the Runtime panel", () => {
+    renderApp();
+
+    const hero = document.getElementById("top");
+    expect(hero).toHaveClass("items-start");
+    expect(hero).not.toHaveClass("items-end");
+    expect(screen.getByText(site.positioning)).toHaveTextContent(
+      "Enterprise Architect · Technical Leader · Microsoft Certified AI Developer · C#, Python, .NET & Azure Cloud",
+    );
+    expect(screen.queryByText("Enterprise Architect · Microsoft Certified AI Developer · .NET & Azure Cloud")).not.toBeInTheDocument();
   });
 
   it("links the hero certification listing and removes it from About", () => {

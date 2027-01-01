@@ -55,6 +55,13 @@ test.describe("lavallet.net regression", () => {
     const errors = collectPageErrors(page);
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Jack Lavallet" })).toBeVisible();
+    await expect(
+      page.getByText("Enterprise Architect · Technical Leader · Microsoft Certified AI Developer · C#, Python, .NET & Azure Cloud"),
+    ).toBeVisible();
+    await expect(page.getByText("01 — Trends")).toBeVisible();
+    await expect(page.getByText("02 — Work")).toBeVisible();
+    await expect(page.getByText("03 — Architecture")).toBeVisible();
+    await expect(page.getByText("04 — About")).toBeVisible();
     await expandSection(page, "AI & developer trends");
     await expect(page.locator("#trends").getByText(/Last updated/i)).toBeVisible();
     expect(errors).toEqual([]);
@@ -89,6 +96,7 @@ test.describe("lavallet.net regression", () => {
     await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" })).toBeVisible();
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" }).click();
     await expect(heading(page, "Website Insights")).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByText("05 — Insights")).toBeVisible();
     await expect(page.getByRole("tab", { name: /Weekly/i })).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("tab", { name: /Yearly/i })).toHaveCount(0);
     await expect(page.getByText("42", { exact: true })).toBeVisible();
