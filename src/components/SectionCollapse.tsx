@@ -200,10 +200,12 @@ export function SectionHeadingBar({
   sectionId,
   kicker,
   title,
+  updated = false,
 }: {
   sectionId: CollapsibleSectionId;
   kicker: string;
   title: string;
+  updated?: boolean;
 }) {
   const { expanded, toggle, panelId, headingId } = useSectionCollapse(sectionId);
   const action = expanded ? "Collapse" : "Expand";
@@ -228,6 +230,7 @@ export function SectionHeadingBar({
             <span className="section-heading-title font-display text-[2rem] font-semibold leading-[1.15] tracking-tight md:text-[2.5rem] md:leading-none">
               {title}
             </span>
+            {updated ? <span className="chip chip-preview section-heading-updated">Updated</span> : null}
           </span>
         </span>
         <span className="btn section-toggle" aria-hidden="true">

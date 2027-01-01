@@ -182,11 +182,19 @@ main:not(:has(#insights)):has(#about.is-collapsed) + footer.border-t {
   display: block;
 }
 
+.section-heading-title {
+  min-width: 0;
+}
+
 .section-heading-title-row {
   display: flex;
   align-items: center;
   gap: 0.7rem;
   min-width: 0;
+}
+
+.section-heading-title-row:has(.section-heading-updated) {
+  gap: 0.5rem;
 }
 
 .section-heading-icon {
@@ -196,8 +204,14 @@ main:not(:has(#insights)):has(#about.is-collapsed) + footer.border-t {
   color: var(--signal);
 }
 
+.section-heading-updated {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 @media (min-width: 768px) {
-  .section-heading-title-row {
+  .section-heading-title-row,
+  .section-heading-title-row:has(.section-heading-updated) {
     gap: 0.85rem;
   }
 
