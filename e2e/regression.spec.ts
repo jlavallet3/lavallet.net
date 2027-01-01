@@ -38,6 +38,10 @@ function heading(page: Page, title: string) {
   return page.locator(".section-heading-bar", { hasText: title });
 }
 
+async function headingPageTop(locator: ReturnType<Page["locator"]>) {
+  return locator.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+}
+
 async function expandSection(page: Page, title: string) {
   const button = heading(page, title);
   if ((await button.getAttribute("aria-expanded")) !== "true") {
@@ -98,6 +102,35 @@ test.describe("lavallet.net regression", () => {
     await expect(page.getByText("80", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Top pages" })).toHaveCount(0);
     await expect(page.getByRole("list", { name: "Top clicks" }).getByText("/clicks/sports-tracker/repo: 0")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("keeps the heading in place and does not paint a full-width rule when expanding", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await page.goto("/");
+
+    const trendsButton = heading(page, "AI & developer trends");
+    const workButton = heading(page, "Project showcase");
+    const trendsHeading = page.locator("#trends-heading");
+    const workHeading = page.locator("#work-heading");
+
+    const trendsTopBefore = await headingPageTop(trendsHeading);
+    await trendsButton.click();
+    await expect(trendsButton).toHaveAttribute("aria-expanded", "true");
+    await expect.poll(async () => headingPageTop(trendsHeading)).toBeCloseTo(trendsTopBefore, 0);
+    await expect(page.locator("#work")).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+
+    await trendsButton.click();
+    await expect(trendsButton).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("#trends-section-panel")).toHaveCSS("grid-template-rows", "0px");
+
+    const workTopBefore = await headingPageTop(workHeading);
+    await workButton.click();
+    await expect(workButton).toHaveAttribute("aria-expanded", "true");
+    await expect.poll(async () => headingPageTop(workHeading)).toBeCloseTo(workTopBefore, 0);
+    await expect(page.locator("#work")).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+    await expect(page.locator("#platform")).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+
     expect(errors).toEqual([]);
   });
 

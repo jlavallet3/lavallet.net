@@ -125,32 +125,20 @@ section[id] {
 }
 
 .section-shell {
-  padding-top: 4rem;
+  /* Keep the heading anchored. Collapsed stacks use this same top pad, so
+     expanding a section does not drop the title or the content under it. */
+  padding-top: 1.35rem;
   padding-bottom: 4rem;
 }
 
 .section-shell.is-collapsed {
-  padding-top: 1.35rem;
   padding-bottom: 1.35rem;
 }
 
-/* Collapsed stacks should read as headings, not a ruled list.
-   Keep the 1px border so expanding does not shift layout; hide the paint. */
-section.border-t.is-collapsed {
-  border-top-color: transparent;
-}
-
-/* Restore the divider under an expanded section even if the next one is collapsed. */
-#trends:not(.is-collapsed) + #work.is-collapsed,
-#work:not(.is-collapsed) + #platform.is-collapsed,
-#platform:not(.is-collapsed) + #about.is-collapsed,
-#about:not(.is-collapsed) + #insights.is-collapsed {
-  border-top-color: var(--line);
-}
-
-/* Footer sits outside <main>, so hide its rule while the last section is collapsed. */
-main:has(#insights.is-collapsed) + footer.border-t,
-main:not(:has(#insights)):has(#about.is-collapsed) + footer.border-t {
+/* Full-width section rules paint edge to edge in Chromium and Edge when a
+   section opens. Keep the 1px border for layout; never paint the rule. */
+section.border-t,
+footer.border-t {
   border-top-color: transparent;
 }
 
@@ -237,6 +225,7 @@ main:not(:has(#insights)):has(#about.is-collapsed) + footer.border-t {
 .section-collapse {
   display: grid;
   grid-template-rows: 1fr;
+  align-items: start;
   transition: grid-template-rows 280ms ease;
 }
 
@@ -260,12 +249,11 @@ main:not(:has(#insights)):has(#about.is-collapsed) + footer.border-t {
 
 @media (min-width: 768px) {
   .section-shell {
-    padding-top: 6rem;
+    padding-top: 1.5rem;
     padding-bottom: 6rem;
   }
 
   .section-shell.is-collapsed {
-    padding-top: 1.5rem;
     padding-bottom: 1.5rem;
   }
 }
