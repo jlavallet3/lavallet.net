@@ -95,7 +95,12 @@ describe("hero introduction", () => {
     expect(about).not.toHaveTextContent("Enterprise architect and Microsoft certified AI developer.");
     expect(about).not.toHaveTextContent("Day to day that means development");
     expect(about).toHaveTextContent("Microsoft Agent Framework");
-    expect(within(about as HTMLElement).getByText("SQLite · SQL Server - Azure SQL · Cosmos DB")).toBeInTheDocument();
+    expect(
+      within(about as HTMLElement).getByText((_, node) => {
+        const text = node?.textContent?.replace(/\s+/g, " ").trim();
+        return node?.tagName === "LI" && text === "SQLite · SQL Server - Azure SQL · Cosmos DB";
+      }),
+    ).toBeInTheDocument();
     expect(within(about as HTMLElement).queryByText("SQL Server - Azure SQL · Cosmos DB")).not.toBeInTheDocument();
   });
 

@@ -72,7 +72,7 @@ export function AboutSection({ sectionNumber = "04" }: { sectionNumber?: "04" | 
         <ul className="grid content-start gap-2 sm:grid-cols-2">
           {credentials.map((item) => (
             <li key={item} className="panel px-4 py-3 text-sm text-balance">
-              {item}
+              {item.startsWith("SQLite") ? <SqlCredentialLabel label={item} /> : item}
             </li>
           ))}
         </ul>
@@ -81,4 +81,14 @@ export function AboutSection({ sectionNumber = "04" }: { sectionNumber?: "04" | 
       </div>
     </section>
   );
+}
+
+function SqlCredentialLabel({ label }: { label: string }) {
+  const parts = label.split(" · ");
+  return parts.map((part, index) => (
+    <span key={part}>
+      {index > 0 ? " · " : null}
+      <span className="whitespace-nowrap">{part}</span>
+    </span>
+  ));
 }
