@@ -1,4 +1,13 @@
 import {
+  faArrowTrendUp,
+  faChartPie,
+  faIdCard,
+  faLayerGroup,
+  faSitemap,
+  type IconDefinition,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
   createContext,
   useCallback,
   useContext,
@@ -14,6 +23,14 @@ import { sectionClickPath } from "../lib/clicks";
 export const COLLAPSIBLE_SECTION_IDS = ["trends", "work", "platform", "about", "insights"] as const;
 
 export type CollapsibleSectionId = (typeof COLLAPSIBLE_SECTION_IDS)[number];
+
+const SECTION_HEADING_ICONS: Record<CollapsibleSectionId, IconDefinition> = {
+  trends: faArrowTrendUp,
+  work: faLayerGroup,
+  platform: faSitemap,
+  about: faIdCard,
+  insights: faChartPie,
+};
 
 type ExpandedMap = Record<CollapsibleSectionId, boolean>;
 
@@ -202,8 +219,15 @@ export function SectionHeadingBar({
       >
         <span className="min-w-0">
           <span className="kicker">{kicker}</span>
-          <span className="section-heading-title mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-5xl">
-            {title}
+          <span className="section-heading-title-row mt-3 max-w-3xl">
+            <FontAwesomeIcon
+              icon={SECTION_HEADING_ICONS[sectionId]}
+              className="section-heading-icon"
+              aria-hidden="true"
+            />
+            <span className="section-heading-title font-display text-4xl font-semibold tracking-tight md:text-5xl">
+              {title}
+            </span>
           </span>
         </span>
         <span className="btn section-toggle" aria-hidden="true">
