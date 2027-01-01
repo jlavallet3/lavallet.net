@@ -43,18 +43,22 @@ describe("hero introduction", () => {
     expect(screen.queryByText(/My current focus is building Python and FastAPI services/i)).not.toBeInTheDocument();
   });
 
-  it("shows the updated positioning line and top-aligns the Runtime panel", () => {
+  it("shows the updated positioning line and places the Runtime panel with the first paragraph", () => {
     renderApp();
 
     const hero = document.getElementById("top");
-    expect(hero).toHaveClass("items-start");
-    expect(hero).not.toHaveClass("items-end");
+    const runtime = screen.getByRole("complementary", { name: "Platform snapshot" });
+    const firstParagraph = hero?.querySelector("p.text-muted");
+    expect(hero).toHaveClass("md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)]", "md:grid-rows-[auto_auto]");
+    expect(firstParagraph?.parentElement).toHaveClass("mt-5");
+    expect(firstParagraph?.closest(".md\\:grid-rows-subgrid")).not.toBeNull();
+    expect(runtime).toHaveClass("md:row-start-2", "md:mt-5");
+    expect(runtime).not.toHaveClass("md:row-start-1");
     expect(screen.getByText(site.positioning)).toHaveTextContent(
       "Enterprise Architect · Technical Leader · Microsoft Certified AI Developer · C#, Python, .NET & Azure Cloud",
     );
     expect(screen.queryByText("Enterprise Architect · Microsoft Certified AI Developer · .NET & Azure Cloud")).not.toBeInTheDocument();
 
-    const runtime = screen.getByRole("complementary", { name: "Platform snapshot" });
     expect(runtime).toHaveTextContent("Azure Static Web Apps Free");
     expect(runtime).toHaveTextContent("trends.json · every 12h");
     expect(runtime).toHaveTextContent("Static JSON · MCP + Foundry");

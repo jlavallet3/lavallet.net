@@ -76,6 +76,54 @@ test.describe("lavallet.net regression", () => {
     expect(errors).toEqual([]);
   });
 
+  test("aligns the Runtime panel with the first hero paragraph on desktop and stacks it on mobile", async ({ page }) => {
+    const errors = collectPageErrors(page);
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const firstParagraph = page.locator("#top p.text-muted").first();
+    const runtime = page.getByRole("complementary", { name: "Platform snapshot" });
+    const heading = page.getByRole("heading", { name: "Jack Lavallet" });
+    await expect(firstParagraph).toBeVisible();
+    await expect(runtime).toBeVisible();
+
+    const desktop = await page.evaluate(() => {
+      const paragraph = document.querySelector("#top p.text-muted");
+      const panel = document.querySelector('aside[aria-label="Platform snapshot"]');
+      const name = document.querySelector("#top h1");
+      if (!paragraph || !panel || !name) throw new Error("Hero alignment targets are missing");
+      return {
+        paragraphTop: paragraph.getBoundingClientRect().top,
+        panelTop: panel.getBoundingClientRect().top,
+        nameTop: name.getBoundingClientRect().top,
+        panelLeft: panel.getBoundingClientRect().left,
+        paragraphRight: paragraph.getBoundingClientRect().right,
+      };
+    });
+    expect(Math.abs(desktop.panelTop - desktop.paragraphTop)).toBeLessThanOrEqual(1);
+    expect(desktop.panelTop).toBeGreaterThan(desktop.nameTop + 40);
+    expect(desktop.panelLeft).toBeGreaterThan(desktop.paragraphRight);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobile = await page.evaluate(() => {
+      const paragraph = document.querySelector("#top p.text-muted");
+      const panel = document.querySelector('aside[aria-label="Platform snapshot"]');
+      const buttons = document.querySelector("#top .btn");
+      if (!paragraph || !panel || !buttons) throw new Error("Hero alignment targets are missing");
+      return {
+        paragraphTop: paragraph.getBoundingClientRect().top,
+        panelTop: panel.getBoundingClientRect().top,
+        buttonsBottom: buttons.getBoundingClientRect().bottom,
+        panelLeft: panel.getBoundingClientRect().left,
+        paragraphLeft: paragraph.getBoundingClientRect().left,
+      };
+    });
+    expect(mobile.panelTop).toBeGreaterThan(mobile.buttonsBottom);
+    expect(Math.abs(mobile.panelLeft - mobile.paragraphLeft)).toBeLessThanOrEqual(1);
+    expect(mobile.panelTop).toBeGreaterThan(mobile.paragraphTop);
+    expect(errors).toEqual([]);
+  });
+
   test("omits Website Insights until a real snapshot clears the traffic thresholds", async ({ page }) => {
     const errors = collectPageErrors(page);
     await page.route("**/data/insights.json", async (route) => {
