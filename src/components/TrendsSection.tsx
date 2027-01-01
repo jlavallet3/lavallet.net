@@ -196,7 +196,7 @@ export function TrendsSection({
     >
       <SectionHeadingBar sectionId="trends" kicker="01 — Trends" title="AI & developer trends" updated />
       <SectionPanel sectionId="trends">
-      <p className="mt-4 max-w-2xl text-muted">
+      <p className="mt-4 text-muted">
         Two ways to feed this page. The default is a free scheduled pipeline. The other is the on-demand path a
         Foundry service would take, shown as a walkthrough until that API is deployed.
       </p>

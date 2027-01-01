@@ -89,6 +89,16 @@ describe("hero introduction", () => {
     }
 
     expect(about).toHaveTextContent("Bio placeholder.");
+    expect(
+      within(about as HTMLElement)
+        .getAllByRole("link", { hidden: true })
+        .map((link) => link.textContent?.replace(/\s*\(opens in a new tab\)\s*$/, "").trim())
+        .filter((label) => label?.startsWith("Microsoft Certified:")),
+    ).toEqual([
+      "Microsoft Certified: Multi-Agent AI Solutions Expert",
+      "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+      "Microsoft Certified: Azure AI Fundamentals",
+    ]);
     expect(about).toHaveTextContent("Microsoft Certified: Multi-Agent AI Solutions Expert");
     expect(about).toHaveTextContent("[in progress]");
     expect(within(about as HTMLElement).getAllByText("Certification placeholder")).toHaveLength(2);

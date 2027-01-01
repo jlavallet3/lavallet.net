@@ -16,11 +16,11 @@ export function AboutSection({ sectionNumber = "04" }: { sectionNumber?: "04" | 
       <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>
         <SectionHeadingBar sectionId="about" kicker={`${sectionNumber} — About`} title="About & credentials" />
         <SectionPanel sectionId="about">
+      <p className="mt-8 text-lg text-muted">Bio placeholder.</p>
       <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div>
-          <p className="mt-0 text-lg text-muted">Bio placeholder.</p>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-muted">
-            {CERTIFICATIONS.map((credential) => (
+          <ul className="mt-0 list-disc space-y-2 pl-5 text-muted">
+            {[...CERTIFICATIONS].reverse().map((credential) => (
               <li key={credential.id}>
                 <CertLink id={credential.id} href={credential.href} label={credential.name} />
                 {"inProgress" in credential && credential.inProgress ? " [in progress]" : null}
