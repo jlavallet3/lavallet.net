@@ -61,7 +61,16 @@ test.describe("lavallet.net regression", () => {
     await expect(page.getByText("01 — Trends")).toBeVisible();
     await expect(page.getByText("02 — Work")).toBeVisible();
     await expect(page.getByText("03 — Architecture")).toBeVisible();
-    await expect(page.getByText("04 — About")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Website Insights" })).toBeVisible();
+    await expect(page.getByText("04 — Insights")).toBeVisible();
+    await expect(page.getByText("05 — About")).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link")).toHaveText([
+      "Trends",
+      "Work",
+      "Architecture",
+      "Insights",
+      "About",
+    ]);
     await expandSection(page, "AI & developer trends");
     await expect(page.locator("#trends").getByText(/Last updated/i)).toBeVisible();
     expect(errors).toEqual([]);
@@ -79,6 +88,8 @@ test.describe("lavallet.net regression", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Website Insights" })).toHaveCount(0);
     await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" })).toHaveCount(0);
+    await expect(page.getByText("04 — About")).toBeVisible();
+    await expect(page.getByText("05 — About")).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 
@@ -96,7 +107,11 @@ test.describe("lavallet.net regression", () => {
     await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" })).toBeVisible();
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Insights" }).click();
     await expect(heading(page, "Website Insights")).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByText("05 — Insights")).toBeVisible();
+    await expect(page.getByText("04 — Insights")).toBeVisible();
+    await expect(page.getByText("05 — About")).toBeVisible();
+    const insightsBox = await page.locator("#insights").boundingBox();
+    const aboutBox = await page.locator("#about").boundingBox();
+    expect(insightsBox && aboutBox && insightsBox.y < aboutBox.y).toBeTruthy();
     await expect(page.getByRole("tab", { name: /Weekly/i })).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("tab", { name: /Yearly/i })).toHaveCount(0);
     await expect(page.getByText("42", { exact: true })).toBeVisible();

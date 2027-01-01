@@ -83,8 +83,8 @@ function Shell() {
           <TrendsSection trends={trends} loading={loading} error={error} onTrends={setTrends} />
           <ProjectsSection />
           <PlatformSection />
-          <AboutSection />
           {showInsights ? <InsightsSection insights={insights} /> : null}
+          <AboutSection sectionNumber={showInsights ? "05" : "04"} />
         </main>
         <Footer />
       </SectionCollapseProvider>

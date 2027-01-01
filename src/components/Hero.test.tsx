@@ -53,6 +53,14 @@ describe("hero introduction", () => {
       "Enterprise Architect · Technical Leader · Microsoft Certified AI Developer · C#, Python, .NET & Azure Cloud",
     );
     expect(screen.queryByText("Enterprise Architect · Microsoft Certified AI Developer · .NET & Azure Cloud")).not.toBeInTheDocument();
+
+    const runtime = screen.getByRole("complementary", { name: "Platform snapshot" });
+    expect(runtime).toHaveTextContent("Azure Static Web Apps Free");
+    expect(runtime).toHaveTextContent("trends.json · every 12h");
+    expect(runtime).toHaveTextContent("Static JSON · MCP + Foundry");
+    expect(runtime).toHaveTextContent("Container Apps · SQLite · Azure SQL · Cosmos DB");
+    expect(runtime).toHaveTextContent("Microsoft Foundry");
+    expect(runtime).not.toHaveTextContent("Container Apps · SQL · Cosmos");
   });
 
   it("links the hero certification listing and removes it from About", () => {

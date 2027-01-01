@@ -41,6 +41,7 @@ describe("collapsible sections", () => {
     expect(screen.getByText("02 — Work")).toBeInTheDocument();
     expect(screen.getByText("03 — Architecture")).toBeInTheDocument();
     expect(screen.getByText("04 — About")).toBeInTheDocument();
+    expect(screen.queryByText("05 — About")).not.toBeInTheDocument();
     expect(screen.queryByText("01 — Signal")).not.toBeInTheDocument();
     expect(screen.queryByText("03 — Platform")).not.toBeInTheDocument();
   });

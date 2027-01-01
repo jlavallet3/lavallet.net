@@ -48,7 +48,11 @@ describe("Website Insights section", () => {
     renderApp();
 
     const heading = await screen.findByRole("button", { name: /Website Insights/i });
-    expect(screen.getByText("05 — Insights")).toBeInTheDocument();
+    expect(screen.getByText("04 — Insights")).toBeInTheDocument();
+    expect(screen.getByText("05 — About")).toBeInTheDocument();
+    expect(screen.queryByText("04 — About")).not.toBeInTheDocument();
+    const navLinks = within(screen.getByRole("navigation", { name: "Primary" })).getAllByRole("link");
+    expect(navLinks.map((link) => link.textContent)).toEqual(["Trends", "Work", "Architecture", "Insights", "About"]);
     expect(heading.querySelector(".section-heading-icon")).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByRole("navigation", { name: "Primary" })).toHaveTextContent("Insights");
     await user.click(heading);

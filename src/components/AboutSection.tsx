@@ -2,7 +2,7 @@ import { credentials, site } from "../data/site";
 import { trackClick } from "../lib/analytics";
 import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
 
-export function AboutSection() {
+export function AboutSection({ sectionNumber = "04" }: { sectionNumber?: "04" | "05" }) {
   const linkedin = site.linkedin.includes("/in/") ? site.linkedin : "https://www.linkedin.com/";
   const { expanded } = useSectionCollapse("about");
 
@@ -13,7 +13,7 @@ export function AboutSection() {
       aria-labelledby="about-heading"
     >
       <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>
-        <SectionHeadingBar sectionId="about" kicker="04 — About" title="About & credentials" />
+        <SectionHeadingBar sectionId="about" kicker={`${sectionNumber} — About`} title="About & credentials" />
         <SectionPanel sectionId="about">
       <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div>

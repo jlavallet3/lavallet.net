@@ -72,7 +72,7 @@ export function Hero({ generatedAt }: { generatedAt: string | null }) {
           <Row label="Host" value="Azure Static Web Apps Free" />
           <Row label="Pipeline" value="trends.json · every 12h" />
           <Row label="Patterns" value="Static JSON · MCP + Foundry" />
-          <Row label="Apps" value="Container Apps · SQL · Cosmos" />
+          <Row label="Apps" value="Container Apps · SQLite · Azure SQL · Cosmos DB" />
           <Row label="Models" value="Microsoft Foundry" />
           <Row label="Snapshot" value={generatedAt ? formatTimestamp(generatedAt) : "Loading…"} />
         </dl>

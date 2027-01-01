@@ -51,7 +51,7 @@ export function InsightsSection({ insights }: { insights: InsightsFile | null })
       aria-labelledby="insights-heading"
     >
       <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>
-        <SectionHeadingBar sectionId="insights" kicker="05 — Insights" title="Website Insights" updated />
+        <SectionHeadingBar sectionId="insights" kicker="04 — Insights" title="Website Insights" updated />
         <SectionPanel sectionId="insights">
           <p className="mt-4 max-w-2xl text-muted">
             Aggregated, privacy-safe counts from Application Insights and Microsoft Clarity. No IP addresses, user

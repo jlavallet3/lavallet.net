@@ -7,11 +7,12 @@ const LINKS = [
   { href: "#trends", label: "Trends" },
   { href: "#work", label: "Work" },
   { href: "#platform", label: "Architecture" },
-  { href: "#about", label: "About" },
 ];
 
 export function Navbar({ showInsights = false }: { showInsights?: boolean }) {
-  const links = showInsights ? [...LINKS, { href: "#insights", label: "Insights" }] : LINKS;
+  const links = showInsights
+    ? [...LINKS, { href: "#insights", label: "Insights" }, { href: "#about", label: "About" }]
+    : [...LINKS, { href: "#about", label: "About" }];
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const next = theme === "dark" ? "light" : "dark";
