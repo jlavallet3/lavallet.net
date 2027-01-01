@@ -94,6 +94,13 @@ describe("hero introduction", () => {
     expect(bioParagraphs.map((node) => node.textContent)).toEqual([...ABOUT_BIO]);
     expect(bioParagraphs).toHaveLength(3);
     expect(about).toHaveTextContent("my injury – it led me to teach an adult Bible study for more than ten years – and I lean on it now");
+    const certificationsHeading = within(about as HTMLElement).getByRole("heading", {
+      level: 3,
+      name: "Professional Certifications",
+      hidden: true,
+    });
+    expect(certificationsHeading).toHaveClass("font-display", "text-xl", "font-semibold", "tracking-tight");
+    expect(certificationsHeading.nextElementSibling?.tagName).toBe("UL");
     expect(
       within(about as HTMLElement)
         .getAllByRole("link", { hidden: true })
