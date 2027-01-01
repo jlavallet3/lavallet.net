@@ -225,7 +225,7 @@ export function SectionHeadingBar({
               className="section-heading-icon"
               aria-hidden="true"
             />
-            <span className="section-heading-title font-display text-4xl font-semibold tracking-tight md:text-5xl">
+            <span className="section-heading-title font-display text-[2rem] font-semibold leading-[1.15] tracking-tight md:text-[2.5rem] md:leading-none">
               {title}
             </span>
           </span>

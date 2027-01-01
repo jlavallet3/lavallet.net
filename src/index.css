@@ -94,6 +94,32 @@ body {
   line-height: 1.55;
 }
 
+/* Dark theme: nebula is a fixed backdrop. The scrolling page stays transparent
+   so the image remains visible behind the content the whole time. */
+html.dark,
+.dark body {
+  background-color: transparent;
+  background-image: none;
+}
+
+.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #090b10;
+  background-image: url("/background-nebula.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.dark #root {
+  position: relative;
+  z-index: 1;
+}
+
 section[id] {
   scroll-margin-top: 5.25rem;
 }
@@ -216,11 +242,20 @@ main:not(:has(#insights)):has(#about.is-collapsed) + footer.border-t {
 
 .section-collapse.is-collapsed {
   grid-template-rows: 0fr;
+  /* Inner overflow:hidden clips painting, but nested overflow still extends
+     the document. Paint containment keeps scroll height on visible content. */
+  contain: paint;
 }
 
 .section-collapse-inner {
   min-height: 0;
   overflow: hidden;
+}
+
+/* The top-clicks list scrolls inside the panel. Its offscreen rows must not
+   extend the page scroll height while Insights is expanded. */
+.top-clicks {
+  contain: paint;
 }
 
 @media (min-width: 768px) {
