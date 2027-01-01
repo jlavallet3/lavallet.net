@@ -68,6 +68,9 @@ test.describe("lavallet.net regression", () => {
   test("boots the production build with no console errors or page exceptions", async ({ page }) => {
     const errors = collectPageErrors(page);
     await page.goto("/");
+    await expect(page).toHaveTitle("Jack Lavallet · Enterprise Architect · Technical Leader · Microsoft Certified in AI");
+    const jsonLd = await page.locator('script[type="application/ld+json"]').evaluate((node) => node.textContent ?? "");
+    expect(jsonLd).toContain('"jobTitle": "Enterprise Architect · Technical Leader · Microsoft Certified in AI"');
     await expect(page.getByRole("heading", { name: "Jack Lavallet" })).toBeVisible();
     await expect(
       page.getByText("Enterprise Architect · Technical Leader · Microsoft Certified in AI · C#, Python, .NET & Azure Cloud"),
