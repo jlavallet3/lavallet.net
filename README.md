@@ -1,6 +1,6 @@
 # lavallet.net
 
-Portfolio hub for Jack Lavallet — Microsoft certified AI developer and .NET / Azure cloud architect.
+Portfolio hub for Jack Lavallet — Microsoft Certified in AI and .NET / Azure cloud architect.
 
 The site is a static React app (Vite, TypeScript, Tailwind). It is meant to deploy on **Azure Static Web Apps (Free)** from GitHub Actions. Charts and the news list read `public/data/trends.json`, which a scheduled workflow refreshes from free public endpoints. A second scheduled workflow can refresh `public/data/insights.json` from Application Insights and Microsoft Clarity. Until that snapshot exists, the Website Insights section stays hidden. When a snapshot exists but a period is below its traffic threshold, the section stays visible and that period shows zeros with no charts.
 

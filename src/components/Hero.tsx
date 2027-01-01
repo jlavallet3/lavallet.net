@@ -76,7 +76,8 @@ export function Hero({ generatedAt, showInsights = false }: { generatedAt: strin
             className="btn btn-solid"
             href={site.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
+            aria-label="GitHub (opens in a new tab)"
             onClick={() =>
               trackClick("/clicks/github", "portfolio_cta_clicked", { label: "GitHub", target: site.github })
             }
@@ -84,10 +85,11 @@ export function Hero({ generatedAt, showInsights = false }: { generatedAt: strin
             GitHub
           </a>
           <a
-            className="btn"
+            className="btn btn-solid"
             href={linkedin}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn (opens in a new tab)"
             onClick={() =>
               trackClick("/clicks/linkedin", "portfolio_cta_clicked", { label: "LinkedIn", target: linkedin })
             }

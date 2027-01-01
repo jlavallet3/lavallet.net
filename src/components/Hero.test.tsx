@@ -59,9 +59,10 @@ describe("hero introduction", () => {
     expect(runtime).toHaveClass("hero-runtime");
     expect(runtime?.parentElement).toHaveClass("hero-flow");
     expect(screen.getByText(site.positioning)).toHaveTextContent(
-      "Enterprise Architect · Technical Leader · Microsoft Certified AI Developer · C#, Python, .NET & Azure Cloud",
+      "Enterprise Architect · Technical Leader · Microsoft Certified in AI · C#, Python, .NET & Azure Cloud",
     );
     expect(screen.queryByText("Enterprise Architect · Microsoft Certified AI Developer · .NET & Azure Cloud")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Microsoft Certified AI Developer/i)).not.toBeInTheDocument();
 
     expect(runtime).toHaveTextContent("Azure Static Web Apps Free");
     expect(runtime).toHaveTextContent("trends.json · every 12h");
@@ -140,7 +141,9 @@ describe("hero introduction", () => {
     }
     expect(about).not.toHaveTextContent("Enterprise architect and Microsoft certified AI developer.");
     expect(about).not.toHaveTextContent("Day to day that means development");
+    expect(about).toHaveTextContent("Microsoft Certified in AI");
     expect(about).toHaveTextContent("Microsoft Agent Framework");
+    expect(about).not.toHaveTextContent("Microsoft Certified AI Developer");
     expect(
       within(about as HTMLElement).getByText((_, node) => {
         const text = node?.textContent?.replace(/\s+/g, " ").trim();
@@ -164,7 +167,16 @@ describe("hero introduction", () => {
     expect(hero.queryByRole("link", { name: "Insights" })).not.toBeInTheDocument();
     expect(hero.queryByRole("link", { name: "Projects" })).not.toBeInTheDocument();
     expect(hero.queryByRole("link", { name: "Live Trends" })).not.toBeInTheDocument();
-    expect(hero.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", site.github);
-    expect(hero.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", site.linkedin);
+    const github = hero.getByRole("link", { name: "GitHub (opens in a new tab)" });
+    const linkedin = hero.getByRole("link", { name: "LinkedIn (opens in a new tab)" });
+    expect(github).toHaveAttribute("href", site.github);
+    expect(github).toHaveAttribute("target", "_blank");
+    expect(github).toHaveAttribute("rel", "noopener noreferrer");
+    expect(github).toHaveClass("btn", "btn-solid");
+    expect(linkedin).toHaveAttribute("href", "https://www.linkedin.com/in/jlavallet/");
+    expect(linkedin).toHaveAttribute("target", "_blank");
+    expect(linkedin).toHaveAttribute("rel", "noopener noreferrer");
+    expect(linkedin).toHaveClass("btn", "btn-solid");
+    expect(linkedin.className).toBe(github.className);
   });
 });

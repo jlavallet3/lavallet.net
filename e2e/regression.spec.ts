@@ -74,7 +74,7 @@ test.describe("lavallet.net regression", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Jack Lavallet" })).toBeVisible();
     await expect(
-      page.getByText("Enterprise Architect · Technical Leader · Microsoft Certified AI Developer · C#, Python, .NET & Azure Cloud"),
+      page.getByText("Enterprise Architect · Technical Leader · Microsoft Certified in AI · C#, Python, .NET & Azure Cloud"),
     ).toBeVisible();
     await expect(page.getByText("01 — Trends")).toBeVisible();
     await expect(page.getByText("02 — Work")).toBeVisible();
@@ -302,6 +302,15 @@ test.describe("lavallet.net regression", () => {
       "GitHub",
       "LinkedIn",
     ]);
+    const githubPill = page.locator("#top").getByRole("link", { name: "GitHub (opens in a new tab)" });
+    const linkedinPill = page.locator("#top").getByRole("link", { name: "LinkedIn (opens in a new tab)" });
+    await expect(githubPill).toHaveClass(/btn-solid/);
+    await expect(linkedinPill).toHaveClass(/btn-solid/);
+    await expect(githubPill).toHaveAttribute("target", "_blank");
+    await expect(linkedinPill).toHaveAttribute("target", "_blank");
+    await expect(githubPill).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(linkedinPill).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(linkedinPill).toHaveAttribute("href", "https://www.linkedin.com/in/jlavallet/");
 
     expect(errors).toEqual([]);
   });
