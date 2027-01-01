@@ -20,21 +20,23 @@ export function Hero({ generatedAt }: { generatedAt: string | null }) {
         <p className="mt-5 max-w-2xl text-balance font-display text-xl font-medium tracking-tight text-copper md:text-2xl">
           {site.positioning}
         </p>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-          Enterprise .NET is the foundation of my work. For more than 25 years, I have built products and custom
-          software using C#, JavaScript, Java, and a range of libraries and SDKs. I have worked with both small and
-          large teams, and I enjoy mentoring, facilitating collaboration, and leading teams toward success. I also
-          enjoy working with leaders and stakeholders to turn ideas and requirements into products and solutions.
-        </p>
-        <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-          I am committed to continuous learning. I am currently building React and FastAPI web applications hosted in
-          Microsoft Azure, using SQLite, Azure SQL, and Cosmos DB as the applications evolve. Each application either
-          has or will have AI features that connect to agents hosted in Microsoft Foundry.
-        </p>
-        <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-          I develop with Grok Bot, Grok Build (Cursor), VS Code, GitHub Copilot, and Visual Studio. GitHub and Azure
-          bring delivery together, from backlog and pipelines to staging and production.
-        </p>
+        <div className="mt-5 max-w-xl space-y-8">
+          <p className="text-lg leading-relaxed text-muted">
+            Enterprise .NET is the foundation of my work. For more than 25 years, I have built products and custom
+            software using C#, JavaScript, Java, and a range of libraries and SDKs. I have worked with both small and
+            large teams, and I enjoy mentoring, facilitating collaboration, and leading teams toward success. I also
+            enjoy working with leaders and stakeholders to turn ideas and requirements into products and solutions.
+          </p>
+          <p className="text-lg leading-relaxed text-muted">
+            I am committed to continuous learning. I am currently building React and FastAPI web applications hosted in
+            Microsoft Azure, using SQLite, Azure SQL, and Cosmos DB as the applications evolve. Each application either
+            has or will have AI features that connect to agents hosted in Microsoft Foundry.
+          </p>
+          <p className="text-lg leading-relaxed text-muted">
+            I develop with Grok Bot, Grok Build (Cursor), VS Code, GitHub Copilot, and Visual Studio. GitHub and Azure
+            bring delivery together, from backlog and pipelines to staging and production.
+          </p>
+        </div>
         <div className="mt-8 flex flex-wrap gap-2">
           {QUICK_LINKS.map((link) =>
             link.external ? (

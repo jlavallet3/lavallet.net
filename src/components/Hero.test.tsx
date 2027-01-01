@@ -19,10 +19,12 @@ describe("hero introduction", () => {
     const hero = document.getElementById("top");
     expect(hero).not.toBeNull();
 
-    const intro = Array.from(hero!.querySelectorAll("p.text-muted")).map((node) =>
-      node.textContent?.replace(/\s+/g, " ").trim(),
-    );
+    const introNodes = Array.from(hero!.querySelectorAll("p.text-muted"));
+    const intro = introNodes.map((node) => node.textContent?.replace(/\s+/g, " ").trim());
     expect(intro).toEqual([...HERO_PARAGRAPHS]);
+    expect(introNodes[0]?.parentElement).toHaveClass("space-y-8");
+    expect(introNodes[1]?.parentElement).toBe(introNodes[0]?.parentElement);
+    expect(introNodes[2]?.parentElement).toBe(introNodes[0]?.parentElement);
 
     for (const copy of HERO_PARAGRAPHS) {
       expect(screen.getByText(copy)).toBeInTheDocument();
