@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fixtureInsights } from "../test/insightsFixture";
 import { mockTrendsFetch, mockValidTrendsFetch, renderApp } from "../test/renderApp";
 import { jsonResponse, validTrends } from "../test/trendsFixture";
@@ -108,6 +108,34 @@ describe("collapsible sections", () => {
     expect(headingButton(/Project showcase/i)).toHaveAttribute("aria-expanded", "true");
     expect(headingButton(/AI & developer trends/i)).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByText(/Four apps the family can actually use/i)).toBeInTheDocument();
+  });
+
+  it("scrolls a section header into view on expand but not on collapse or initial load", async () => {
+    const user = userEvent.setup();
+    const scrollIntoView = vi.mocked(HTMLElement.prototype.scrollIntoView);
+    renderApp();
+
+    expect(scrollIntoView).not.toHaveBeenCalled();
+
+    const trends = headingButton(/AI & developer trends/i);
+    await user.click(trends);
+    expect(trends).toHaveAttribute("aria-expanded", "true");
+    expect(trends).toHaveFocus();
+
+    await waitFor(() => {
+      expect(scrollIntoView).toHaveBeenCalled();
+    });
+    expect(scrollIntoView.mock.contexts).toContain(document.getElementById("trends-heading"));
+    expect(scrollIntoView).toHaveBeenCalledWith({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    scrollIntoView.mockClear();
+    await user.click(trends);
+    expect(trends).toHaveAttribute("aria-expanded", "false");
+    await new Promise((resolve) => window.setTimeout(resolve, 400));
+    expect(scrollIntoView).not.toHaveBeenCalled();
   });
 
   it("auto-expands a collapsed section from navbar and hero jump links", async () => {

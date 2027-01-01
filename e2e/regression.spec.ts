@@ -56,10 +56,6 @@ function heading(page: Page, title: string) {
   return page.locator(".section-heading-bar", { hasText: title });
 }
 
-async function headingPageTop(locator: ReturnType<Page["locator"]>) {
-  return locator.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-}
-
 async function expandSection(page: Page, title: string) {
   const button = heading(page, title);
   if ((await button.getAttribute("aria-expanded")) !== "true") {
@@ -223,7 +219,9 @@ test.describe("lavallet.net regression", () => {
     expect(errors).toEqual([]);
   });
 
-  test("keeps the heading in place and does not paint a full-width rule when expanding", async ({ page }) => {
+  test("scrolls an expanded section header below the sticky bar and does not paint a full-width rule", async ({
+    page,
+  }) => {
     const errors = collectPageErrors(page);
     await page.goto("/");
 
@@ -232,22 +230,66 @@ test.describe("lavallet.net regression", () => {
     const trendsHeading = page.locator("#trends-heading");
     const workHeading = page.locator("#work-heading");
 
-    const trendsTopBefore = await headingPageTop(trendsHeading);
     await trendsButton.click();
     await expect(trendsButton).toHaveAttribute("aria-expanded", "true");
-    await expect.poll(async () => headingPageTop(trendsHeading)).toBeCloseTo(trendsTopBefore, 0);
+    await expect
+      .poll(async () => {
+        const headerBottom = await page.locator("header").evaluate((el) => el.getBoundingClientRect().bottom);
+        const headingTop = await trendsHeading.evaluate((el) => el.getBoundingClientRect().top);
+        return headingTop - headerBottom;
+      })
+      .toBeGreaterThanOrEqual(4);
+    await expect
+      .poll(async () => trendsHeading.evaluate((el) => el.getBoundingClientRect().top))
+      .toBeLessThan(120);
     await expect(page.locator("#work")).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
 
     await trendsButton.click();
     await expect(trendsButton).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("#trends-section-panel")).toHaveCSS("grid-template-rows", "0px");
 
-    const workTopBefore = await headingPageTop(workHeading);
     await workButton.click();
     await expect(workButton).toHaveAttribute("aria-expanded", "true");
-    await expect.poll(async () => headingPageTop(workHeading)).toBeCloseTo(workTopBefore, 0);
+    await expect
+      .poll(async () => {
+        const headerBottom = await page.locator("header").evaluate((el) => el.getBoundingClientRect().bottom);
+        const headingTop = await workHeading.evaluate((el) => el.getBoundingClientRect().top);
+        return headingTop - headerBottom;
+      })
+      .toBeGreaterThanOrEqual(4);
     await expect(page.locator("#work")).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
     await expect(page.locator("#platform")).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+
+    expect(errors).toEqual([]);
+  });
+
+  test("positions an expanded Insights header below the sticky bar on desktop and mobile", async ({ page }) => {
+    const errors = collectPageErrors(page);
+
+    for (const viewport of [
+      { width: 1280, height: 900 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
+      const insightsButton = heading(page, "Website Insights");
+      await insightsButton.click();
+      await expect(insightsButton).toHaveAttribute("aria-expanded", "true");
+      await expect
+        .poll(async () => {
+          const headerBottom = await page.locator("header").evaluate((el) => el.getBoundingClientRect().bottom);
+          const headingTop = await page.locator("#insights-heading").evaluate((el) => el.getBoundingClientRect().top);
+          return headingTop - headerBottom;
+        })
+        .toBeGreaterThanOrEqual(4);
+      await expect
+        .poll(async () => {
+          const headerBottom = await page.locator("header").evaluate((el) => el.getBoundingClientRect().bottom);
+          const headingTop = await page.locator("#insights-heading").evaluate((el) => el.getBoundingClientRect().top);
+          return headingTop - headerBottom;
+        })
+        .toBeLessThan(28);
+    }
 
     expect(errors).toEqual([]);
   });

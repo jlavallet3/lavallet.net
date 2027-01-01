@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "../data/site";
 import { trackClick } from "../lib/analytics";
 import { useTheme } from "../theme/ThemeProvider";
@@ -15,11 +15,28 @@ export function Navbar({ showInsights = false }: { showInsights?: boolean }) {
     : [...LINKS, { href: "#about", label: "About" }];
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const next = theme === "dark" ? "light" : "dark";
   const linkedin = site.linkedin.includes("/in/") ? site.linkedin : "https://www.linkedin.com/";
 
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const updateHeaderHeight = () => {
+      document.documentElement.style.setProperty("--site-header-height", `${header.getBoundingClientRect().height}px`);
+    };
+    updateHeaderHeight();
+    const observer = new ResizeObserver(updateHeaderHeight);
+    observer.observe(header);
+    window.addEventListener("resize", updateHeaderHeight);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateHeaderHeight);
+    };
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-nav backdrop-blur-md">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line bg-nav backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
         <a
           href="#top"

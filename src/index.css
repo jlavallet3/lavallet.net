@@ -29,6 +29,8 @@
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --sans: "Source Sans 3", "Segoe UI", sans-serif;
   --display: Outfit, "Source Sans 3", sans-serif;
+  --site-header-height: 3.8125rem;
+  --section-scroll-gap: 0.75rem;
 }
 
 .dark {
@@ -152,8 +154,9 @@ html.light,
   z-index: 1;
 }
 
-section[id] {
-  scroll-margin-top: 5.25rem;
+section[id],
+.section-heading {
+  scroll-margin-top: calc(var(--site-header-height) + var(--section-scroll-gap));
 }
 
 .hero-flow {
