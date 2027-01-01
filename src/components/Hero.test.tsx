@@ -2,6 +2,7 @@ import { screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { mockValidTrendsFetch, renderApp } from "../test/renderApp";
 import { site } from "../data/site";
+import { ABOUT_BIO } from "./AboutSection";
 import { CERTIFICATIONS, OTHER_CERTIFICATIONS } from "./CertLink";
 
 const HERO_PARAGRAPHS = [
@@ -88,7 +89,11 @@ describe("hero introduction", () => {
       expect(aboutLink).toHaveAttribute("target", "_blank");
     }
 
-    expect(about).toHaveTextContent("Bio placeholder.");
+    expect(about).not.toHaveTextContent("Bio placeholder.");
+    const bioParagraphs = Array.from(about!.querySelectorAll(".space-y-4 > p.text-lg.text-muted"));
+    expect(bioParagraphs.map((node) => node.textContent)).toEqual([...ABOUT_BIO]);
+    expect(bioParagraphs).toHaveLength(3);
+    expect(about).toHaveTextContent("my injury – it led me to teach an adult Bible study for more than ten years – and I lean on it now");
     expect(
       within(about as HTMLElement)
         .getAllByRole("link", { hidden: true })

@@ -384,7 +384,12 @@ test.describe("lavallet.net regression", () => {
     await expect(hero).not.toContainText("[in progress]");
 
     await expandSection(page, "About & credentials");
-    await expect(page.locator("#about")).toContainText("Bio placeholder.");
+    await expect(page.locator("#about")).not.toContainText("Bio placeholder.");
+    await expect(page.locator("#about p.text-lg.text-muted")).toHaveText([
+      "I grew up between two influences: a mechanical engineer father and a teacher mother. I spent countless days in my dad's shop learning how things work, how to fix them, and how to picture a solution before building it. I started college in architecture, but a spinal cord injury at 18 changed my path. I rebuilt my life, switched to computer engineering, and got to watch the World Wide Web be born. I built my career on it, and AI feels like the next paradigm shift I get to be part of. It's an exciting time.",
+      "People I've worked with would tell you I'm happiest learning something new and then helping others put it to work. I love to teach, collaborate, and encourage, and I try to lead by example. I'm quick to spot the edge cases and unhappy paths, but I don't let them stall a good solution. I live by the golden rule: respect is earned, you give it to get it, and you lead from the front.",
+      "Outside of work, I'm a dad of four, and watching them grow humbles me. My oldest is about to graduate as a third-generation Auburn engineering major, and her siblings are headed toward nursing, the Air Force, and the finish line at their next cross-country meet. I'm an Auburn football season ticket holder (basketball tickets are still on the wish list), and I've spent plenty of time on 3D printing, CAD/CAM, camping, and travel. My Christian faith has carried me, especially through rebuilding after my injury – it led me to teach an adult Bible study for more than ten years – and I lean on it now in this season of health recovery and career transition.",
+    ]);
     await expect(page.locator("#about")).toContainText("Microsoft Certified: Azure AI Fundamentals");
     await expect(page.locator("#about")).toContainText("Microsoft Certified: Azure AI Apps and Agents Developer Associate");
     await expect(page.locator("#about")).toContainText("Microsoft Certified: Multi-Agent AI Solutions Expert");

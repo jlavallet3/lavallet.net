@@ -4,6 +4,12 @@ import { CERTIFICATIONS, CertLink, OTHER_CERTIFICATIONS } from "./CertLink";
 import { SectionHeadingBar, SectionPanel, useSectionCollapse } from "./SectionCollapse";
 import { StatusChip } from "./StatusChip";
 
+export const ABOUT_BIO = [
+  "I grew up between two influences: a mechanical engineer father and a teacher mother. I spent countless days in my dad's shop learning how things work, how to fix them, and how to picture a solution before building it. I started college in architecture, but a spinal cord injury at 18 changed my path. I rebuilt my life, switched to computer engineering, and got to watch the World Wide Web be born. I built my career on it, and AI feels like the next paradigm shift I get to be part of. It's an exciting time.",
+  "People I've worked with would tell you I'm happiest learning something new and then helping others put it to work. I love to teach, collaborate, and encourage, and I try to lead by example. I'm quick to spot the edge cases and unhappy paths, but I don't let them stall a good solution. I live by the golden rule: respect is earned, you give it to get it, and you lead from the front.",
+  "Outside of work, I'm a dad of four, and watching them grow humbles me. My oldest is about to graduate as a third-generation Auburn engineering major, and her siblings are headed toward nursing, the Air Force, and the finish line at their next cross-country meet. I'm an Auburn football season ticket holder (basketball tickets are still on the wish list), and I've spent plenty of time on 3D printing, CAD/CAM, camping, and travel. My Christian faith has carried me, especially through rebuilding after my injury – it led me to teach an adult Bible study for more than ten years – and I lean on it now in this season of health recovery and career transition.",
+] as const;
+
 export function AboutSection({ sectionNumber = "04" }: { sectionNumber?: "04" | "05" }) {
   const linkedin = site.linkedin.includes("/in/") ? site.linkedin : "https://www.linkedin.com/";
   const { expanded } = useSectionCollapse("about");
@@ -17,7 +23,13 @@ export function AboutSection({ sectionNumber = "04" }: { sectionNumber?: "04" | 
       <div className={`section-shell mx-auto max-w-6xl px-5 ${expanded ? "" : "is-collapsed"}`}>
         <SectionHeadingBar sectionId="about" kicker={`${sectionNumber} — About`} title="About & credentials" />
         <SectionPanel sectionId="about">
-      <p className="mt-8 text-lg text-muted">Bio placeholder.</p>
+      <div className="mt-8 space-y-4">
+        {ABOUT_BIO.map((paragraph) => (
+          <p key={paragraph} className="text-lg text-muted">
+            {paragraph}
+          </p>
+        ))}
+      </div>
       <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div>
           <ul className="mt-0 list-disc space-y-2 pl-5 text-muted">

@@ -9,7 +9,7 @@ const SECTIONS = [
   { id: "trends", title: /AI & developer trends/i, content: /Two ways to feed this page/i },
   { id: "work", title: /Project showcase/i, content: /Four apps the family can actually use/i },
   { id: "platform", title: /How lavallet.net is put together/i, content: /A free static host for the portfolio/i },
-  { id: "about", title: /About & credentials/i, content: /Bio placeholder/i },
+  { id: "about", title: /About & credentials/i, content: /I grew up between two influences/i },
 ] as const;
 
 function headingButton(title: RegExp) {
