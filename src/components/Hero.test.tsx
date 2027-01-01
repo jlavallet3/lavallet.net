@@ -4,7 +4,7 @@ import { mockValidTrendsFetch, renderApp } from "../test/renderApp";
 
 const HERO_PARAGRAPHS = [
   "Enterprise .NET is the foundation of my work. For more than 25 years, I have built products and custom software using C#, JavaScript, Java, and a range of libraries and SDKs. I have worked with both small and large teams, and I enjoy mentoring, facilitating collaboration, and leading teams toward success. I also enjoy working with business leaders and stakeholders to turn ideas and requirements into products and solutions.",
-  "I am committed to continuous learning. I hold various certifications with my latest focusing on AI (AI-901, AI-103, and AI-500 [in progress]). I am currently building React and FastAPI web applications hosted in Microsoft Azure, using SQLite, Azure SQL, and Cosmos DB as the applications evolve. Each application either has or will have AI features that connect to agents hosted in Microsoft Foundry.",
+  "I am committed to continuous learning. I hold various certifications with my latest focusing on AI. I am currently building React and FastAPI web applications hosted in Microsoft Azure, using SQLite, Azure SQL, and Cosmos DB as the applications evolve. Each application either has or will have AI features that connect to agents hosted in Microsoft Foundry.",
   "I develop with Grok Bot, Grok Build (Cursor), VS Code, GitHub Copilot, and Visual Studio. GitHub and Azure bring delivery together, from backlog and pipelines to staging and production.",
 ] as const;
 
