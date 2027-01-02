@@ -34,44 +34,44 @@ export const projects: Project[] = [
     slug: "meal-planner",
     name: "Family Meal & Grocery Planner",
     summary:
-      "A weekly meal plan and grocery list one household actually cooks from, generated from the pantry and the family's constraints.",
+      "A weekly meal plan and grocery list one household actually cooks from. The grocery list comes from the saved week, the pantry, and the family's dietary toggles.",
     demoMode:
-      "One click opens a pre-seeded sample kitchen — preferences, pantry counts, and a saved week — in a separate household row. Planning, editing, and regenerating stay in that row. The real kitchen is never read or written.",
+      "Visitors land in Demo Mode with no sign-in. The sample kitchen — preferences, pantry counts, recipes, and a saved week — lives in the demo household row. Reset restores that seed. The unused family row is never read or written.",
     status: "Preview",
     stack: ["FastAPI", "React", "SQLite", "Azure Container Apps"],
     liveUrl: "https://meals.lavallet.net",
     repoUrl: "https://github.com/jlavallet3/meal-planner",
     architecture: {
       summary:
-        "A planner the household uses each week. FastAPI on Container Apps serves the React client and keeps the kitchen in SQLite. Demo Mode is a second household, seeded once, so a guest can run the same screens. Azure SQL and Microsoft Foundry are later slices.",
+        "A planner the household uses each week. FastAPI on Container Apps serves the React client and keeps the kitchen in SQLite. Demo Mode is the default household, seeded on start, so a guest can run the same screens. Azure SQL and sign-in are later slices. Foundry hooks are in the app and stay off in this preview.",
       flow: [
         {
           title: "Household client",
-          detail: "A React client for preferences, pantry counts, the saved week, and the grocery list. It never holds a model key.",
+          detail: "A React client for the week, recipes, pantry, grocery list, and Kitchen AI. It never holds a model key.",
         },
         {
           title: "FastAPI on Container Apps",
-          detail: "Consumption profile, scale to zero. Routes for pantry, plans, and grocery lines.",
+          detail: "Consumption profile, scale to zero. Routes for the household, recipes, pantry, meal plans, grocery list, demo reset, and optional AI.",
         },
         {
           title: "SQLite",
-          detail: "Households, constraints, recipes, pantry items, meal plans, and grocery lines. Azure SQL can replace this later behind the same data-access boundary.",
+          detail: "Households, recipes, pantry items, and meal plans. The grocery list is computed from those rows. Azure SQL can replace this later behind the same data-access boundary.",
         },
         {
           title: "Planner rules",
-          detail: "Dietary toggles, pantry subtraction, and aisle grouping produce the grocery list. Microsoft Foundry stays off in this preview.",
+          detail: "Dietary toggles, pantry subtraction, aisle grouping, and a weekly budget produce the grocery list. Microsoft Foundry stays off in this preview.",
         },
       ],
       foundry:
-        "Foundry is off in this preview. The planner already works without it. A later slice can add structured suggestions the API can reject.",
+        "Foundry is off in this preview. The planner already works without it. Kitchen AI already includes recipe URL import, meal suggestions, and pantry photo scan. When Foundry is configured, those calls return structured JSON the API can reject. With Foundry off, suggestions fall back to catalog recipes, and import and scan stay unavailable.",
       grounding:
-        "Grounded in saved preferences, pantry quantities, dietary toggles, and the saved week. The grocery list does not invent inventory.",
+        "Grounded in saved preferences, pantry quantities, dietary toggles, recipes, and the saved week. The grocery list does not invent inventory.",
       cost: [
         { piece: "Container Apps", tier: "Consumption free grant, scale to zero" },
         { piece: "SQLite", tier: "Stored in the container for this preview" },
       ],
       costNote:
-        "Hosting is aimed at the Azure Container Apps free grant. SQLite lives in the replica, so a restart reseeds Demo Mode. Azure SQL and Foundry are future work.",
+        "Hosting is aimed at the Azure Container Apps free grant. SQLite lives in the replica, so a restart reseeds Demo Mode. Azure SQL is future work. Foundry stays off, so this preview spends no model tokens.",
     },
   },
   {

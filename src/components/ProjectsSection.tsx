@@ -26,8 +26,8 @@ export function ProjectsSection() {
         <SectionHeadingBar sectionId="work" kicker="02 — Work" title="Project showcase" updated />
         <SectionPanel sectionId="work">
         <p className="mt-4 text-muted">
-          Four apps the family can actually use. Each one keeps household data in its own store, and each one has a
-          one-click Demo Mode: pre-seeded sample data, isolated from the real rows, so every feature can be tried
+          Four apps the family can actually use. Each one keeps household data in its own store. Demo Mode uses
+          pre-seeded sample data, isolated from the real rows, so every feature can be tried
           without touching personal data. Status and links live in{" "}
           <span className="font-mono text-sm">src/data/projects.ts</span>.
         </p>
@@ -171,7 +171,7 @@ function ArchitectureDialog({ project, onClose }: { project: Project; onClose: (
       <p className="mt-4 rounded-xl border border-line bg-paper-2 px-4 py-3 text-sm">
         <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">Real app · Demo Mode</span>
         <span className="mt-2 block text-ink">
-          This is a usable personal app for one family. Demo Mode is one click and loads pre-seeded sample data in an
+          This is a usable personal app for one family. Demo Mode loads pre-seeded sample data in an
           isolated workspace. Non-family reviewers can exercise every feature. The family's own data stays untouched.
         </span>
         <span className="mt-2 block text-muted">{project.demoMode}</span>
