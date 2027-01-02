@@ -18,6 +18,8 @@ describe("project showcase cards", () => {
 
     expect(mealPlanner.getByText("Preview")).toHaveClass("chip-preview");
     expect(card).toHaveClass("panel-preview");
+    expect(mealPlanner.getByText(/Visitors land in Demo Mode with no sign-in/)).toBeInTheDocument();
+    expect(mealPlanner.queryByText(/One click opens a pre-seeded sample kitchen/)).not.toBeInTheDocument();
     expect(mealPlanner.getByText("FastAPI")).toBeInTheDocument();
     expect(mealPlanner.getByText("React")).toBeInTheDocument();
     expect(mealPlanner.getByText("SQLite")).toBeInTheDocument();
@@ -83,5 +85,10 @@ describe("project showcase cards", () => {
     expect(within(dialog).queryByRole("heading", { name: "Microsoft Foundry" })).not.toBeInTheDocument();
     expect(within(dialog).getByText(/Non-family reviewers can exercise every feature/)).toBeInTheDocument();
     expect(within(dialog).queryByText(/Employers can exercise every feature/)).not.toBeInTheDocument();
+    expect(within(dialog).getByText(/Demo Mode is the default household/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Kitchen AI already includes recipe URL import/)).toBeInTheDocument();
+    expect(within(dialog).queryByText(/A later slice can add structured suggestions/)).not.toBeInTheDocument();
+    expect(within(dialog).queryByText(/One click opens a pre-seeded sample kitchen/)).not.toBeInTheDocument();
+    expect(within(dialog).queryByText(/Demo Mode is one click/)).not.toBeInTheDocument();
   });
 });
