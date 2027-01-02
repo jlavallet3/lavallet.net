@@ -418,6 +418,32 @@ footer.border-t {
   border-color: var(--signal);
 }
 
+.btn-breathe {
+  animation: btn-breathe 3s ease-in-out infinite;
+}
+
+.btn-breathe:hover,
+.btn-breathe:focus,
+.btn-breathe:focus-visible {
+  animation: none;
+}
+
+@keyframes btn-breathe {
+  0%,
+  100% {
+    border-color: var(--line);
+    background: var(--panel);
+    box-shadow: 0 0 0 0 transparent;
+  }
+
+  50% {
+    border-color: color-mix(in srgb, var(--signal) 72%, var(--line));
+    background: color-mix(in srgb, var(--signal) 14%, var(--panel));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 42%, transparent),
+      0 0 18px color-mix(in srgb, var(--signal) 38%, transparent);
+  }
+}
+
 .btn:disabled {
   cursor: not-allowed;
   opacity: 0.55;
@@ -841,5 +867,13 @@ a[href]:not(.btn):not(.chip):not(.skip):active {
   .is-click-pulse::after {
     animation: none;
     box-shadow: none;
+  }
+
+  .btn-breathe {
+    animation: none !important;
+    border-color: color-mix(in srgb, var(--signal) 72%, var(--line));
+    background: color-mix(in srgb, var(--signal) 14%, var(--panel));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 42%, transparent),
+      0 0 14px color-mix(in srgb, var(--signal) 28%, transparent);
   }
 }
