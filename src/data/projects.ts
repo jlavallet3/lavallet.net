@@ -9,7 +9,7 @@ export interface Project {
   slug: string;
   name: string;
   summary: string;
-  /** How an employer tries the full app without the family's real rows. */
+  /** How a non-family reviewer tries the full app without the family's real rows. */
   demoMode: string;
   status: ProjectStatus;
   stack: string[];
