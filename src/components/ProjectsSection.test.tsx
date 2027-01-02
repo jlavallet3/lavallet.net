@@ -81,5 +81,7 @@ describe("project showcase cards", () => {
     expect(within(dialog).getByRole("heading", { name: "SQLite" })).toBeInTheDocument();
     expect(within(dialog).queryByRole("heading", { name: "Azure SQL" })).not.toBeInTheDocument();
     expect(within(dialog).queryByRole("heading", { name: "Microsoft Foundry" })).not.toBeInTheDocument();
+    expect(within(dialog).getByText(/Non-family reviewers can exercise every feature/)).toBeInTheDocument();
+    expect(within(dialog).queryByText(/Employers can exercise every feature/)).not.toBeInTheDocument();
   });
 });

@@ -172,7 +172,7 @@ function ArchitectureDialog({ project, onClose }: { project: Project; onClose: (
         <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">Real app · Demo Mode</span>
         <span className="mt-2 block text-ink">
           This is a usable personal app for one family. Demo Mode is one click and loads pre-seeded sample data in an
-          isolated workspace. Employers can exercise every feature. The family's own data stays untouched.
+          isolated workspace. Non-family reviewers can exercise every feature. The family's own data stays untouched.
         </span>
         <span className="mt-2 block text-muted">{project.demoMode}</span>
       </p>
