@@ -390,6 +390,79 @@ test.describe("lavallet.net regression", () => {
     expect(errors).toEqual([]);
   });
 
+  test("keeps filled buttons quieter than pure white or black in both themes", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await page.goto("/");
+    await expandSection(page, "Project showcase");
+
+    const filled = page.locator("#top").getByRole("link", { name: "GitHub (opens in a new tab)" });
+    const outlined = page.locator("#top").getByRole("link", { name: "Trends", exact: true });
+    const architecture = page.locator("#work").getByRole("button", { name: "Architecture" }).first();
+    const headerGithub = page.locator("header").getByRole("link", { name: "GitHub", exact: true });
+
+    const rgb = (value: string) => {
+      const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+      expect(match).not.toBeNull();
+      return [Number(match![1]), Number(match![2]), Number(match![3])] as const;
+    };
+    const luminance = ([r, g, b]: readonly [number, number, number]) => {
+      const channel = (value: number) => {
+        const scaled = value / 255;
+        return scaled <= 0.04045 ? scaled / 12.92 : ((scaled + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    };
+    const contrast = (a: readonly [number, number, number], b: readonly [number, number, number]) => {
+      const lighter = Math.max(luminance(a), luminance(b));
+      const darker = Math.min(luminance(a), luminance(b));
+      return (lighter + 0.05) / (darker + 0.05);
+    };
+    const colorsOf = async (locator: ReturnType<Page["locator"]>) => {
+      const styles = await locator.evaluate((el) => {
+        const computed = getComputedStyle(el);
+        return { background: computed.backgroundColor, color: computed.color };
+      });
+      return { background: rgb(styles.background), color: rgb(styles.color) };
+    };
+
+    const expectQuietFill = async (theme: "dark" | "light") => {
+      const expectedFill = theme === "dark" ? ([184, 194, 206] as const) : ([62, 72, 86] as const);
+      const expectedLabel = theme === "dark" ? ([18, 23, 34] as const) : ([245, 241, 233] as const);
+
+      await expect.poll(async () => (await colorsOf(filled)).background).toEqual([...expectedFill]);
+      await expect.poll(async () => (await colorsOf(architecture)).background).toEqual([...expectedFill]);
+
+      const filledColors = await colorsOf(filled);
+      const architectureColors = await colorsOf(architecture);
+      const outlinedColors = await colorsOf(outlined);
+      const headerColors = await colorsOf(headerGithub);
+
+      expect(filledColors.background).toEqual(architectureColors.background);
+      expect(filledColors.color).toEqual(architectureColors.color);
+      expect(filledColors.color).toEqual([...expectedLabel]);
+      expect(contrast(filledColors.background, filledColors.color)).toBeGreaterThanOrEqual(4.5);
+      expect(filledColors.background).not.toEqual(outlinedColors.background);
+      expect(headerColors.background).toEqual(outlinedColors.background);
+
+      if (theme === "dark") {
+        expect(luminance(filledColors.background)).toBeLessThan(0.8);
+        expect(luminance(filledColors.background)).toBeGreaterThan(luminance(outlinedColors.background));
+      } else {
+        expect(luminance(filledColors.background)).toBeGreaterThan(0.03);
+        expect(luminance(filledColors.background)).toBeLessThan(luminance(outlinedColors.background));
+      }
+    };
+
+    await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains("dark"))).toBe(true);
+    await expectQuietFill("dark");
+
+    await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains("light"))).toBe(true);
+    await expectQuietFill("light");
+
+    expect(errors).toEqual([]);
+  });
+
   test("toggles light and dark theme and persists the preference", async ({ page }) => {
     const errors = collectPageErrors(page);
     await page.goto("/");

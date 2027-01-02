@@ -26,6 +26,8 @@
   --chart-4: #3a4b86;
   --chart-grid: rgba(23, 25, 30, 0.1);
   --tooltip-bg: #fffdf8;
+  --btn-solid-bg: #3e4856;
+  --btn-solid-fg: #f5f1e9;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --sans: "Source Sans 3", "Segoe UI", sans-serif;
   --display: Outfit, "Source Sans 3", sans-serif;
@@ -57,6 +59,8 @@
   --chart-4: #c9d4ff;
   --chart-grid: rgba(231, 237, 245, 0.1);
   --tooltip-bg: #171d29;
+  --btn-solid-bg: #b8c2ce;
+  --btn-solid-fg: #121722;
 }
 
 * {
@@ -424,14 +428,18 @@ footer.border-t {
 }
 
 .btn-solid {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--btn-solid-bg);
+  color: var(--btn-solid-fg);
   border-color: transparent;
 }
 
 .btn-solid:hover {
   border-color: transparent;
-  background: color-mix(in srgb, var(--ink) 88%, var(--signal));
+  background: color-mix(in srgb, var(--btn-solid-bg) 84%, var(--signal));
+}
+
+.btn-solid:focus-visible {
+  background: color-mix(in srgb, var(--btn-solid-bg) 90%, var(--signal));
 }
 
 .chip {
