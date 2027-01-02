@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T00:13:31.859Z",
+  "generatedAt": "2027-01-02T12:07:13.137Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "12h",
@@ -55,10 +55,10 @@
     {
       "id": "open-models",
       "name": "Open models",
-      "score": 57,
-      "metric": 1082,
+      "score": 58,
+      "metric": 1120,
       "unit": "mean trend score",
-      "detail": "Mean Hugging Face trending score 1082 · lead TelegramMessenger/TinyASR",
+      "detail": "Mean Hugging Face trending score 1120 · lead TelegramMessenger/TinyASR",
       "delta": 1,
       "deltaBasis": "previous-run"
     },
@@ -66,9 +66,9 @@
       "id": "llm-agents",
       "name": "LLM & agent repos",
       "score": 76,
-      "metric": 226091,
+      "metric": 226524,
       "unit": "median stars",
-      "detail": "Median stars 226,091 · affaan-m/ECC",
+      "detail": "Median stars 226,524 · affaan-m/ECC",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -86,9 +86,9 @@
       "id": "fastapi",
       "name": "FastAPI & Python APIs",
       "score": 81,
-      "metric": 106045,
+      "metric": 106052,
       "unit": "median stars",
-      "detail": "Stars 106,045 · fastapi/fastapi",
+      "detail": "Stars 106,052 · fastapi/fastapi",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -105,11 +105,11 @@
     {
       "id": "hn-ai",
       "name": "HN AI front page",
-      "score": 62,
-      "metric": 1773,
+      "score": 74,
+      "metric": 3137,
       "unit": "front-page points",
-      "detail": "10 matching stories · 1,773 points",
-      "delta": -13,
+      "detail": "10 matching stories · 3,137 points",
+      "delta": 12,
       "deltaBasis": "previous-run"
     }
   ],
@@ -340,12 +340,22 @@
           "dotnet": 63,
           "fastapi": 81,
           "foundry": 73,
-          "openModels": 57
+          "openModels": 58
         }
       }
     ]
   },
   "stories": [
+    {
+      "id": "hn-51154827",
+      "title": "2026 in LLMs: The year of tools in a loop",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2027-01-02T01:14:47.000Z",
+      "score": 297,
+      "detail": "297 points"
+    },
     {
       "id": "hn-51152038",
       "title": "Detecting speech without AI in just 18 KiB of C",
@@ -353,8 +363,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2027-01-01T20:54:03.000Z",
-      "score": 106,
-      "detail": "106 points"
+      "score": 249,
+      "detail": "249 points"
     },
     {
       "id": "hn-51148557",
@@ -363,8 +373,8 @@
       "source": "Hacker News",
       "tag": "Models & Agents",
       "publishedAt": "2027-01-01T16:38:30.000Z",
-      "score": 245,
-      "detail": "245 points"
+      "score": 319,
+      "detail": "319 points"
     },
     {
       "id": "hn-51148392",
@@ -373,8 +383,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2027-01-01T16:24:32.000Z",
-      "score": 98,
-      "detail": "98 points"
+      "score": 114,
+      "detail": "114 points"
     },
     {
       "id": "hn-51147905",
@@ -383,8 +393,8 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2027-01-01T15:42:20.000Z",
-      "score": 271,
-      "detail": "271 points"
+      "score": 405,
+      "detail": "405 points"
     },
     {
       "id": "hn-51147543",
@@ -393,28 +403,18 @@
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2027-01-01T15:04:49.000Z",
-      "score": 427,
-      "detail": "427 points"
+      "score": 459,
+      "detail": "459 points"
     },
     {
-      "id": "hn-51146328",
-      "title": "Ask HN: What career will you switch to when AI replaces developers?",
-      "url": "https://news.ycombinator.com/item?id=51146328",
+      "id": "hn-51147014",
+      "title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "url": "https://news.ycombinator.com/item?id=51147014",
       "source": "Hacker News",
       "tag": "Dev Tools",
-      "publishedAt": "2027-01-01T13:04:49.000Z",
-      "score": 379,
-      "detail": "379 points"
-    },
-    {
-      "id": "hn-51141341",
-      "title": "Open Game Master – Self hosted D&D server with AI dungeon master",
-      "url": "https://opengamemaster.com/",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2027-01-01T01:22:38.000Z",
-      "score": 68,
-      "detail": "68 points"
+      "publishedAt": "2027-01-01T14:12:19.000Z",
+      "score": 595,
+      "detail": "595 points"
     },
     {
       "id": "hf-22688e7c",
@@ -423,8 +423,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-28T07:14:29.000Z",
-      "score": 1082,
-      "detail": "any-to-any · 1,082 likes · trend 895"
+      "score": 1136,
+      "detail": "any-to-any · 1,136 likes · trend 937"
     },
     {
       "id": "rss-2c2361f",
@@ -493,8 +493,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-17T03:48:21.000Z",
-      "score": 4202,
-      "detail": "automatic-speech-recognition · 4,202 likes · trend 3426"
+      "score": 4398,
+      "detail": "automatic-speech-recognition · 4,398 likes · trend 3573"
     },
     {
       "id": "rss-c47eac9e",
@@ -532,7 +532,7 @@
       {
         "name": "affaan-m/ECC",
         "url": "https://github.com/affaan-m/ECC",
-        "stars": 333146,
+        "stars": 333396,
         "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor…",
         "language": "JavaScript",
         "bucket": "llm"
@@ -540,7 +540,7 @@
       {
         "name": "NousResearch/hermes-agent",
         "url": "https://github.com/NousResearch/hermes-agent",
-        "stars": 278798,
+        "stars": 278936,
         "description": "The agent that grows with you",
         "language": "Python",
         "bucket": "llm"
@@ -548,7 +548,7 @@
       {
         "name": "fastapi/fastapi",
         "url": "https://github.com/fastapi/fastapi",
-        "stars": 106045,
+        "stars": 106052,
         "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
         "language": "Python",
         "bucket": "fastapi"
@@ -556,7 +556,7 @@
       {
         "name": "dotnet/aspnetcore",
         "url": "https://github.com/dotnet/aspnetcore",
-        "stars": 38610,
+        "stars": 38611,
         "description": "ASP.NET Core is a cross-platform .NET framework for building modern cloud-based web applications on Windows, Mac, or Linux.",
         "language": "C#",
         "bucket": "dotnet"
@@ -564,7 +564,7 @@
       {
         "name": "dotnet/maui",
         "url": "https://github.com/dotnet/maui",
-        "stars": 23322,
+        "stars": 23323,
         "description": ".NET MAUI is the .NET Multi-platform App UI, a framework for building native device applications spanning mobile, tablet, and desktop.",
         "language": "C#",
         "bucket": "dotnet"
@@ -591,131 +591,131 @@
         "id": "TelegramMessenger/TinyASR",
         "url": "https://huggingface.co/TelegramMessenger/TinyASR",
         "pipeline": "automatic-speech-recognition",
-        "likes": 4202,
+        "likes": 4398,
         "downloads": 284439,
-        "trendingScore": 3426
+        "trendingScore": 3573
       },
       {
         "id": "openbmb/MiniCPM-o-5_5",
         "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
         "pipeline": "any-to-any",
-        "likes": 1082,
+        "likes": 1136,
         "downloads": 6204,
-        "trendingScore": 895
+        "trendingScore": 937
       },
       {
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "pipeline": "image-text-to-text",
-        "likes": 12847,
+        "likes": 12932,
         "downloads": 657885,
-        "trendingScore": 623
+        "trendingScore": 646
       },
       {
         "id": "sand-ai/MAGI-2",
         "url": "https://huggingface.co/sand-ai/MAGI-2",
         "pipeline": "text-to-video",
-        "likes": 748,
+        "likes": 780,
         "downloads": 3198,
-        "trendingScore": 581
+        "trendingScore": 602
       },
       {
         "id": "neuphonic/neutts-mini-1",
         "url": "https://huggingface.co/neuphonic/neutts-mini-1",
         "pipeline": "text-to-speech",
-        "likes": 1094,
+        "likes": 1129,
         "downloads": 24637,
-        "trendingScore": 502
+        "trendingScore": 494
       },
       {
-        "id": "FermionResearch/Neutrino-2",
-        "url": "https://huggingface.co/FermionResearch/Neutrino-2",
-        "pipeline": "text-generation",
-        "likes": 1296,
-        "downloads": 22745,
-        "trendingScore": 467
+        "id": "unsloth/Qwen4-35B-A3B-GGUF",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+        "pipeline": "image-text-to-text",
+        "likes": 5584,
+        "downloads": 53237403,
+        "trendingScore": 470
       }
     ]
   },
   "modelPopularity": {
     "source": "openrouter",
-    "windowStart": "2026-12-02",
-    "windowEnd": "2026-12-31",
-    "sourceUrl": "https://openrouter.ai/api/v1/datasets/exports/rankings-daily/2027-01-01.csv",
+    "windowStart": "2026-12-03",
+    "windowEnd": "2027-01-01",
+    "sourceUrl": "https://openrouter.ai/api/v1/datasets/exports/rankings-daily/2027-01-02.csv",
     "models": [
       {
         "id": "deepseek/deepseek-v4.1-flash-20261214",
         "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
         "author": "deepseek",
         "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-        "tokens": 302260058256643,
-        "share": 0.25412929432947423
+        "tokens": 318936371613916,
+        "share": 0.2676184477446876
       },
       {
         "id": "deepseek/deepseek-v4.1-flash-20261017",
         "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
         "author": "deepseek",
         "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-        "tokens": 231300302974521,
-        "share": 0.19446890572355915
+        "tokens": 222062941862169,
+        "share": 0.18633227531262064
       },
       {
         "id": "deepseek/deepseek-v4.1-flash-20260910",
         "name": "DeepSeek: DeepSeek V4.1 Flash",
         "author": "deepseek",
         "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
-        "tokens": 48744650624025,
-        "share": 0.04098273432774339
+        "tokens": 47762701657194,
+        "share": 0.040077523967897176
       },
       {
         "id": "z-ai/glm-5.3-flash-20260826",
         "name": "Z.ai: GLM 5.3 Flash",
         "author": "z-ai",
         "url": "https://openrouter.ai/z-ai/glm-5.3-flash",
-        "tokens": 43371506930970,
-        "share": 0.03646518998886307
+        "tokens": 42335202948148,
+        "share": 0.03552332786821404
       },
       {
         "id": "anthropic/claude-opus-5.5-20260921",
         "name": "Anthropic: Claude Opus 5.5",
         "author": "anthropic",
         "url": "https://openrouter.ai/anthropic/claude-opus-5.5",
-        "tokens": 34588759752652,
-        "share": 0.029080974702286808
+        "tokens": 33738800388927,
+        "share": 0.02831011509650768
       },
       {
         "id": "openai/gpt-6-luna-20260922",
         "name": "OpenAI: GPT-6 Luna",
         "author": "openai",
         "url": "https://openrouter.ai/openai/gpt-6-luna",
-        "tokens": 33675449058175,
-        "share": 0.028313096195183726
+        "tokens": 33138045689535,
+        "share": 0.027806023828042273
       },
       {
         "id": "tencent/hy4.1-flash-20261224",
         "name": "Tencent: Hy4.1 flash",
         "author": "tencent",
         "url": "https://openrouter.ai/tencent/hy4.1-flash",
-        "tokens": 28064620526934,
-        "share": 0.02359571506493438
+        "tokens": 30069666532123,
+        "share": 0.02523135709108952
       },
       {
         "id": "moonshotai/kimi-k3.1-pro-20261023",
         "name": "MoonshotAI: Kimi K3.1 Pro",
         "author": "moonshotai",
         "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-        "tokens": 25606197070299,
-        "share": 0.02152876178701497
+        "tokens": 25491054350756,
+        "share": 0.021389458851005287
       }
     ]
   },
   "synthesis": {
     "note": "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
     "bullets": [
-      "FastAPI & Python APIs leads this snapshot at index 81. Stars 106,045 · fastapi/fastapi.",
-      "Highest Hugging Face trend in the pull: TelegramMessenger/TinyASR (4,202 likes, trend 3426).",
-      "Heaviest public repo in the sample: affaan-m/ECC (333,146 stars).",
-      "Latest story in the mix: “Detecting speech without AI in just 18 KiB of C” (Hacker News)."
+      "FastAPI & Python APIs leads this snapshot at index 81. Stars 106,052 · fastapi/fastapi.",
+      "Highest Hugging Face trend in the pull: TelegramMessenger/TinyASR (4,398 likes, trend 3573).",
+      "Heaviest public repo in the sample: affaan-m/ECC (333,396 stars).",
+      "Latest story in the mix: “2026 in LLMs: The year of tools in a loop” (Hacker News)."
     ]
   }
 }
