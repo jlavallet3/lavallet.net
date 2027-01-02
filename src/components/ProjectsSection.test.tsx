@@ -28,6 +28,7 @@ describe("project showcase cards", () => {
     const demo = mealPlanner.getByRole("link", { name: "Live Demo" });
     expect(demo).toHaveAttribute("href", "https://meals.lavallet.net");
     expect(demo).toHaveAttribute("target", "_blank");
+    expect(demo).toHaveClass("btn-breathe");
 
     const repo = mealPlanner.getByRole("link", { name: "GitHub Repo" });
     expect(repo).toHaveAttribute("href", "https://github.com/jlavallet3/meal-planner");
@@ -46,6 +47,24 @@ describe("project showcase cards", () => {
     expect(card).not.toHaveClass("panel-complete");
     expect(warranty.getByRole("button", { name: "Live Demo · Coming soon" })).toBeDisabled();
     expect(warranty.getByRole("button", { name: "GitHub · Coming soon" })).toBeDisabled();
+    expect(warranty.getByRole("button", { name: "Live Demo · Coming soon" })).not.toHaveClass("btn-breathe");
+  });
+
+  it("breathes only the live demo buttons and leaves coming-soon demos still", () => {
+    renderApp();
+
+    const liveDemos = screen.getAllByRole("link", { name: "Live Demo" });
+    expect(liveDemos.length).toBeGreaterThan(0);
+    for (const demo of liveDemos) {
+      expect(demo).toHaveClass("btn-breathe");
+    }
+
+    const comingSoon = screen.getAllByRole("button", { name: "Live Demo · Coming soon" });
+    expect(comingSoon.length).toBeGreaterThan(0);
+    for (const button of comingSoon) {
+      expect(button).toBeDisabled();
+      expect(button).not.toHaveClass("btn-breathe");
+    }
   });
 
   it("opens the meal planner architecture dialog from the card", async () => {

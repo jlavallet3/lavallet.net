@@ -66,7 +66,7 @@ export function ProjectsSection() {
                 </button>
                 {project.liveUrl ? (
                   <a
-                    className="btn"
+                    className="btn btn-breathe"
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"

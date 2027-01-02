@@ -503,4 +503,44 @@ test.describe("lavallet.net regression", () => {
 
     expect(errors).toEqual([]);
   });
+
+  test("breathes live demo buttons and leaves coming-soon demos still", async ({ page, browser }) => {
+    const errors = collectPageErrors(page);
+    await page.goto("/");
+    await expandSection(page, "Project showcase");
+
+    const liveDemo = page.locator("#work").getByRole("link", { name: "Live Demo" });
+    await expect(liveDemo).toHaveClass(/btn-breathe/);
+    await expect
+      .poll(async () =>
+        liveDemo.evaluate((el) => {
+          const style = getComputedStyle(el);
+          return {
+            name: style.animationName,
+            playState: style.animationPlayState,
+            duration: style.animationDuration,
+          };
+        }),
+      )
+      .toEqual({ name: "btn-breathe", playState: "running", duration: "3s" });
+
+    const comingSoon = page.locator("#work").getByRole("button", { name: "Live Demo · Coming soon" });
+    await expect(comingSoon).toHaveCount(3);
+    for (let index = 0; index < 3; index += 1) {
+      const button = comingSoon.nth(index);
+      await expect(button).not.toHaveClass(/btn-breathe/);
+      await expect(button).toHaveCSS("animation-name", "none");
+    }
+
+    const reduced = await browser.newContext({ reducedMotion: "reduce", baseURL: page.url() });
+    const reducedPage = await reduced.newPage();
+    await reducedPage.goto("/");
+    await expandSection(reducedPage, "Project showcase");
+    const reducedLive = reducedPage.locator("#work").getByRole("link", { name: "Live Demo" });
+    await expect(reducedLive).toHaveClass(/btn-breathe/);
+    await expect(reducedLive).toHaveCSS("animation-name", "none");
+    await reduced.close();
+
+    expect(errors).toEqual([]);
+  });
 });
