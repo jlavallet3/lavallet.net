@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T12:08:06.810Z",
+  "generatedAt": "2027-01-02T00:13:31.859Z",
   "pipeline": {
     "id": "scheduled-static-json",
     "cadence": "12h",
@@ -55,10 +55,10 @@
     {
       "id": "open-models",
       "name": "Open models",
-      "score": 56,
-      "metric": 1037,
+      "score": 57,
+      "metric": 1082,
       "unit": "mean trend score",
-      "detail": "Mean Hugging Face trending score 1037 · lead TelegramMessenger/TinyASR",
+      "detail": "Mean Hugging Face trending score 1082 · lead TelegramMessenger/TinyASR",
       "delta": 1,
       "deltaBasis": "previous-run"
     },
@@ -66,9 +66,9 @@
       "id": "llm-agents",
       "name": "LLM & agent repos",
       "score": 76,
-      "metric": 225640,
+      "metric": 226091,
       "unit": "median stars",
-      "detail": "Median stars 225,640 · affaan-m/ECC",
+      "detail": "Median stars 226,091 · affaan-m/ECC",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -86,9 +86,9 @@
       "id": "fastapi",
       "name": "FastAPI & Python APIs",
       "score": 81,
-      "metric": 106023,
+      "metric": 106045,
       "unit": "median stars",
-      "detail": "Stars 106,023 · fastapi/fastapi",
+      "detail": "Stars 106,045 · fastapi/fastapi",
       "delta": 0,
       "deltaBasis": "previous-run"
     },
@@ -105,11 +105,11 @@
     {
       "id": "hn-ai",
       "name": "HN AI front page",
-      "score": 75,
-      "metric": 3238,
+      "score": 62,
+      "metric": 1773,
       "unit": "front-page points",
-      "detail": "10 matching stories · 3,238 points",
-      "delta": -7,
+      "detail": "10 matching stories · 1,773 points",
+      "delta": -13,
       "deltaBasis": "previous-run"
     }
   ],
@@ -209,17 +209,6 @@
           "fastapi": 80,
           "foundry": 69,
           "openModels": 55
-        }
-      },
-      {
-        "label": "Dec 21",
-        "date": "2026-12-21",
-        "live": true,
-        "values": {
-          "dotnet": 63,
-          "fastapi": 80,
-          "foundry": 73,
-          "openModels": 64
         }
       },
       {
@@ -342,89 +331,90 @@
           "foundry": 73,
           "openModels": 56
         }
+      },
+      {
+        "label": "Jan 2",
+        "date": "2027-01-02",
+        "live": true,
+        "values": {
+          "dotnet": 63,
+          "fastapi": 81,
+          "foundry": 73,
+          "openModels": 57
+        }
       }
     ]
   },
   "stories": [
     {
+      "id": "hn-51152038",
+      "title": "Detecting speech without AI in just 18 KiB of C",
+      "url": "https://arxiv.org/abs/2612.49265",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2027-01-01T20:54:03.000Z",
+      "score": 106,
+      "detail": "106 points"
+    },
+    {
+      "id": "hn-51148557",
+      "title": "Newer Claude seems more willing to implement user tracking",
+      "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "source": "Hacker News",
+      "tag": "Models & Agents",
+      "publishedAt": "2027-01-01T16:38:30.000Z",
+      "score": 245,
+      "detail": "245 points"
+    },
+    {
+      "id": "hn-51148392",
+      "title": "Crusader Kings III and AI Use",
+      "url": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2027-01-01T16:24:32.000Z",
+      "score": 98,
+      "detail": "98 points"
+    },
+    {
+      "id": "hn-51147905",
+      "title": "The frustrations of Show HN in the AI age",
+      "url": "https://timjansen.id/p/feed/post/21",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2027-01-01T15:42:20.000Z",
+      "score": 271,
+      "detail": "271 points"
+    },
+    {
+      "id": "hn-51147543",
+      "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+      "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2027-01-01T15:04:49.000Z",
+      "score": 427,
+      "detail": "427 points"
+    },
+    {
+      "id": "hn-51146328",
+      "title": "Ask HN: What career will you switch to when AI replaces developers?",
+      "url": "https://news.ycombinator.com/item?id=51146328",
+      "source": "Hacker News",
+      "tag": "Dev Tools",
+      "publishedAt": "2027-01-01T13:04:49.000Z",
+      "score": 379,
+      "detail": "379 points"
+    },
+    {
       "id": "hn-51141341",
-      "title": "Open Game Master – Self Hosted D&D Server with AI DM",
+      "title": "Open Game Master – Self hosted D&D server with AI dungeon master",
       "url": "https://opengamemaster.com/",
       "source": "Hacker News",
       "tag": "Dev Tools",
       "publishedAt": "2027-01-01T01:22:38.000Z",
-      "score": 37,
-      "detail": "37 points"
-    },
-    {
-      "id": "hn-51139415",
-      "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
-      "url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2026-12-31T22:05:10.000Z",
-      "score": 203,
-      "detail": "203 points"
-    },
-    {
-      "id": "hn-51139409",
-      "title": "Ask HN: Good alternatives to Claude?",
-      "url": "https://news.ycombinator.com/item?id=51139409",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-31T22:05:00.000Z",
-      "score": 397,
-      "detail": "397 points"
-    },
-    {
-      "id": "hn-51139410",
-      "title": "Claude Shannon: Scientific Aspects of Juggling (1993) [pdf]",
-      "url": "https://www.jonglage.net/theorie/notation/siteswap-avancee/refs/Claude%20Shannon%20-%20Scientific%20Aspects%20of%20Juggling.pdf",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-31T22:05:00.000Z",
-      "score": 60,
-      "detail": "60 points"
-    },
-    {
-      "id": "hn-51134890",
-      "title": "Claude Sift Beacon Evidence",
-      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-31T16:22:24.000Z",
-      "score": 914,
-      "detail": "914 points"
-    },
-    {
-      "id": "hn-51133798",
-      "title": "Changing one word flips AI detector Pangram's verdict from 100% AI to human",
-      "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2026-12-31T15:09:57.000Z",
-      "score": 43,
-      "detail": "43 points"
-    },
-    {
-      "id": "hn-51133672",
-      "title": "ChatGPT Desktop uploads local code with training and analytics off",
-      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-      "source": "Hacker News",
-      "tag": "Models & Agents",
-      "publishedAt": "2026-12-31T15:01:25.000Z",
-      "score": 1417,
-      "detail": "1417 points"
-    },
-    {
-      "id": "hn-51103500",
-      "title": "Researcher Used an iPhone Camera and AI to Reconstruct Sound from a Vinyl Record",
-      "url": "https://petapixel.com/2026/12/28/researcher-used-an-iphone-camera-and-ai-to-reconstruct-sound-from-a-vinyl-record/",
-      "source": "Hacker News",
-      "tag": "Dev Tools",
-      "publishedAt": "2026-12-29T13:33:18.000Z",
-      "score": 138,
-      "detail": "138 points"
+      "score": 68,
+      "detail": "68 points"
     },
     {
       "id": "hf-22688e7c",
@@ -433,8 +423,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-28T07:14:29.000Z",
-      "score": 995,
-      "detail": "any-to-any · 995 likes · trend 835"
+      "score": 1082,
+      "detail": "any-to-any · 1,082 likes · trend 895"
     },
     {
       "id": "rss-2c2361f",
@@ -503,8 +493,8 @@
       "source": "Hugging Face",
       "tag": "Models & Agents",
       "publishedAt": "2026-12-17T03:48:21.000Z",
-      "score": 3924,
-      "detail": "automatic-speech-recognition · 3,924 likes · trend 3212"
+      "score": 4202,
+      "detail": "automatic-speech-recognition · 4,202 likes · trend 3426"
     },
     {
       "id": "rss-c47eac9e",
@@ -525,6 +515,16 @@
       "publishedAt": "2026-12-15T18:05:00.000Z",
       "score": null,
       "detail": null
+    },
+    {
+      "id": "rss-71a65771",
+      "title": "CI/CD for prompt agents in Microsoft Foundry",
+      "url": "https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/",
+      "source": "Microsoft Foundry Blog",
+      "tag": "Microsoft / Azure AI",
+      "publishedAt": "2026-12-15T17:00:08.000Z",
+      "score": null,
+      "detail": null
     }
   ],
   "spotlight": {
@@ -532,7 +532,7 @@
       {
         "name": "affaan-m/ECC",
         "url": "https://github.com/affaan-m/ECC",
-        "stars": 332885,
+        "stars": 333146,
         "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor…",
         "language": "JavaScript",
         "bucket": "llm"
@@ -540,7 +540,7 @@
       {
         "name": "NousResearch/hermes-agent",
         "url": "https://github.com/NousResearch/hermes-agent",
-        "stars": 278664,
+        "stars": 278798,
         "description": "The agent that grows with you",
         "language": "Python",
         "bucket": "llm"
@@ -548,7 +548,7 @@
       {
         "name": "fastapi/fastapi",
         "url": "https://github.com/fastapi/fastapi",
-        "stars": 106023,
+        "stars": 106045,
         "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
         "language": "Python",
         "bucket": "fastapi"
@@ -556,7 +556,7 @@
       {
         "name": "dotnet/aspnetcore",
         "url": "https://github.com/dotnet/aspnetcore",
-        "stars": 38608,
+        "stars": 38610,
         "description": "ASP.NET Core is a cross-platform .NET framework for building modern cloud-based web applications on Windows, Mac, or Linux.",
         "language": "C#",
         "bucket": "dotnet"
@@ -564,7 +564,7 @@
       {
         "name": "dotnet/maui",
         "url": "https://github.com/dotnet/maui",
-        "stars": 23323,
+        "stars": 23322,
         "description": ".NET MAUI is the .NET Multi-platform App UI, a framework for building native device applications spanning mobile, tablet, and desktop.",
         "language": "C#",
         "bucket": "dotnet"
@@ -572,7 +572,7 @@
       {
         "name": "Azure/azure-quickstart-templates",
         "url": "https://github.com/Azure/azure-quickstart-templates",
-        "stars": 14930,
+        "stars": 14931,
         "description": "Azure Quickstart Templates",
         "language": "Bicep",
         "bucket": "azure"
@@ -580,7 +580,7 @@
       {
         "name": "Azure/Azure-Sentinel",
         "url": "https://github.com/Azure/Azure-Sentinel",
-        "stars": 6345,
+        "stars": 6344,
         "description": "Cloud-native SIEM for intelligent security analytics for your entire enterprise.",
         "language": "HTML",
         "bucket": "azure"
@@ -591,49 +591,49 @@
         "id": "TelegramMessenger/TinyASR",
         "url": "https://huggingface.co/TelegramMessenger/TinyASR",
         "pipeline": "automatic-speech-recognition",
-        "likes": 3924,
-        "downloads": 0,
-        "trendingScore": 3212
+        "likes": 4202,
+        "downloads": 284439,
+        "trendingScore": 3426
       },
       {
         "id": "openbmb/MiniCPM-o-5_5",
         "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
         "pipeline": "any-to-any",
-        "likes": 995,
-        "downloads": 3182,
-        "trendingScore": 835
+        "likes": 1082,
+        "downloads": 6204,
+        "trendingScore": 895
       },
       {
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "pipeline": "image-text-to-text",
-        "likes": 12742,
-        "downloads": 639930,
-        "trendingScore": 604
+        "likes": 12847,
+        "downloads": 657885,
+        "trendingScore": 623
       },
       {
         "id": "sand-ai/MAGI-2",
         "url": "https://huggingface.co/sand-ai/MAGI-2",
         "pipeline": "text-to-video",
-        "likes": 703,
-        "downloads": 1919,
-        "trendingScore": 556
-      },
-      {
-        "id": "FermionResearch/Neutrino-2",
-        "url": "https://huggingface.co/FermionResearch/Neutrino-2",
-        "pipeline": "text-generation",
-        "likes": 1260,
-        "downloads": 21384,
-        "trendingScore": 522
+        "likes": 748,
+        "downloads": 3198,
+        "trendingScore": 581
       },
       {
         "id": "neuphonic/neutts-mini-1",
         "url": "https://huggingface.co/neuphonic/neutts-mini-1",
         "pipeline": "text-to-speech",
-        "likes": 1033,
-        "downloads": 22587,
-        "trendingScore": 495
+        "likes": 1094,
+        "downloads": 24637,
+        "trendingScore": 502
+      },
+      {
+        "id": "FermionResearch/Neutrino-2",
+        "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+        "pipeline": "text-generation",
+        "likes": 1296,
+        "downloads": 22745,
+        "trendingScore": 467
       }
     ]
   },
@@ -712,10 +712,10 @@
   "synthesis": {
     "note": "Deterministic stand-in produced by scripts/fetch-trends.mjs from the public payloads. Pattern 2 replaces this step with a Microsoft Foundry response of the same shape.",
     "bullets": [
-      "FastAPI & Python APIs leads this snapshot at index 81. Stars 106,023 · fastapi/fastapi.",
-      "Highest Hugging Face trend in the pull: TelegramMessenger/TinyASR (3,924 likes, trend 3212).",
-      "Heaviest public repo in the sample: affaan-m/ECC (332,885 stars).",
-      "Latest story in the mix: “Open Game Master – Self Hosted D&D Server with AI DM” (Hacker News)."
+      "FastAPI & Python APIs leads this snapshot at index 81. Stars 106,045 · fastapi/fastapi.",
+      "Highest Hugging Face trend in the pull: TelegramMessenger/TinyASR (4,202 likes, trend 3426).",
+      "Heaviest public repo in the sample: affaan-m/ECC (333,146 stars).",
+      "Latest story in the mix: “Detecting speech without AI in just 18 KiB of C” (Hacker News)."
     ]
   }
 }
